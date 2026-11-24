@@ -151,6 +151,7 @@ const ticket = root.getAttribute('ticket');
 ## Notes
 
 - **`oldTicket` fallback to cookie:** If `oldTicket` is not supplied in the request parameters, the server automatically checks for a cookie named `ticket` on the incoming request. If found, that value is used as the old ticket. If neither is present, a completely new session is created.
+- **Which ticket comes back:** the old ticket is kept only when it names a session of the user who signs in. A ticket that names no session (expired, signed out, never issued) or the session of somebody else is not taken over: the call succeeds and returns a new ticket. Always continue with the `ticket` of the answer.
 - **`oldTicket` format:** If `oldTicket` is provided it must be a valid GUID string (e.g. `3f2a1b4c-5d6e-7f8a-9b0c-1d2e3f4a5b6c`). A malformed value returns an error immediately: `invalid ticket format`.
 - **Windows identity resolution:** The server reads `context.User.Identity.Name`, which is set by the IIS/Kestrel Windows Authentication middleware. The value is typically in `DOMAIN\username` format; the domain portion is parsed separately to identify the authentication source.
 - **Account mapping:** The Windows account must correspond to an active infoRouter user. If no matching user is found, authentication fails with `[900] Authentication failed`.
