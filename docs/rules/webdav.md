@@ -27,9 +27,9 @@ folders and documents are served; there are no other files on the drive.
 | GET | The published version's content, tagged with its ETag, `Cache-Control: private, no-store`. `?Version=` asks for another version. | `200`; `404` |
 | HEAD, PROPFIND | The document's properties; the ETag is the published version's, the same tag GET sends. | `200`, `207` |
 | MOVE, free name | Renames or moves the document. | `201` |
-| MOVE, onto an existing document | The document already there takes the moved file as its next version and keeps everything else; the source, usually the client's temporary file, goes to the recycle bin. With `Overwrite: F` nothing happens. While the target is checked out to the caller (a LOCK), it goes through; held by somebody else, refused. | `204`; `412` with Overwrite F; `423` held by another |
+| MOVE, onto an existing document | The document already there takes the moved file as its next version and keeps everything else; the source, usually the client's temporary file, goes to the recycle bin. With `Overwrite: F` nothing happens. While the target is checked out to the caller (a LOCK), it goes through; held by somebody else, refused. The caller must be able to read the source: its latest version if they may read it, otherwise the published one. | `204`; `412` with Overwrite F; `423` held by another; `403` a source the caller cannot read |
 | MOVE, a rename that only changes case | Refused by infoRouter's own move, as before WebDAV. | `409` |
-| COPY, onto an existing document | As MOVE, but the source stays. Onto itself: refused. | `204`; `403` onto itself |
+| COPY, onto an existing document | As MOVE, but the source stays. Onto itself: refused. | `204`; `403` onto itself or a source the caller cannot read |
 | MOVE or COPY, folder onto an existing folder | The folder there goes to the recycle bin and the moved or copied one takes its place. | `204`; `412` with Overwrite F |
 | DELETE | Document or folder to the caller's recycle bin, as the UI's delete does; refused when the recycle is (held by somebody else, under retention). | `204`; `423` |
 
@@ -70,6 +70,8 @@ adds `no-store`.
 
 ## Since
 
+- **9.0.312:** a MOVE or COPY onto an existing document asks Read on the source, as a copy to a free name
+  does. Tests: `DestinationReadCheckTests`.
 - **9.0.200 (2026-10-28):** a MOVE or COPY onto an existing document makes a new version of it. From 9.0 until
   then the document there was recycled and the source put in its place, a new document with no history; 8.7
   refused the MOVE with `409`. The same release made GET's ETag agree with PROPFIND's (it used to say `id:0`),
