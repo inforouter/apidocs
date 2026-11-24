@@ -209,7 +209,7 @@ authenticationTicket=...&path=/Finance/Contracts/Acme.pdf&templatePath=~D123
 ## Required Permissions
 
 - An authenticated user.
-- The template must be in a library the caller can see.
+- The caller must have **Read** permission on the template document. Template folders are meant to be readable by everyone who fills the forms. A template the caller cannot read answers `4030`.
 - No permission is checked on `targetFolderPath` here, because this call creates nothing. The folder permission is checked by [SaveFilledForm](SaveFilledForm.md) when the document is created.
 
 ---

@@ -43,6 +43,18 @@ letterhead, opened in Word, edited and saved is the edited letter.
 | The template document cannot be found or is offline | `4041` / `4230` |
 | A Word or PDF template that cannot be filled (a block opened and never closed, a broken form) | `5000` naming `WordFunctions.FillWordTemplate` or the PDF function; nothing is created |
 | EditFilledForm on a detached or plain document | `4000`, not a filled form |
+| The caller cannot read the template they name | `4030`; nothing is created |
+
+## Who may use a template
+
+A template is an ordinary document, and using one shows its content. So the caller must be able to **read**
+every document they name to be rendered: the template given to [UseFormTemplate](../UseFormTemplate.md) or to
+SaveFilledForm for a new document, the Word or PDF document that form renders with, and the document named as
+`RenderLayout` on a `/docs` or `/dav` address. Keep templates in a folder that everyone who fills the forms can
+read.
+
+Reading a form document does not need this: it is shown through the template it was made from, whether or not
+its reader can read that template.
 
 ## For developers
 
@@ -56,6 +68,8 @@ letterhead, opened in Word, edited and saved is the edited letter.
 
 ## Since
 
+- **9.0.312:** the caller must be able to read the template, the document it renders with and a
+  `RenderLayout` they name. Tests: `FormTemplateReadCheckApiTests`.
 - **9.0.200 (2026-10-28):** a new version by file is stored as sent. Until then every new version of a linked
   document was rendered again from the template with whatever form data came along, which for a file is none:
   a Word letter saved from Word came back as the template with empty fields. 8.7 had the same rule, but only

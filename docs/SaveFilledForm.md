@@ -64,7 +64,7 @@ UseFormTemplate / EditFilledForm  →  user fills in the form  →  SaveFilledFo
 
 ## Required Permissions
 
-- **Creating a new document**: The authenticated user must have **Add Document** permission on the destination folder (the parent of `path`).
+- **Creating a new document**: The authenticated user must have **Add Document** permission on the destination folder (the parent of `path`), and **Read** permission on the template at `templatePath` and on the Word or PDF document that form renders with, if it names one.
 - **Creating a new version**: The authenticated user must have **Check Out** and **Publish** permissions on the existing document at `path`. If the document is already checked out by another user, the call fails.
 
 ---
@@ -422,7 +422,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4090` | a document of that name is already in the folder |
 | `4041` | no folder at the parent of `path`, or no document at `templatePath` |
-| `4030` | the caller may not create documents there |
+| `4030` | the caller may not create documents there, or (a new document) cannot read the template at `templatePath` or the document that form renders with |
 | `5000` | a new document: the form's PDF or Word template could not be filled |
 | `4000` | a new version: the form's PDF or Word template could not be filled |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
