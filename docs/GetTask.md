@@ -248,7 +248,15 @@ The `<Attachments>` element lists documents attached to the task during executio
 
 ## Required Permissions
 
-Any authenticated user may call this API. Anonymous (unauthenticated) access is not permitted.
+An authenticated user who has a part in the task or may see the tasks of its document. That is whoever [GetTasks](GetTasks.md) would list the task for:
+
+- its assignee, whoever assigned it, and its supervisor (the workflow's supervisors included);
+- a member of the group the task still waits for, and the user it was redirected from;
+- an administrator, and a manager of the task's library;
+- anybody with a task of their own in the same workflow;
+- anybody who may read the review log of the task's document. With the default library policies that is every reader of the document.
+
+Anybody else is answered `4030`. A task id nothing matches is `4041`. Anonymous access is not permitted.
 
 ## Example
 

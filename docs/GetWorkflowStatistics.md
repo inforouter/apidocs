@@ -151,7 +151,7 @@ A running workflow that has no due date stored is never counted in `TotalOverdue
 ## Required Permissions
 
 - User must be authenticated (anonymous users cannot access workflow statistics)
-- User must have access to the specified domain
+- User must be able to reach the specified domain: a member of it, anybody when it allows anonymous access, or a role that administers it. A domain the caller cannot reach is answered as one that is not there, `4041`
 - No specific workflow permissions required to view statistics
 
 ## Use Cases

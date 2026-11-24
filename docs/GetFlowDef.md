@@ -177,7 +177,7 @@ Contains three sub-elements:
 
 ## Required Permissions
 
-Any authenticated user may call this API. Anonymous (unauthenticated) access is not permitted.
+An authenticated user who can reach the library named: a member of it, anybody when the library allows anonymous access, or a role that administers it. That is the rule [GetWorkflowDefinitions](GetWorkflowDefinitions.md) applies to the library it is given. A library the caller cannot reach is answered as a library that is not there, `4041`. Anonymous access is not permitted.
 
 ## Example
 

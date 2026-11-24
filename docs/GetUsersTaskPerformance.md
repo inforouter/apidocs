@@ -63,7 +63,8 @@ Returns a list of users with their task performance statistics, including due an
 ## Required Permissions
 
 - User must be authenticated (anonymous users cannot access this API)
-- No specific administrative permissions required
+- Administrators and User Managers receive a line for every user who has due tasks
+- Any other user receives their own line only, or no line when they have no due task. The call still succeeds
 
 ## Use Cases
 
