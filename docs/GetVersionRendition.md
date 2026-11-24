@@ -61,7 +61,7 @@ Empty and **successful**, not an error: a document nobody has asked Connect to p
 
 ## Required Permissions
 
-Any authenticated user with read access to the document.
+Any authenticated user with read access to the document. A version other than the published one also needs the right to read the document's versions. Without it the answer is `4030`; a document marked offline answers `4230`.
 
 ## Example
 
