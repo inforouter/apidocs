@@ -38,10 +38,10 @@ Prefer POST: a GET puts the password in the address, where proxies and server lo
 | `smtpSSL` | bool | No | `true`: the connection must be encrypted, with TLS from the start on port 465 and STARTTLS on any other port. `false` (default): STARTTLS is used when the server offers it |
 | `smtpConnectionTimeout` | int | Yes | Seconds to wait for the SMTP server, 1 to 600 |
 | `smtpSendUserName` | string | No | The account to sign in with. Empty: infoRouter does not sign in, and the saved password is cleared |
-| `smtpSendPassword` | string | No | The account's password. Empty or left out: the saved password is kept |
+| `smtpSendPassword` | string | No | The account's password. Empty or left out: the saved password is kept, as long as `smtpServer`, `smtpServerPort` and `smtpSendUserName` are the saved ones. When one of them changes, the password must be sent again |
 | `technicalContactEmail` | string | No | Who receives the technical status reports. Empty: nobody. Otherwise a valid email address |
 
-All settings are replaced. To change one, send the others as GetSmtpSettings returned them; leave `smtpSendPassword` empty to keep the password. The text values are trimmed.
+All settings are replaced. To change one, send the others as GetSmtpSettings returned them; leave `smtpSendPassword` empty to keep the password. The saved password belongs to the saved server, port and user name: a call that changes one of them and sends no password is refused with `4000` and changes nothing. The text values are trimmed.
 
 ## Response
 
