@@ -139,6 +139,8 @@ Hold on to the ticket and pass it as `authenticationTicket` to everything else.
 - The `ticket` value in the response is a GUID and must be stored by the client and passed as `authenticationTicket` in every subsequent API call.
 - Tickets use a **30-day sliding expiration** -" each successful API call resets the timer.
 - The system administrator account (`SysadminAccountName` in config) cannot generate tickets via this method.
+- **Wrong passwords slow the sign-in; they never lock an account.** Each wrong password typed for a user name adds one second to the wait before the next password for that name is looked at, right or wrong, up to 20 seconds. The right password signs in after that wait and clears the count; so does half an hour without a wrong password. The count is by user name, whatever address the calls come from, and is kept by each server on its own. A client should allow a sign-in at least 30 seconds before timing out.
+- At every tenth wrong password in a row for an existing account, the server writes the count and the caller's address to its error log and raises a `RepeatedWrongPasswords` server alert for administrators.
 - If Windows Authentication is enabled at the IIS/server level, all requests may be pre-authenticated by the OS; use `AuthenticateUserViaWindows` in that configuration.
 - Passwords are validated against the configured authentication source (native infoRouter database, LDAP, or an external authority defined in `appsettings.json`).
 - Use `LogOut` when the session is finished to release server-side resources.

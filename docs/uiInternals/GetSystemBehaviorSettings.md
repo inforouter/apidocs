@@ -58,7 +58,7 @@ Returns the system behavior settings including login logging configuration, logi
 |----------|------|---------|-------------|
 | `LogLogins` | boolean | false | Whether to log successful login events to the audit log |
 | `LogLoginAttempts` | boolean | false | Whether to log failed login attempts to the audit log |
-| `LoginDelay` | integer | 0 | Delay in milliseconds added to every failed login response (successful logins are not delayed). 0–2000; values outside are clamped on save. |
+| `LoginDelay` | integer | 0 | Delay in milliseconds added to every failed login response (successful logins are not delayed). 0–2000; values outside are clamped on save. Apart from this setting, repeated wrong passwords for one user name slow that name's sign-in by a second each, 20 at most (see [AuthenticateUser](../AuthenticateUser.md)). |
 | `AllowLibraryManagersToEditPolicy` | boolean | true | Whether library managers can view and edit the library policies (per-action rights and logging, via GetDomainPolicies/SetDomainPolicies) of the libraries they manage. It does not affect the password policy, which is system-wide and needs an administrator or Policy Manager. Default TRUE. |
 
 ## Required Permissions

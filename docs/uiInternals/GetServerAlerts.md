@@ -47,7 +47,7 @@ No alerts is `<response success="true" error="" />`. The most serious alerts com
 
 | Attribute | Type | Description |
 |-----------|------|-------------|
-| `Type` | string | The kind of alert: `WarehouseDiskSpaceLow` or `CustomerServicesUnreachable`. More kinds may be added; show an alert of a kind you do not know by its `Description`. |
+| `Type` | string | The kind of alert: `WarehouseDiskSpaceLow`, `CustomerServicesUnreachable` or `RepeatedWrongPasswords`. More kinds may be added; show an alert of a kind you do not know by its `Description`. |
 | `Subject` | string | What the alert is about when one kind can occur more than once: the disk. Empty otherwise. `Type` and `Subject` together identify the alert. |
 | `Severity` | string | `Warning`, `Critical` or `Fatal`. |
 | `SeverityValue` | int | The same as a number, for sorting and colouring: `2`, `3` or `4`. There is no `1`. |
@@ -73,6 +73,7 @@ No alerts is `<response success="true" error="" />`. The most serious alerts com
 |------|---------|-------------|----------|
 | `WarehouseDiskSpaceLow` | the disk | A disk that holds a warehouse path has less than 10 % free space. | Warning; Critical under 2 % |
 | `CustomerServicesUnreachable` | empty | The license requires the server to be online and infoRouter customer services cannot be reached. The description names the day the application will stop: 30 days after the first failure. | Warning; Critical in the last 7 days; Fatal once the application has stopped |
+| `RepeatedWrongPasswords` | the user name | Wrong passwords were typed for one account 10 times in a row, and again at every further 10. `Detail` gives the count, the address the last one came from and the time. The account is not locked: its sign-in is only slowed (see [AuthenticateUser](../AuthenticateUser.md)). The server does not remove this alert; an administrator dismisses it. | Warning |
 
 ### Error Response
 ```xml
