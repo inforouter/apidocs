@@ -135,8 +135,9 @@ the matching rows with every column of the query.
 
 ### How to write the SQL
 
-Write `<%=VALUE%>` where the typed text belongs. When the options are asked for, the server replaces
-it with the `OptionFilter` value and runs the sentence.
+Write `<%=VALUE%>` where the typed text belongs. When the options are asked for, the server runs the
+sentence with the `OptionFilter` value in that place. The text is sent to the database as a query
+parameter; it never becomes part of the sentence.
 
 ```sql
 SELECT TOP 50
@@ -151,14 +152,18 @@ ORDER  BY StateName
 | Rule | Why |
 |------|-----|
 | The placeholder is exactly `<%=VALUE%>`, in upper case. | It is matched as written; `<%=value%>` is left in the sentence as ordinary text, so the filter is not applied and nothing matches. |
-| Always put it **inside a single-quoted string**: `'<%=VALUE%>%'`. | The text is pasted into the sentence, not sent as a query parameter. The server doubles any single quote in it, which keeps it inside the string and nowhere else. |
-| It may appear more than once. | Every occurrence is replaced with the same text. |
-| Limit the rows (`TOP 50` here). | An empty `OptionFilter` leaves `LIKE '%'`, which matches every row. |
+| Put it **inside a single-quoted string**: `'<%=VALUE%>%'`. | The whole string, with the typed text in the placeholder's place, is sent as one text parameter (`N'...'` as a Unicode one). Outside a string the placeholder is a text parameter of its own, compared as the database converts it: `WHERE Id = <%=VALUE%>` fails on text that is not a number. |
+| It may appear more than once. | Every occurrence takes the same text. |
+| Limit the rows (`TOP 50` here). | An empty `OptionFilter` makes it `LIKE '%'`, which matches every row. |
 | Give every column a name with `AS`, using letters, digits and underscores only. | Each column name becomes an attribute name on `<option>`. A name with a space in it is not a valid attribute name and the call fails with `4200`. |
 | Give every column a different name. | Two columns with the same name end up as one attribute. |
 
 A `%` or `_` typed by the user is not escaped, so it works as a `LIKE` wildcard. A sentence without the
 placeholder ignores `OptionFilter` and always returns the same rows.
+
+When the database refuses the sentence, an administrator is answered with the database's own
+message. Other users are told only that the options could not be read; the message is written to
+the server's error log.
 
 ### Saving it
 
@@ -250,7 +255,7 @@ column of the query is an attribute named after it:
 |----------------|---------------------|--------|
 | `Te` | `LIKE 'Te%'` | the rows whose name starts with "Te" |
 | *(empty)* | `LIKE '%'` | every row, up to the limit in the sentence |
-| `O'B` | `LIKE 'O''B%'` | the quote is doubled, so "O'Brien" is searched for |
+| `O'B` | `LIKE 'O''B%'` | a quote is text like any other, so "O'Brien" is searched for |
 
 The server returns every column and attaches no meaning to them: which attribute is stored as the
 field's value and which are only shown is decided by the client. A column that is null in the database
