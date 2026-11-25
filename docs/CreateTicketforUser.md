@@ -2,7 +2,7 @@
 
 **Available in:** infoRouter 8.7 and 9.x
 
-Creates an authentication ticket for any specified infoRouter user without requiring that user's password. Instead, a server-side **trusted user password** (configured in the application settings) is presented by the calling application. This enables secure server-to-server impersonation and integration scenarios.
+Creates an authentication ticket for any specified infoRouter user without requiring that user's password. Instead, the calling application presents the password of the server's **trusted account**, and calls from an address the server accepts. This enables secure server-to-server impersonation and integration scenarios.
 
 A typical use case is a trusted back-end service that needs to act on behalf of different users without storing or knowing individual passwords.
 
@@ -22,10 +22,10 @@ A typical use case is a trusted back-end service that needs to act on behalf of 
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `TrustedUserPwd` | string | Yes | The trusted user password configured in the infoRouter server's application settings (`appsettings.json`). This is a shared server-side secret, not the target user's password. |
+| `TrustedUserPwd` | string | Yes | The password of the trusted account, the `TrustedLDAPAccount` of the server's sign-on settings (`config\signon-setting.json`). The account's authentication authority checks it. This is a shared server-side secret, not the target user's password. |
 | `UserName` | string | Yes | The login name of the infoRouter user for whom the ticket is created. The system administrator account cannot be impersonated via this method. |
 
-> **Note:** This method does not require an `authenticationTicket`. Access is controlled solely by the `TrustedUserPwd` server secret.
+> **Note:** This method does not require an `authenticationTicket`. Access is controlled by the caller's address and the `TrustedUserPwd` server secret.
 
 ## Response
 
@@ -53,8 +53,25 @@ A typical use case is a trusted back-end service that needs to act on behalf of 
 ## Required Permissions
 
 - No infoRouter authentication ticket is required.
-- The caller must know the **trusted user password** configured on the server.
+- The caller must know the password of the **trusted account** configured on the server.
+- The call must come from an **accepted address**: see below.
 - The system administrator account (configured as `SysadminAccountName` in `appsettings.json`) **cannot** be impersonated -" attempting to do so always returns `[902]`.
+
+## Accepted addresses
+
+The server accepts this call only from the addresses listed with the trusted account, in `TrustedLDAPAccountAddresses` of `config\signon-setting.json`:
+
+```json
+"TrustedLDAPAccount": "svc-tickets@LDAP1",
+"TrustedLDAPAccountAddresses": [ "10.1.2.3", "192.168.5.0/24" ]
+```
+
+- Each entry is an IP address (IPv4 or IPv6) or a network in CIDR form.
+- **No address listed: only the server itself is accepted**, that is a caller on the same machine (the loopback address, or the server's own address). This is the default.
+- With addresses listed, only those are accepted. List `127.0.0.1` and `::1` as well if a program on the server itself also calls.
+- The address is the one the connection comes from. A proxy or load balancer in front of infoRouter is that address for every caller behind it, so list its address only when nobody else can reach infoRouter through it.
+- Any other caller is answered `4030` with its address in the message, before the password or the user name is looked at. The message tells the administrator which address to list.
+- A change to the file takes effect after [FlushApplicationCache](FlushApplicationCache.md) or a restart.
 
 ## Example
 
@@ -126,7 +143,9 @@ Keep the trusted password on a server. Anything holding it can sign in as anyone
 
 ## Notes
 
-- **Trusted password is a server secret:** The `TrustedUserPwd` value is set in `appsettings.json` on the infoRouter server. It is not a user password and is not stored in the user database. Treat it like an API key -" rotate it periodically and never expose it in client-side code.
+- **Trusted password is a server secret:** `TrustedUserPwd` is the password of the trusted account named in `config\signon-setting.json` on the infoRouter server. It is not an infoRouter user's password and is not stored in the user database. Treat it like an API key -" rotate it periodically and never expose it in client-side code.
+- **No trusted account, no tickets:** while `TrustedLDAPAccount` is empty, which is the default, every call is refused with `4010`. So is a call with an empty `TrustedUserPwd`.
+- **A wrong trusted password is answered slowly:** after one second at least, or the server's login delay when that is longer.
 - **Sysadmin is always blocked:** Creating a ticket for the system administrator account is explicitly prevented regardless of the trusted password. This is a hardcoded security constraint.
 - **Ticket privileges:** The returned ticket carries the full permissions of the impersonated user. Any subsequent API call using this ticket is indistinguishable from the user having logged in normally.
 - **Ticket expiry:** The created ticket uses the standard 30-day sliding expiration.
@@ -146,11 +165,13 @@ The `errorCode` values this operation returns, checked against a running server:
 
 | `errorCode` | When |
 |---:|---|
-| `4010` | `[900]` the trusted password is wrong |
+| `4030` | The call does not come from an accepted address (see Accepted addresses). Checked first |
+| `4010` | `[900]` the trusted password is wrong or empty, or the server has no trusted account |
 | `4000` | `[902]` the account may not be issued a ticket at all - the system administrator account is one |
 
 
 | Error | Description |
 |-------|-------------|
+| `Access denied. CreateTicketforUser is not accepted from this address (address).` | The caller's address is not listed in `TrustedLDAPAccountAddresses`, or none is listed and the caller is not the server itself |
 | `[902] Ticket generation are not allowed for this user.` | The specified `UserName` is the system administrator account, which cannot be impersonated |
 | `[900] Authentication failed` | The `TrustedUserPwd` is incorrect, the user does not exist, or the user account is inactive |

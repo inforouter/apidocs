@@ -48,6 +48,9 @@ Returns the sign-on settings in effect: the external authentication authorities,
     </OidcProviders>
     <SysadminCheckAccount>admin@LDAP1</SysadminCheckAccount>
     <TrustedLDAPAccount>svc-tickets@LDAP1</TrustedLDAPAccount>
+    <TrustedLDAPAccountAddresses>
+      <Address>10.1.2.3</Address>
+    </TrustedLDAPAccountAddresses>
     <SysadminTempPasswordSet>false</SysadminTempPasswordSet>
     <Session>
       <ProfileExpirationTime>30</ProfileExpirationTime>
@@ -67,6 +70,7 @@ Returns the sign-on settings in effect: the external authentication authorities,
 | `OidcProviders` | The OpenID Connect providers the sign-in page offers (see [GetSignInOptions](GetSignInOptions.md)). `ClientSecret` is masked: eight asterisks and the secret's last 10 characters, enough to tell which secret is in use (a secret shorter than 20 characters shows only its last half). `ClientSecretSet` says whether there is one. `Scopes` is space separated. The callback address registered with the provider is `/oidc/callback/{Name}`. |
 | `SysadminCheckAccount` | `user@authority`. When set, sysadmin's password is also accepted when that authority accepts it for that account. Empty: not used. |
 | `TrustedLDAPAccount` | `user@authority`. [CreateTicketforUser](../CreateTicketforUser.md) callers sign in with this account's password. Empty: not used. |
+| `TrustedLDAPAccountAddresses` | The addresses [CreateTicketforUser](../CreateTicketforUser.md) is accepted from, one `Address` each: an IP address or a network in CIDR form (`192.168.5.0/24`). Empty: only from the server itself. An entry that is neither is not used and is named in `Warnings`. |
 | `SysadminTempPasswordSet` | Whether a temporary password is set for sysadmin. It is stored only as a salted hash and cannot be read back. |
 | `Session` | How a signed-in session behaves; see Session below. |
 | `Warnings` | Entries in the file that are not in use (a provider without a ClientId, a name listed twice, ...), and accounts naming an authority that is not listed. Empty when all is in use. |
@@ -120,6 +124,7 @@ authenticationTicket=abc123
                          "UsernameClaim": "preferred_username", "UsePkce": false, "GetClaimsFromUserInfoEndpoint": true } ],
     "SysadminCheckAccount": "admin@LDAP1",
     "TrustedLDAPAccount": "svc-tickets@LDAP1",
+    "TrustedLDAPAccountAddresses": [ "10.1.2.3" ],
     "SysadminTempPassword": "...",
     "Session": { "ProfileExpirationTime": 30, "OfficeEditExpirationTimeOffsetInHours": 48, "DavExpirationTimeOffsetInDays": 30,
                  "HttpOnlyCookies": true, "ShareTicketWithCustomPageAndForms": false }
@@ -130,5 +135,6 @@ authenticationTicket=abc123
 - A `ClientSecret` typed into the file in plain text is encrypted in the file, and a `SysadminTempPassword` typed in plain text is replaced by its salted hash, when infoRouter reads it.
 - Edit the file and call [FlushApplicationCache](FlushApplicationCache.md) to apply a change without a restart. OpenID Connect providers follow too: a new one can be signed in with at once, a changed one uses its new settings from its next sign-in, a removed one is no longer offered.
 - Every sign-in with the temporary password is written to the error log, unless it is also sysadmin's own password. Remove `SysadminTempPassword` from the file once it is no longer needed.
+- `TrustedLDAPAccountAddresses` is new in 9.0.300 and is not in an upgraded file: after an upgrade from 8.7, CreateTicketforUser is accepted only from the server itself until the calling application's address is added.
 - infoRouter 8.7 kept the authorities, `TrustedLDAPAccount`, `SysadminCheckAccount`, `SysadminTempPassword` and the session values in `web.config`; the upgrade to 9.0 moves them to this file. An 8.7 `web.config` without `httpOnlyCookies` gets `true`.
 - [GetSignInOptions](GetSignInOptions.md) returns the provider and authority names to everyone, and [GetApplicationParameters](../getApplicationParameters.md) the authority names to administrators.
