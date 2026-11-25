@@ -110,6 +110,7 @@ await call('ChangeUserPassword1', {
 
 ## Notes
 
+- **Your other sessions end:** changing your own password keeps the session you do it in and ends every other session of yours: other browsers, WebDAV mounts (their URLs must be created again) and Office editing sessions, so save and close documents open in Office first. A password set for another user ends all of that user's sessions. A refused change ends nothing.
 - **The current password is checked like a sign-in:** a wrong one is written to the login log as a failed sign-in and waits out the configured login delay, as a failed `AuthenticateUser` does.
 - **Windows authentication:** with Windows authentication on there is no infoRouter password to confirm, and `CurrentPassword` is not checked.
 - **Only infoRouter passwords:** a user signing in through an external authority (LDAP, Active Directory) has no infoRouter password to change; the call is refused.

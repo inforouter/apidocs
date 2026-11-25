@@ -126,6 +126,7 @@ A wrong or spent secret is refused, so treat a thrown error as "ask them to star
 - **`secretText` format:** The token must be a valid GUID string. Any other format (e.g. a plain word or partial GUID) is rejected immediately before any database lookup.
 - **Token expiry:** The reset token has a server-defined expiration time. Attempting to use an expired token fails with the same error as an invalid token, to prevent information leakage.
 - **Single-use token:** Once the password is changed successfully, the reset token is deleted and cannot be reused.
+- **The user's sessions end:** a successful reset ends every session of the user, WebDAV mounts and Office editing sessions included. Whoever was signed in with the forgotten password is signed out.
 - **Same-password restriction:** The new password must differ from the user's current password. Attempting to set the same password fails.
 - **Password policy enforcement:** The new password is validated against the application's password complexity rules (minimum length, character requirements, etc.) configured in `GetAuthenticationAndPasswordPolicy`. If the new password does not comply, the call fails with a descriptive policy error message.
 - **External authentication users:** This API only works for users whose authentication source is the native infoRouter database. Users who authenticate via LDAP, Active Directory, or another external authority cannot change their password through infoRouter and must use their identity provider.

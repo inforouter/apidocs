@@ -173,6 +173,8 @@ handing back a mount path that looks usable but is already expired. `customExpir
 
 - The returned URL is **root-level WebDAV** -" it gives access to all domains and folders the user is permitted to browse, not a specific document.
 
+- The mount URL stops working when the user's **password is changed or reset**, whatever its expiry date, and when the account is disabled or deleted. Request a new URL afterwards.
+
 - A **separate DAV session ticket** is created for the URL. This ticket is independent of the caller's authentication ticket and can be handed to a WebDAV client without exposing the original ticket.
 
 - The ticket embedded in the URL expires at `customExpirationDate`. After expiry, the mount URL stops working and a new URL must be requested.

@@ -113,6 +113,7 @@ The old password stops working immediately, including any session holding a tick
 
 - **Same-password restriction:** The new password must differ from the user's current password. Submitting the same password is rejected.
 - **Password policy enforcement:** The new password is validated against the application's password complexity rules (minimum length, required character types, etc.) as configured in `GetAuthenticationAndPasswordPolicy`. If the password does not comply, the call fails and the response `error` attribute contains a descriptive message identifying the unmet rule.
+- **The user's sessions end:** a password set for another user ends every session of that user: browser sessions, WebDAV mounts and Office editing sessions. The user signs in again with the new password. Changing your own password keeps the session you do it in and ends your other ones.
 - **No current password:** Setting another user's password takes no password of theirs - the caller's right is what decides. Your own password needs your current one, through [ChangeUserPassword1](ChangeUserPassword1.md).
 - **Use `ChangePasswordUsingSecretText` for unauthenticated resets:** If the user has forgotten their password and cannot log in, use the `ForgotPassword` / `ForgotPasswordByUserName` + `ChangePasswordUsingSecretText` flow instead.
 
