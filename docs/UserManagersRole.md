@@ -28,6 +28,10 @@ values: `ListingGroupMembershipOfUser`, `CreateUser`, `ListUsers`, `UpdateUserPr
    `4030`, "Access denied. Only administrators can change an administrator's account." Reads and transfers are
    not in that list (transfers have their own guard, see the Transfers table). Rerouting joined it in 9.0.200;
    the user an administrator's tasks are redirected to may still pass them on (step 4 is asked first).
+   The same actions on a user who holds another administrative role (a member of a group with an id up to 1000)
+   are refused unless the caller holds every role that user holds, or is that user: `4030`, "Access denied. The
+   account of a user who holds an administrative role can be changed only by administrators or by users who
+   hold the same roles." See [Who may change an administrator's account](rules/administrator-account.md).
 3. `IsAllowed`: self first (only for the actions marked *self* below, and only when the object is a USER and is
    the caller), then membership of a required role group, then, when the action allows it and a library id was
    passed, the library managers of that library (`SecurityFunctions.CheckDomainManagementAsync`). A library id
@@ -129,6 +133,7 @@ home library.
 | Action | Web service calls | Who can | Error returned |
 |---|---|---|---|
 | Change an administrator's account: name, status, type, password, e-mail, preferences, task redirection, property set rows; delete it; take its work | the calls marked with the administrator's-account guard above, and the Transfer calls with an administrator as from-user | Administrators | `4030` "Access denied. Only administrators can change an administrator's account." |
+| Change the account of a user who holds a role they do not hold themselves (an Audit, Policy, R&D or Search Manager): name, status, type, password, e-mail, preferences, task redirection, property set rows; delete it | the calls marked with the administrator's-account guard above | Administrators; a user who holds the same roles | `4030` "Access denied. The account of a user who holds an administrative role can be changed only by administrators or by users who hold the same roles." |
 | Change their own name or authentication source | [UpdateUserProfile](UpdateUserProfile.md) on their own account | Administrators; another User Manager; the managers of their home library | `4030`, the role list |
 | Add or remove members of the six role groups (ids 100 to 105), or of any group with an id up to 1000 | [AddUsergroupMember](AddUsergroupMember.md), [RemoveUsergroupMember](RemoveUsergroupMember.md) | Administrators | `4030` "Access denied. This action is restricted to the following roles: The system administrator" |
 | Rename or delete a role group | [UpdateUserGroupName](UpdateUserGroupName.md), [DeleteUsergroup](DeleteUsergroup.md) | nobody | `4000` "System user groups cannot be renamed." / "System user groups cannot be deleted." |
