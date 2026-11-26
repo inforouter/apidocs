@@ -200,6 +200,7 @@ nav:
     - UpdateURLDocument: UpdateURLDocument.md
     - UpdateVersionComment: UpdateVersionComment.md
     - PruneDocumentVersions: PruneDocumentVersions.md
+    - PruneFolderVersions: PruneFolderVersions.md
     - GetVersionRendition: GetVersionRendition.md
     - GetDocumentSummary: GetDocumentSummary.md
     - SetDocumentSummary: SetDocumentSummary.md

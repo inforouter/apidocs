@@ -41,7 +41,7 @@ Deletes old versions of a document, retaining the N most recent published and M 
 
 ## Required Permissions
 
-The calling user must have sufficient permissions to delete document versions.
+The library's **Folder Prune** policy decides: with the default policy the document's owner, a library manager, or a user with the Change right on the document.
 
 ## Pruning Rules
 
@@ -102,9 +102,8 @@ await call('PruneDocumentVersions', {
 });
 ```
 
-**Both counts must be 1 or greater.** `0` and negative values are refused with `4000` - there is no
-way to ask this operation to leave a document with no versions, which is the point of it. The refusal
-is a translated message; it used to be an untranslated English literal.
+**`keepPublished` must be 1 or greater, `keepUnpublished` 0 or greater.** Anything less is refused with
+`4000` - there is no way to ask this operation to leave a document with no versions, which is the point of it.
 
 A document with fewer versions than the counts allow is a success that removes nothing.
 
@@ -118,6 +117,7 @@ A document with fewer versions than the counts allow is a success that removes n
 ## Related APIs
 
 - [GetDocumentVersions](GetDocumentVersions.md) — Get the complete version history for a document.
+- [PruneFolderVersions](PruneFolderVersions.md) — Prune every document in a folder, optionally with its subfolders.
 - [DeleteDocumentVersion](DeleteDocumentVersion.md) — Permanently delete a single specific version.
 
 ## Error Codes
@@ -127,7 +127,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
-| `4000` | `keepPublished` or `keepUnpublished` is less than 1 |
+| `4000` | `keepPublished` is less than 1, or `keepUnpublished` is less than 0 |
 | `4041` | no document at that path - including a folder path, and one the caller may not see |
 | `4030` | the caller may not delete versions here |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

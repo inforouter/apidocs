@@ -31,7 +31,7 @@ HTTP knows the bands. The text is for people and changes with the language; bran
 ## MultiStatus
 
 An operation that walks a tree and acts on each item - SetOwner, the folder forms of DisposeItem,
-TransferToExternalAgency, SetFolderCutoffDate, CreateDomainFromTemplate - does not stop at the first refusal. It
+TransferToExternalAgency, SetFolderCutoffDate, PruneFolderVersions, CreateDomainFromTemplate - does not stop at the first refusal. It
 logs the item and goes on, and answers `success="false"` with `errorCode="2070"` and one `<log>` entry per refused
 item, each with `<item>` and `<error>`. Everything not in the log was done. A caller that wants all or nothing
 must undo it; the operation's page says how.

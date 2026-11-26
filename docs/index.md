@@ -171,6 +171,7 @@ The pages describe the API as version 9 answers it. On an 8.7 server the same AP
 - [IsLockPossible](IsLockPossible.md) - Check whether the current user can lock (check out) the document at the specified path
 - [Lock](Lock.md) - Lock (check out) the document or all documents in a folder at the specified path
 - [PruneDocumentVersions](PruneDocumentVersions.md) - Delete old document versions retaining the N most recent published and M most recent unpublished
+- [PruneFolderVersions](PruneFolderVersions.md) - Prune the versions of every document in a folder, optionally with its subfolders; refused documents come back in a log
 - [PublishDocument](PublishDocument.md) - Set the published version of a document
 - [RegisterEmail](RegisterEmail.md) - Register an email message as a document in infoRouter
 - [RegisterEmail1](RegisterEmail1.md) - Register an email message as a document in infoRouter and set user-defined keywords
