@@ -58,6 +58,7 @@ Returns the sign-on settings in effect: the external authentication authorities,
       <DavExpirationTimeOffsetInDays>30</DavExpirationTimeOffsetInDays>
       <HttpOnlyCookies>true</HttpOnlyCookies>
       <ShareTicketWithCustomPageAndForms>false</ShareTicketWithCustomPageAndForms>
+      <StrictTransportSecurity>false</StrictTransportSecurity>
     </Session>
     <Warnings />
   </SignOnSettings>
@@ -85,6 +86,7 @@ Returns the sign-on settings in effect: the external authentication authorities,
 | `DavExpirationTimeOffsetInDays` | `30` | Days a WebDAV session lasts, 1 to 365. |
 | `HttpOnlyCookies` | `true` | The `ticket` cookie is hidden from page scripts, so injected code cannot steal a session. `false` is logged as a warning. |
 | `ShareTicketWithCustomPageAndForms` | `false` | The user's session ticket is written into custom pages and forms, for their scripts to call the API with. |
+| `StrictTransportSecurity` | `false` | Answers over HTTPS carry `Strict-Transport-Security: max-age=31536000` (HSTS): a browser that has seen it refuses plain HTTP for the server's host name for a year, on every port. Turn it on only when everything served under that host name is on HTTPS with a certificate browsers trust. Never sent over plain HTTP. Applies without a restart. |
 
 A number outside its range is brought inside it, with a warning in `Warnings`. The values are those in effect. `Session` may also hold elements for compatibility switches support turns on for a particular integration; each appears only while it is on, and its being on is listed in `Warnings`.
 
@@ -127,7 +129,8 @@ authenticationTicket=abc123
     "TrustedLDAPAccountAddresses": [ "10.1.2.3" ],
     "SysadminTempPassword": "...",
     "Session": { "ProfileExpirationTime": 30, "OfficeEditExpirationTimeOffsetInHours": 48, "DavExpirationTimeOffsetInDays": 30,
-                 "HttpOnlyCookies": true, "ShareTicketWithCustomPageAndForms": false }
+                 "HttpOnlyCookies": true, "ShareTicketWithCustomPageAndForms": false,
+                 "StrictTransportSecurity": false }
   }
   ```
 
