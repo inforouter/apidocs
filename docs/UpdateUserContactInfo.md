@@ -4,6 +4,8 @@
 
 Updates the email address and mobile number of the specified infoRouter user in a single call.
 
+> **Obsolete.** Use [UpdateUserContactInfo1](UpdateUserContactInfo1.md) instead. `UpdateUserContactInfo` remains functional for backward compatibility: it still updates another user by right, and your own mobile number. It **refuses a change of your own e-mail address** when you sign in with an infoRouter password: that takes your current password, which `UpdateUserContactInfo1` asks for in its `currentPassword` parameter. The refusal is `4000` and names the new calls.
+
 ## Endpoint
 
 ```

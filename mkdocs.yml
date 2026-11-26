@@ -303,6 +303,7 @@ nav:
     - AddUsergroupMember: AddUsergroupMember.md
     - RemoveUsergroupMember: RemoveUsergroupMember.md
     - UpdateUserEmail: UpdateUserEmail.md
+    - UpdateUserEmail1: UpdateUserEmail1.md
     - UpdateUserGroupName: UpdateUserGroupName.md
     - UpdateUserGroupName1: UpdateUserGroupName1.md
     - UpdateUserPreferences: UpdateUserPreferences.md
@@ -314,6 +315,7 @@ nav:
     - RegisterEmail2: RegisterEmail2.md
     - RegisterEmail3: RegisterEmail3.md
     - UpdateUserContactInfo: UpdateUserContactInfo.md
+    - UpdateUserContactInfo1: UpdateUserContactInfo1.md
     - SendWelcomeEmailForUser: SendWelcomeEmailForUser.md
 
   - Domains:

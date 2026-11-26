@@ -15,7 +15,7 @@ guarded; a change is.
 | Action | Operations |
 |---|---|
 | Name, authentication source, status, type | UpdateUserProfile, ChangeUserStatus, ChangeUserType |
-| E-mail, mobile number, preferences | UpdateUserContactInfo, UpdateUserEmail, UpdateUserPreferences |
+| E-mail, mobile number, preferences | UpdateUserContactInfo, UpdateUserContactInfo1, UpdateUserEmail, UpdateUserEmail1, UpdateUserPreferences |
 | Password | ChangeUserPassword |
 | Delete | DeleteUser, DeleteUser1 |
 | Task redirection: set, remove, reroute | SetUserTaskRedirection, RemoveUserTaskRedirection, RerouteUserTaskRedirection |
@@ -26,7 +26,8 @@ guarded; a change is.
 
 - An **administrator**: the `sysadmin` account or a member of `[Administrators]`.
 - The account **itself**, for what any user may do to their own account (ChangeUserPassword1 with the current
-  password, contact details, preferences).
+  password; the e-mail address with the current password too, UpdateUserEmail1 and UpdateUserContactInfo1;
+  mobile number, preferences).
 - **Rerouting** an administrator's tasks: also the user those tasks are currently redirected to, who passes
   them on; that recipient is the administrator's own choice.
 - **Giving** work to an administrator (a transfer with an administrator as the to-user) is not guarded.

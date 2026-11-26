@@ -2,6 +2,8 @@
 
 **Available in:** infoRouter 8.7 and 9.x
 
+> **Obsolete.** Use [UpdateUserEmail1](UpdateUserEmail1.md) instead. `UpdateUserEmail` remains functional for backward compatibility: it still updates another user by right. It **refuses a change of your own e-mail address** when you sign in with an infoRouter password: that takes your current password, which `UpdateUserEmail1` asks for in its `CurrentPassword` parameter. The refusal is `4000` and names the new calls.
+
 Updates the email address of the specified infoRouter user.
 
 ## Endpoint
@@ -46,7 +48,7 @@ Updates the email address of the specified infoRouter user.
 
 **An administrator's account** (the `sysadmin` account or a member of `[Administrators]`) can be changed by administrators only; anyone else is refused with `4030`. See [AdministrativeRoles](AdministrativeRoles.md).
 
-**System administrator** or the **user themselves.** A user can update their own email address; a system administrator can update any user's email.
+**Another user's address:** the User Manager role, or managing a library the user belongs to. **Your own address** is not changed here when you sign in with an infoRouter password: use [UpdateUserEmail1](UpdateUserEmail1.md).
 
 ---
 

@@ -470,8 +470,10 @@ The pages describe the API as version 9 answers it. On an 8.7 server the same AP
 - [GetLocalUsers](GetLocalUsers.md) - Get direct (local) user members of a domain/library
 - [GetUser](GetUser.md) - Get full properties of a specific user
 - [SendWelcomeEmailForUser](SendWelcomeEmailForUser.md) - Send a welcome email to a user with login URL and password reset link (admin only)
-- [UpdateUserContactInfo](UpdateUserContactInfo.md) - Update a user's email address and mobile number
-- [UpdateUserEmail](UpdateUserEmail.md) - Update a user's email address
+- [UpdateUserContactInfo](UpdateUserContactInfo.md) - **[Obsolete]** Update another user's email address and mobile number — use UpdateUserContactInfo1 instead
+- [UpdateUserContactInfo1](UpdateUserContactInfo1.md) - Update a user's email address and mobile number; your own address with your current password
+- [UpdateUserEmail](UpdateUserEmail.md) - **[Obsolete]** Update another user's email address — use UpdateUserEmail1 instead
+- [UpdateUserEmail1](UpdateUserEmail1.md) - Update a user's email address; your own with your current password
 - [UpdateUserPreferences](UpdateUserPreferences.md) - Update a user's display and notification preferences
 - [UpdateUserProfile](UpdateUserProfile.md) - Update a user's name, username, and authentication source
 - [UserExists](UserExists.md) - Check if a username exists
