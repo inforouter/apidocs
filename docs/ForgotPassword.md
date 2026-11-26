@@ -115,15 +115,17 @@ Mails a secret to the address on the account, which `ChangePasswordUsingSecretTe
 await call('ForgotPassword', { emailAddress: 'jsmith@example.com' });
 ```
 
-An address nobody has is refused rather than silently accepted, so do not show the error to the
-person typing it - it tells them whether the address has an account.
+An address nobody has is answered like one that has an account: success. Show the person the same
+message either way.
 
 ## Notes
 
 - **Token expiry:** The reset token is valid for **1 hour** from the time the email is sent. After expiry it cannot be used.
-- **Multiple accounts per email:** If more than one infoRouter user account is registered with the supplied email address, a separate reset email is sent for each account. The API returns success only after all emails have been dispatched.
+- **Multiple accounts per email:** If more than one infoRouter user account is registered with the supplied email address, a separate reset email is sent for each account.
 - **External-auth users:** For accounts managed by an external authentication source (Windows/NTLM, LDAP, Active Directory), no reset link is generated. Instead, the user receives an informational email stating that their account is managed externally and they should contact their administrator.
-- **Email not found returns an error:** Unlike some implementations that silently succeed to avoid email enumeration, this API **returns a failure** when no account is found for the given email address. Applications that wish to hide account existence should handle this error response without exposing it to the end user.
+- **The answer is the same whether or not there is such a user.** The call answers success for any address that is not empty, and a mail goes out only if an account has it. Tell the person "if there is an account, a mail is on its way"; the answer cannot tell you more, and that is the point: it does not say which addresses are users'.
+- **A user is sent at most 3 reset mails an hour.** Each mail carries a new token that replaces the one before. Further requests within the hour are answered success and send nothing, so the last token mailed stays valid for its hour. The count is kept by each server on its own.
+- **A mail that could not be prepared is not reported to the caller.** It is written to the server's error log.
 - **Empty email rejected:** Passing an empty or blank `emailAddress` returns an error immediately without any database lookup.
 - **Email format:** The reset email is sent in the user's preferred format (HTML or plain text) and in the user's preferred language, both taken from the user's profile settings.
 - **Alternative:** Use `ForgotPasswordByUserName` to initiate a reset by login name instead of email address.
@@ -139,11 +141,9 @@ The `errorCode` values this operation returns, checked against a running server:
 
 | `errorCode` | When |
 |---:|---|
-| `4000` | no account has that address |
+| `4000` | `emailAddress` is empty |
 
 
 | Error | Description |
 |-------|-------------|
 | `Please enter your Email address.` | The `emailAddress` parameter was empty or not supplied |
-| `No user found with this email` | No infoRouter account has the supplied email address registered |
-| Email send failure message | The SMTP service failed to send the email for one or more matched accounts; the error message includes the affected user name(s) |

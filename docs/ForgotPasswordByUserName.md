@@ -124,7 +124,9 @@ await call('ForgotPasswordByUserName', { userName: 'jsmith' });
 - **Single account:** Because `userName` is unique in infoRouter, exactly one account is processed per call -" unlike `ForgotPassword` which may match multiple accounts sharing the same email address.
 - **External-auth users:** For accounts managed by an external authentication source (Windows/NTLM, LDAP, Active Directory), no reset token is generated. Instead, the user receives an informational email stating their account is externally managed and they should contact their administrator.
 - **Empty user name rejected:** Passing an empty or blank `userName` returns an error immediately without any database lookup.
-- **Returns an error if user not found:** Unlike some implementations that silently succeed, this API returns a failure when the specified `userName` does not exist. Applications wishing to avoid user-name enumeration should suppress this error response before presenting feedback to end users.
+- **The answer is the same whether or not there is such a user.** The call answers success for any user name that is not empty, and a mail goes out only if an account has it. Tell the person "if there is an account, a mail is on its way"; the answer cannot tell you more, and that is the point: it does not say which names are users'.
+- **A user is sent at most 3 reset mails an hour.** Each mail carries a new token that replaces the one before. Further requests within the hour are answered success and send nothing, so the last token mailed stays valid for its hour. The count is kept by each server on its own.
+- **A mail that could not be prepared is not reported to the caller.** It is written to the server's error log.
 - **Email format and language:** The reset email is sent in the user's preferred format (HTML or plain text) and in the user's preferred language, both taken from the user's profile settings.
 - **Alternative:** Use `ForgotPassword` to initiate a reset by registered email address instead of login name.
 
@@ -139,11 +141,9 @@ The `errorCode` values this operation returns, checked against a running server:
 
 | `errorCode` | When |
 |---:|---|
-| `4041` | no account has that user name |
+| `4000` | `userName` is empty |
 
 
 | Error | Description |
 |-------|-------------|
 | `User name field cannot be empty.` | The `userName` parameter was empty or not supplied |
-| `User not found` | No infoRouter account exists with the specified `userName` |
-| Email send failure message | The SMTP service failed to deliver the reset email |

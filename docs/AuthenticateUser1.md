@@ -143,6 +143,7 @@ Leave `Lang` empty and the browser's `Accept-Language` decides.
 - If an unrecognised or unsupported language code is supplied, the server falls back to the system default language.
 - The returned `ticket` must be stored by the client and passed as `authenticationTicket` in every subsequent API call.
 - Tickets use a **30-day sliding expiration** -" each successful API call resets the timer.
+- **A sign-in that fails has one answer.** A user name nobody has, a wrong password, and a wrong password for a disabled account are answered alike, `4010` with the same text, and take the same time: the answer does not say which names are users. What is wrong with an account - it is disabled, the license has no free seat - is said only to a caller who gave the account's password; the code is still `4010` and the text names the reason.
 - To simply authenticate without specifying a language, use `AuthenticateUser`.
 
 ## Related APIs
@@ -159,11 +160,11 @@ The `errorCode` values this operation returns, checked against a running server:
 
 | `errorCode` | When |
 |---:|---|
-| `4010` | `[900]` wrong password, unknown user, or a disabled account |
+| `4010` | `[900]` the sign-in was refused: a wrong user name or password (one text for both), or, with the right password, an account that cannot be signed in to (the text says why) |
 | `6010` | `[900]` the anonymous account, on a licence without Anonymous Access; a client can stop offering guest access |
 
 
 | Error | Description |
 |-------|-------------|
-| `[900] Authentication failed` | The user name or password is incorrect, or the account is disabled/does not exist |
+| `[900] Authentication failed` | The user name or password is incorrect; or the password is right and the account is disabled or has no free license seat |
 | `[902] Ticket generation not allowed` | The account is not permitted to generate API tickets |

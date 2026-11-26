@@ -179,5 +179,5 @@ The `errorCode` values this operation returns, checked against a running server:
 | Error | Description |
 |-------|-------------|
 | `invalid ticket format` | `OldTicket` was supplied but is not a valid GUID string |
-| `[900] Authentication failed` | The `UID` or `PWD` is incorrect, or the account is disabled or does not exist |
+| `[900] Authentication failed` | The `UID` or `PWD` is incorrect (one answer for both, as in [AuthenticateUser](AuthenticateUser.md)); or the password is right and the account is disabled |
 | `[902] Ticket generation are not allowed for this user.` | The account is not permitted to generate API tickets |
