@@ -118,6 +118,7 @@ Deleting one that is not there is `4041`, so a delete that runs twice reports th
 
 ## Notes
 
+- When the password re-prompt policy is on for this action (`PasswordRePromptActions.DomainDelete`), the call is refused with error code `4031` unless the caller presented their password recently with `RenewTicket`. See [Actions that ask for the password again](rules/password-re-prompt.md).
 - **Irreversible**: Deletion permanently removes all documents, folders, versions, workflow definitions, memberships, and all other data inside the domain. There is no undo.
 - **Recycle Bin**: Deleted domain contents do not go to the recycle bin.
 - For a non-destructive alternative, consider archiving the domain with `ArchiveDomain` instead of deleting it.

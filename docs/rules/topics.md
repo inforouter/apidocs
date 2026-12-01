@@ -20,7 +20,7 @@ The API page counts are the groups of the [API index](../index.md). Terms are de
 
 | Area | Subjects | Rule pages | API pages |
 |---|---|---|---|
-| Sessions and sign-in | 5 | 0 | 16 |
+| Sessions and sign-in | 5 | 1 | 16 |
 | People | 7 | 2 | 40 + 13 transfer |
 | Libraries | 7 | 3 | 34 |
 | Folders | 6 | 0 | 36 |
@@ -51,7 +51,7 @@ The rule pages so far: [administrator account](administrator-account.md), [libra
 |---|---|---|---|
 | Tickets and sessions | A sign-in gives a GUID ticket backed by a SESSIONS row; the row carries the licence seat, three expiry rules and revocation. Session types: Generic, DAV, OfficeEdit. | `AuthenticationLibrary`, `SessionOperations`, `SessionInfo` | ○ |
 | Sign-in sources | Native passwords, Windows authentication, external authorities (OAuth, LDAP) configured in `appsettings.json`; `GetSignInOptions` lists them. | `IRExternalAuthSrv`, `SecurityHelper.IsInternalAuthenticationSource` | ○ |
-| Password policy | Length and complexity rules, expiry, re-prompt actions (which operations ask for the password again), forgot-password by secret text. | `AuthenticationAndPasswordPolicy`, `PasswordPolicy`, `PasswordRepromptActions` | ○ |
+| Password policy | Length and complexity rules, expiry, re-prompt actions (which operations ask for the password again), forgot-password by secret text. | `AuthenticationAndPasswordPolicy`, `PasswordPolicy`, `PasswordRepromptActions` | ◐ [Actions that ask for the password again](password-re-prompt.md) |
 | Anonymous access | A caller with no user (`UserId <= 0`) reaches only libraries that allow anonymous access, and only for LIST and READ. | `ThreadVariables.IsAnonymous`, `AnonymousOperations`, `IRSecurity` | ◐ [conventions](conventions.md#things-that-surprise) |
 | Licence seats | Author and reader seats are counted separately; a reader is capped at READ whatever the access list gives. Sign-in is refused when the seats are used up. | `LicenseInfo`, `InfoRouter.cs` seat check, `IRSecurity` reader cap | ○ |
 

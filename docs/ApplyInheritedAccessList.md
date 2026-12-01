@@ -119,6 +119,7 @@ item that is already inheriting is a success rather than an error.
 
 ## Notes
 
+- When the password re-prompt policy is on for this action (`PasswordRePromptActions.SecurityApply`), the call is refused with error code `4031` unless the caller presented their password recently with `RenewTicket`. See [Actions that ask for the password again](rules/password-re-prompt.md).
 - This operation removes any custom access list entries on the target item and reverts it to inherit security from its parent folder.
 - For **documents**: the document's security is reset to inherited mode.
 - For **folders**: the folder's security is reset to inherited mode.

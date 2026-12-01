@@ -147,6 +147,7 @@ a missing document.
 
 ## Notes
 
+- When the password re-prompt policy is on for this action (`PasswordRePromptActions.OnDelete`), the call is refused with error code `4031` unless the caller presented their password recently with `RenewTicket`. See [Actions that ask for the password again](rules/password-re-prompt.md).
 - This API moves the document to the **recycle bin**. The document is not permanently deleted and its content and metadata remain intact until explicitly purged.
 
 - To restore a deleted document, use `RestoreRecycleBinItem`.

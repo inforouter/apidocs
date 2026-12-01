@@ -67,6 +67,12 @@ No prior authentication ticket is required -" this method acts as a combined val
 <root success="false" error="[ErrorCode] Error message" />
 ```
 
+## Presenting the password again
+
+RenewTicket is also how a client presents the user's password again for an action under the password re-prompt policy: called with the user name, the password and the current ticket, it keeps the same ticket and records that the password was just presented. See [Actions that ask for the password again](rules/password-re-prompt.md).
+
+When `OldTicket` names a session of the user in `UID` and the credentials are refused, that session is ended: the ticket is no longer valid and the user signs in anew. A refusal by the license does not end it.
+
 ## Required Permissions
 
 - No prior authentication ticket is required.

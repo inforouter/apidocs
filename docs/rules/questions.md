@@ -31,6 +31,7 @@ Add a question here whenever one is asked and answered; a question with no page 
 - When is a document made from a form rendered again? → [Documents made from forms and templates](documents-from-forms.md#the-rule)
 - Can a document be detached from its form later? → [Documents made from forms and templates](documents-from-forms.md#when-the-document-stops-being-a-form-document)
 - What does copying a folder or document carry with it? → [Copy](../Copy.md) (*rules page to come*)
+- Why is a delete, a security change or a task decision refused with error 4031? → [Actions that ask for the password again](password-re-prompt.md)
 - Where does a deleted document go, and can it come back? → [What happens to a deleted document or folder](recycle-bin.md#the-stages)
 - Does emptying the recycle bin delete the documents for good? → [What happens to a deleted document or folder, emptying](recycle-bin.md#emptying)
 - Can an administrator restore what a user emptied from their recycle bin? → [What happens to a deleted document or folder, restoring](recycle-bin.md#restoring)

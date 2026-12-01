@@ -164,6 +164,7 @@ parameter: a lower-case `t` in `ApplytoTree`, unlike `ApplyToTree` on
 
 ## Notes
 
+- When the password re-prompt policy is on for this action (`PasswordRePromptActions.OnOwnerChange`), the call is refused with error code `4031` unless the caller presented their password recently with `RenewTicket`. See [Actions that ask for the password again](rules/password-re-prompt.md).
 - Setting the owner on a **document** ignores the `ApplytoTree` parameter.
 - When `ApplytoTree=true` on a **folder**, the operation attempts to update every subfolder and document. If some items fail (e.g., due to locks or permissions), a multi-status response with `<logitem>` details is returned.
 - The new owner user must exist and be an active (enabled) user account.

@@ -91,6 +91,13 @@ settingsXml=%3CAuthenticationAndPasswordPolicy%3E...%3C%2FAuthenticationAndPassw
     <OnOwnerChange>true</OnOwnerChange>
     <OnClassify>false</OnClassify>
     <OnReviewTask>false</OnReviewTask>
+    <DomainDeleteSeconds>300</DomainDeleteSeconds>
+    <OnDeleteSeconds>300</OnDeleteSeconds>
+    <UserDeleteSeconds>300</UserDeleteSeconds>
+    <SecurityApplySeconds>180</SecurityApplySeconds>
+    <OnOwnerChangeSeconds>180</OnOwnerChangeSeconds>
+    <OnClassifySeconds>180</OnClassifySeconds>
+    <OnReviewTaskSeconds>60</OnReviewTaskSeconds>
   </PasswordRePromptActions>
 </AuthenticationAndPasswordPolicy>
 ```
@@ -121,6 +128,15 @@ settingsXml=%3CAuthenticationAndPasswordPolicy%3E...%3C%2FAuthenticationAndPassw
 | `OnOwnerChange` | boolean | Re-prompt password when changing ownership |
 | `OnClassify` | boolean | Re-prompt password when classifying documents |
 | `OnReviewTask` | boolean | Re-prompt password on review tasks |
+| `DomainDeleteSeconds` | int | Seconds within which the password must have been presented for deleting a domain. Default 300; kept between 15 and 900 |
+| `OnDeleteSeconds` | int | Seconds within which the password must have been presented for deleting or disposing documents/folders. Default 300; kept between 15 and 900 |
+| `UserDeleteSeconds` | int | Seconds within which the password must have been presented for deleting users. Default 300; kept between 15 and 900 |
+| `SecurityApplySeconds` | int | Seconds within which the password must have been presented for applying security changes. Default 180; kept between 15 and 900 |
+| `OnOwnerChangeSeconds` | int | Seconds within which the password must have been presented for changing ownership. Default 180; kept between 15 and 900 |
+| `OnClassifySeconds` | int | Seconds within which the password must have been presented for classifying. Default 180; kept between 15 and 900 |
+| `OnReviewTaskSeconds` | int | Seconds within which the password must have been presented for a task approval decision. Default 60; kept between 15 and 900 |
+
+The switches are enforced by the server: an action that is switched on is refused with error code `4031` unless the caller presented their password within its seconds. See [Actions that ask for the password again](../rules/password-re-prompt.md). A seconds element that is left out is set to its default.
 
 ## Usage Guidelines
 
@@ -211,6 +227,13 @@ await call('SetAuthenticationAndPasswordPolicy', {
   <!-- Less critical operations -->
   <OnClassify>false</OnClassify>
   <OnReviewTask>false</OnReviewTask>
+  <DomainDeleteSeconds>300</DomainDeleteSeconds>
+  <OnDeleteSeconds>300</OnDeleteSeconds>
+  <UserDeleteSeconds>300</UserDeleteSeconds>
+  <SecurityApplySeconds>180</SecurityApplySeconds>
+  <OnOwnerChangeSeconds>180</OnOwnerChangeSeconds>
+  <OnClassifySeconds>180</OnClassifySeconds>
+  <OnReviewTaskSeconds>60</OnReviewTaskSeconds>
 </PasswordRePromptActions>
 ```
 

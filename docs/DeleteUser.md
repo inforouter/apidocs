@@ -2,7 +2,7 @@
 
 **Available in:** infoRouter 8.7 and 9.x
 
-Deletes the specified infoRouter user account. If the system is configured to require password confirmation for user deletion, this method will fail and `DeleteUser1` must be used instead.
+Deletes the specified infoRouter user account. If the system is configured to require password confirmation for user deletion, the caller must have presented their password recently with `RenewTicket`; `DeleteUser1`, which takes the password itself, is the alternative.
 
 ## Endpoint
 
@@ -126,8 +126,8 @@ left pointing at an account that is gone.
 
 ## Notes
 
+- When the password re-prompt policy is on for this action (`PasswordRePromptActions.UserDelete`), the call is refused with error code `4031` unless the caller presented their password recently with `RenewTicket`. See [Actions that ask for the password again](rules/password-re-prompt.md).
 - The `UserName` parameter accepts either a plain username string (e.g., `jdoe`) or a short ID reference in the format `ID:userid` (e.g., `ID:123`).
-- If the system is configured to require administrator password confirmation for user deletion (`PasswordRePromptActions.UserDelete = true`) and Windows Authentication is not enabled, this method returns error `[2767]` and requires `DeleteUser1` instead.
 - Deleting a user is permanent and cannot be undone.
 - The user's Recycle Bin is emptied into the system recycle bin first, as `EmptyRecycleBin` would do it: nothing in it is purged, and an administrator can still restore or purge the items there.
 - Before deleting a user, consider using the `TransferUser*` APIs to transfer the user's data (documents, tasks, subscriptions) to another user.

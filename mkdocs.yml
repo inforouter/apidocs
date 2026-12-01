@@ -91,6 +91,7 @@ nav:
       - Library Managers: LibraryManagersRole.md
       - Who may change an administrator's account: rules/administrator-account.md
       - Which libraries a caller can reach: rules/libraries-reach.md
+      - Actions that ask for the password again: rules/password-re-prompt.md
     - Tasks and workflows:
       - Who may change a task's due date: rules/tasks-due-date.md
     - Documents:

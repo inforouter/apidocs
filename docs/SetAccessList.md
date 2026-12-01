@@ -186,6 +186,7 @@ in this API, which let the exception out as an HTTP 500.
 
 ## Notes
 
+- When the password re-prompt policy is on for this action (`PasswordRePromptActions.SecurityApply`), the call is refused with error code `4031` unless the caller presented their password recently with `RenewTicket`. See [Actions that ask for the password again](rules/password-re-prompt.md).
 - Setting the access list on a document ignores the `ApplyToTree` parameter.
 - The `ApplyToTree` parameter only applies when the path points to a **folder**.
 - To revert to inherited security from the parent folder, use `ApplyInheritedAccessList` instead.

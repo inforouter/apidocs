@@ -200,6 +200,7 @@ A level outside 0 to 4 is refused `4000` with the five named in the message.
 
 ## Notes
 
+- When the password re-prompt policy is on for this action (`PasswordRePromptActions.OnClassify`), the call is refused with error code `4031` unless the caller presented their password recently with `RenewTicket`. See [Actions that ask for the password again](rules/password-re-prompt.md).
 - Both **documents** and **folders** are supported. The path is resolved as a document first; if no document is found, it is resolved as a folder.
 
 - For **documents**: if setting a classified level (Confidential, Secret, or Top Secret), the parent folder must allow classified documents (controlled by the `ALLOWCLASSIFIEDDOCUMENTS` folder rule). If not, the call returns an error.

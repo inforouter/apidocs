@@ -123,6 +123,7 @@ console.log(root.querySelector('ApprovalStatus').textContent);   // "Approved"
 
 ## Notes
 
+- When the password re-prompt policy is on for this action (`PasswordRePromptActions.OnReviewTask`), the call is refused with error code `4031` unless the caller presented their password recently with `RenewTicket`. See [Actions that ask for the password again](rules/password-re-prompt.md).
 - Setting the approval status does **not** complete the task. Call [CompleteTask](CompleteTask.md) after setting the approval status to advance the workflow.
 - To clear a previously set decision, pass `approvalDecision=0`.
 - To retrieve a task's current approval status, use [GetTask](GetTask.md) and inspect the `ApprovalStatus` field.

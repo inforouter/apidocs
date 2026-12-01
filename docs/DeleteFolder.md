@@ -119,6 +119,7 @@ second attempt rather than passing silently.
 
 ## Notes
 
+- When the password re-prompt policy is on for this action (`PasswordRePromptActions.OnDelete`), the call is refused with error code `4031` unless the caller presented their password recently with `RenewTicket`. See [Actions that ask for the password again](rules/password-re-prompt.md).
 - Top-level folders (domains/libraries) **cannot** be deleted using this API. Use `DeleteDomain` instead.
 - Deleting a folder removes all subfolders and documents within it.
 - The folder always goes to the recycle bin; no setting deletes it outright. It is removed for good only when it is purged: by [PurgeRecycleBinItem](PurgeRecycleBinItem.md), or by the system recycle bin's automatic purge once it has been emptied there.
