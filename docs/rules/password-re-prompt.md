@@ -41,7 +41,7 @@ The server keeps one time per session: when credentials were last presented for 
 |---|---|
 | Sign-in with a password ([AuthenticateUser](../AuthenticateUser.md), the sign-in page) | Set to now |
 | [RenewTicket](../RenewTicket.md) with the user's name, password and the ticket | Set to now; the ticket stays the same |
-| Sign-in through an OpenID Connect provider | Set to the time the user signed in **at the provider** (its `auth_time`), or to now when the provider does not say |
+| Sign-in through an OpenID Connect provider | Set to the time the user signed in **at the provider** (its `auth_time`). When the provider does not say: now if the sign-in asked for a fresh one (`reauthenticate=true`), otherwise it does not count as presented |
 | Any other call | Unchanged |
 
 The time belongs to the session, not to the user: signing in on another device does not help a session that is
@@ -49,6 +49,11 @@ already open elsewhere.
 
 A WebDAV session and an Office edit session are made from another session without a password. They never count
 as having presented one, so the actions above are refused for them while the policy is on.
+
+**WebDAV follows the same rule for deleting.** With `OnDelete` on, a WebDAV `DELETE`, and a `COPY` or `MOVE`
+that removes a folder (or a document replaced by a folder) at the destination, answers `403` unless the session
+presented its password within the seconds. A document saved over another through WebDAV becomes a new version
+and is not a delete.
 
 ## What a client does
 
