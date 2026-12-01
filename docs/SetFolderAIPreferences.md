@@ -88,7 +88,7 @@ Names are case-insensitive.
 
 ## Required Permissions
 
-The calling user must have the **Set Folder Rules** permission on the folder. When `ApplyToSubfolders` is on, the permission is checked on every subfolder as well; the first subfolder the user may not configure aborts the operation and returns an access error. Subfolders processed before that point keep the new preferences.
+Only **administrators** and **managers of the folder's library** can set these preferences. Any other user is refused with `4030`, whatever rights they have on the folder, the Set Folder Rules permission included. Subfolders are in the same library, so with `ApplyToSubfolders` on the same rule covers the whole tree: the call either applies everywhere or is refused before anything is changed.
 
 ---
 
@@ -202,7 +202,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown, or there is no ticket at all - the anonymous user is told "Anonymous users cannot perform this action" |
 | `4041` | no folder at that path - including one the caller may not see |
 | `4000` | a `Value` is neither `on` nor `off`, or `xmlPreferences` is not well-formed XML |
-| `4030` | the caller may not change this folder's preferences |
+| `4030` | the caller is neither an administrator nor a manager of the folder's library |
 | `HTTP 400` | `xmlPreferences` was empty; it is required, so send `<AIPreferences />` |
 
 | Error | Description |
@@ -213,7 +213,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `[903]Required parameter.'xmlPreferences'` | The `xmlPreferences` parameter was empty or not well-formed XML. |
 | Invalid value for the '...' preference. Valid values: on, off | A `Preference` element carried a value that is not a recognized switch. |
 | Folder not found | The specified path does not resolve to an existing folder. |
-| Access denied | The user may not set the rules of the folder or of one of its subfolders. |
+| Only the system administrators and library managers can perform this operation. | The caller is neither an administrator nor a manager of the folder's library. |
 | `SystemError:...` | An unexpected server-side error occurred. |
 
 ---

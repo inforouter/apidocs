@@ -156,6 +156,7 @@ nav:
     - UpdateFolderProperties: UpdateFolderProperties.md
     - GetFolderAIPreferences: GetFolderAIPreferences.md
     - SetFolderAIPreferences: SetFolderAIPreferences.md
+    - GetFoldersWithAIPreferences: GetFoldersWithAIPreferences.md
     - GetFoldersOwnedByUser: GetFoldersOwnedByUser.md
 
   - Documents:

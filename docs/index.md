@@ -90,6 +90,7 @@ The pages describe the API as version 9 answers it. On an 8.7 server the same AP
 - [GetFolderCatalog](GetFolderCatalog.md) - Get every subfolder and document below a folder, with checksums, for synchronisation
 - [GetFolderRules](GetFolderRules.md) - Get the rules and policies configured for a folder
 - [GetFolderStatistics](GetFolderStatistics.md) - Get statistics for a folder (subfolder count, document count, total size)
+- [GetFoldersWithAIPreferences](GetFoldersWithAIPreferences.md) - Get a paged list of the folders in which infoRouter Connect (AI) is turned on
 - [GetFolders](GetFolders.md) - Get the list of direct subfolders with full property details
 - [GetFolders1](GetFolders1.md) - Get the list of direct subfolders in short form (no count limit)
 - [GetFolders2](GetFolders2.md) - Get the list of direct subfolders in short form with configured UI display limit
