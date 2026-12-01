@@ -89,6 +89,7 @@ settingsXml=%3CGeneralSettings%3E...%3C%2FGeneralSettings%3E
   <ServiceTimerPeriod>5</ServiceTimerPeriod>
   <KeepErrorLogsFor>30</KeepErrorLogsFor>
   <MaximumDisplayFolderCount>1000</MaximumDisplayFolderCount>
+  <HelpBaseUrl />
   <InheritCustomPropertiesAutomatically>true</InheritCustomPropertiesAutomatically>
   <Workdays>
     <Monday>true</Monday>
@@ -207,6 +208,7 @@ await call('SetGeneralAppSettings', {
 - `InheritCustomPropertiesAutomatically` (whether new folders and documents take the parent folder's property sets, default true) is handled the same way: XML without the element keeps it as it is. It was `InheritCustomPropertiesAutomatically` in `appsettings.json`; the upgrade carries 8.7's `web.config` value over.
 - `MaximumDisplayFolderCount` (the most items the folders panel lists under one folder, 1–100,000, default 1000) is handled the same way: XML without the element keeps it as it is. It was `MaximumDisplayFolderCount` in `appsettings.json`; the upgrade carries 8.7's `web.config` value over.
 - `KeepErrorLogsFor` (days the error logs are kept, 0 = forever, 0–3650, default 30) is handled the same way: XML without the element keeps it as it is. It was `KeepErrorLogsFor` in `appsettings.json`; the upgrade carries 8.7's `web.config` value over.
+- `HelpBaseUrl` (where the Help links of the user interfaces lead; empty by default) is handled the same way: XML without the element keeps it as it is, and an empty element clears it. It takes a full `http://` or `https://` address, or a folder name relative to the infoRouter address with no leading slash and no `..` (letters, digits, `.`, `-`, `_`, `~`, `/`), at most 255 characters. Set it only on an installation that cannot reach `https://help.inforouter.com` and hosts the help site itself, for example in the folder `inforouter-help` beside the applications.
 - `ServiceTimerPeriod` (minutes between two runs of the maintenance job, 1–60, default 5) is handled the same way: XML without the element keeps the period as it is, so a client written before the setting existed does not reset it. It was `ServiceTimerPeriod` in `appsettings.json` / `web.config`, which no version read; it is now kept in the database. A change applies within a minute, without a restart.
 - Audit and change tracking should be handled at the application level by storing copies of previous XML payloads.
 
@@ -222,5 +224,6 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4000` | `SystemRecycleBinAutoPurgeOption` or `MoveUsersRecycleBinToSystemRecycleBinIn` is outside 0–36; the error names the setting and nothing is saved |
 | `4000` | `ServiceTimerPeriod` is outside 1–60 minutes (the maintenance job cannot be turned off); the error names the setting and nothing is saved |
 | `4000` | `KeepErrorLogsFor` is outside 0–3650 days; the error names the setting and nothing is saved |
+| `4000` | `HelpBaseUrl` is not empty, a full `http://` or `https://` address or a relative folder name; the error names the setting and nothing is saved |
 | `4000` | `MaximumDisplayFolderCount` is outside 1–100,000; the error names the setting and nothing is saved |
 

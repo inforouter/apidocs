@@ -83,6 +83,7 @@ Returns the general application settings including upload limits, work days conf
     <ServiceTimerPeriod>5</ServiceTimerPeriod>
     <KeepErrorLogsFor>30</KeepErrorLogsFor>
     <MaximumDisplayFolderCount>1000</MaximumDisplayFolderCount>
+    <HelpBaseUrl />
     <InheritCustomPropertiesAutomatically>true</InheritCustomPropertiesAutomatically>
   </GeneralSettings>
 </response>
@@ -114,6 +115,7 @@ Returns the general application settings including upload limits, work days conf
 | `InheritCustomPropertiesAutomatically` | boolean | Whether a new folder, and a document added to a folder, take the parent folder's property sets (custom properties) with them. Default `true`. |
 | `MaximumDisplayFolderCount` | integer | The most items under one folder the folders panel lists ([GetFolders2](../GetFolders2.md)); a folder holding more is refused as having too many folders to navigate. 1–100,000; other values are refused by SetGeneralAppSettings (4000). Default `1000`. |
 | `KeepErrorLogsFor` | integer | Days the error log files are kept; the daily log cleanup deletes older ones. `0` keeps them forever. 0–3650; other values are refused by SetGeneralAppSettings (4000). Default `30`. |
+| `HelpBaseUrl` | string | Where the Help links of the user interfaces lead on this installation: a full `http://` or `https://` address, or a folder name relative to the infoRouter address (no leading slash), such as `inforouter-help`. Empty on a normal installation, and then the user interfaces use `https://help.inforouter.com`. Set it only where that address cannot be reached (an isolated network) and the help site is hosted locally. When set, `GetAppInfo` returns it as `helpBaseUrl`. |
 | `ServiceTimerPeriod` | integer | Minutes between two runs of the maintenance job (sending queued email, the scheduled and daily jobs, recycle bin purging). 1–60; the job cannot be turned off, so 0 and other values are refused by SetGeneralAppSettings (4000). Default `5`. A change applies within a minute, without a restart. |
 
 ## UploadSettings Properties
