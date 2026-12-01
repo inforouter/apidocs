@@ -212,6 +212,7 @@ The `errorCode` values this operation returns, checked against a running server:
 
 | `errorCode` | When |
 |---:|---|
+| `4031` | the password re-prompt policy is on for this action (`SecurityApply`) and the caller has not presented their password recently enough: call `RenewTicket` with the password, then repeat. See [Actions that ask for the password again](rules/password-re-prompt.md) |
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4041` | nothing at that path - including one the caller may not see |
 | `4030` | the caller may not change security on this item |

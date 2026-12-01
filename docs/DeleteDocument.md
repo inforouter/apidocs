@@ -182,6 +182,7 @@ The `errorCode` values this operation returns, checked against a running server:
 
 | `errorCode` | When |
 |---:|---|
+| `4031` | the password re-prompt policy is on for this action (`OnDelete`) and the caller has not presented their password recently enough: call `RenewTicket` with the password, then repeat. See [Actions that ask for the password again](rules/password-re-prompt.md) |
 | `4010` | the ticket is expired or unknown, or there is no ticket at all - the anonymous user is refused |
 | `4041` | no document at that path - including a folder path, one the caller may not see, and a call with no ticket at all, which is worded "User not found" |
 | `4030` | the caller may not delete here, or folder rules disallow document deletes |

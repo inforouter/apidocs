@@ -142,6 +142,7 @@ The `errorCode` values this operation returns, checked against a running server:
 
 | `errorCode` | When |
 |---:|---|
+| `4031` | the password re-prompt policy is on for this action (`OnReviewTask`) and the caller has not presented their password recently enough: call `RenewTicket` with the password, then repeat. See [Actions that ask for the password again](rules/password-re-prompt.md) |
 | `4010` | the ticket is expired or unknown |
 | `4000` | `approvalDecision` is not 0, 5 or 6, or no task by that id |
 | `4030` | there is no ticket at all |

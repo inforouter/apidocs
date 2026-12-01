@@ -168,6 +168,7 @@ A change to these takes effect after FlushApplicationCache, without a restart. A
 
 ## Notes
 
+- `LoginUrl` takes `reauthenticate=true` to have the provider ask for a fresh sign-in (`prompt=login`): how a user of the provider presents their credentials again for the password re-prompt policy. See [Actions that ask for the password again](../rules/password-re-prompt.md).
 - Introduced in 9.0.
 - The two lists are always present; an empty list means none is configured.
 - `LoginUrl` includes the application's virtual path when the server runs under one.

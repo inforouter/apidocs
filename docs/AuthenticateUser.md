@@ -136,6 +136,7 @@ Hold on to the ticket and pass it as `authenticationTicket` to everything else.
 
 ## Notes
 
+- A sign-in counts as presenting the password for the password re-prompt policy: the actions under it are allowed for the number of seconds the policy gives each, and after that [RenewTicket](RenewTicket.md) presents the password again. See [Actions that ask for the password again](rules/password-re-prompt.md).
 - The `ticket` value in the response is a GUID and must be stored by the client and passed as `authenticationTicket` in every subsequent API call.
 - Tickets use a **30-day sliding expiration** -" each successful API call resets the timer.
 - The system administrator account (`SysadminAccountName` in config) cannot generate tickets via this method.

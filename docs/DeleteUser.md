@@ -150,6 +150,7 @@ The `errorCode` values this operation returns, checked against a running server:
 
 | `errorCode` | When |
 |---:|---|
+| `4031` | the password re-prompt policy is on for this action (`UserDelete`) and the caller has not presented their password recently enough: call `RenewTicket` with the password, then repeat. See [Actions that ask for the password again](rules/password-re-prompt.md) |
 | `4030` | there is no ticket at all, or the caller is not allowed to delete users |
 | `4000` | no user by that name - including a user already deleted, so a second delete is refused rather than accepted |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

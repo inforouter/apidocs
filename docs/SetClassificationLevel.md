@@ -229,6 +229,7 @@ The `errorCode` values this operation returns, checked against a running server:
 
 | `errorCode` | When |
 |---:|---|
+| `4031` | the password re-prompt policy is on for this action (`OnClassify`) and the caller has not presented their password recently enough: call `RenewTicket` with the password, then repeat. See [Actions that ask for the password again](rules/password-re-prompt.md) |
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4030` | the folder rules disallow classified documents, or the caller may not classify here |
 | `4000` | `ClassificationLevel` is not one of 0 to 4 |

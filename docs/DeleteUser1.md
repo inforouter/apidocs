@@ -2,7 +2,7 @@
 
 **Available in:** infoRouter 8.7 and 9.x
 
-Deletes the specified infoRouter user account with administrator password confirmation. Use this API instead of `DeleteUser` when the system requires password re-prompting for user deletion.
+Deletes the specified infoRouter user account with administrator password confirmation. It takes the password in the call itself. When the system requires password re-prompting for user deletion, `DeleteUser` works only for a caller who presented their password recently with `RenewTicket`; this API needs no such step.
 
 > **`UserPassword` is always checked.** It is the caller's own password, not the password of
 > the user being deleted, and a wrong one refuses the delete with `4030`. Use
@@ -130,6 +130,7 @@ await call('DeleteUser1', {
 
 - The `UserPassword` is the password of the **calling administrator**, not the user being deleted, and it is verified on every call. Re-prompting is the whole difference between this operation and [DeleteUser](DeleteUser.md).
 - If the system does not require password confirmation (`PasswordRePromptActions.UserDelete = false`), both `DeleteUser` and `DeleteUser1` work; you may use either.
+- If it does (`PasswordRePromptActions.UserDelete = true`), `DeleteUser` answers `4031` unless the caller presented their password recently; `DeleteUser1` is not under that rule. See [Actions that ask for the password again](rules/password-re-prompt.md).
 - Deleting a user is permanent and cannot be undone.
 - Before deleting a user, consider using the `TransferUser*` APIs to reassign the user's data (documents, tasks, subscriptions, memberships) to another user.
 

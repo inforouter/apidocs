@@ -179,7 +179,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4000` | `OldTicket` is not a guid - the message is `invalid ticket format` |
-| `4010` | `[900]` the credentials are wrong |
+| `4010` | `[900]` the credentials are wrong. When `OldTicket` names a session of the user in `UID`, that session is ended |
 
 
 | Error | Description |

@@ -143,6 +143,7 @@ The `errorCode` values this operation returns, checked against a running server:
 
 | `errorCode` | When |
 |---:|---|
+| `4031` | the password re-prompt policy is on for this action (`OnDelete`) and the caller has not presented their password recently enough: call `RenewTicket` with the password, then repeat. See [Actions that ask for the password again](rules/password-re-prompt.md) |
 | `4010` | the ticket is expired or unknown |
 | `4041` | no folder at that path - and also what an unticketed caller is told, worded as "User not found" |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
