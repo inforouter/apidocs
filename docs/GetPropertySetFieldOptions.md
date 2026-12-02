@@ -78,6 +78,8 @@ Any authenticated user may call this API.
 
 Anonymous callers are **blocked from accessing private property sets** (`PrivatePropertySet = TRUE`).
 
+The options of a `LOOKUP` field are given to **signed-in users only**: they are the rows of a query run against another database of the customer's. A guest ticket (anonymous access) is refused with `4010`, whatever the property set. The options of the other control types are not affected.
+
 ## Eligible Field Control Types
 
 | Control Type | Supports GetPropertySetFieldOptions |
@@ -190,4 +192,5 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4041` | no set by that name, or the set has no such field |
 | `4200` | the field is a `LOOKUP` and has no parameters configured, or the query against the external database failed |
 | `4010` | the set is private and the caller has no ticket |
+| `4010` | the field is a `LOOKUP` field and the caller is a guest (anonymous access) |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
