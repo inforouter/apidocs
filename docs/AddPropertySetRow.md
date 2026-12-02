@@ -50,6 +50,17 @@ Adds a new property set row to a document or folder. The target object is resolv
 - Multiple `<pset>` elements may be included in a single call.
 - Multiple `<row>` elements may be included in a single `<pset>` for multi-row property sets.
 
+### Number and date values
+
+Values are read the same way whatever the language of the signed-in user, and in the form the
+server writes them out:
+
+- **NUMBER**: a dot for the decimals and no group separators - `12.75`, `-3`, `1500`. `1,5` or
+  `1,500` is refused. Earlier 9.0 builds read a number in the user's language, so a German,
+  Spanish, Dutch or Turkish user's `12.75` was stored as `1275`.
+- **DATE**: ISO 8601 - `2026-03-05`, or `2026-03-05T10:00:00.000Z` as the server writes it.
+  Month/day/year (`03/05/2026`) is also read, as 5 March, in every language.
+
 ### Example
 
 ```xml

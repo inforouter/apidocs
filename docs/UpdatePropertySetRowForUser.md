@@ -46,6 +46,8 @@ rather than merging into it.
 - Field attributes: Each field in the property set is specified as an attribute using its internal uppercase name.
 - Multiple `<pset>` elements can be included to update rows in multiple property sets in one call.
 
+NUMBER and DATE values take the same form in every language: see [Number and date values](AddPropertySetRow.md#number-and-date-values).
+
 ## Response
 
 ### Success Response

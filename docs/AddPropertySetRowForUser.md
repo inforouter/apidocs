@@ -47,6 +47,8 @@ The `xmlpset` parameter is an XML string. The root element contains one child el
 
 ---
 
+NUMBER and DATE values take the same form in every language: see [Number and date values](AddPropertySetRow.md#number-and-date-values).
+
 ## Response
 
 ### Success Response
