@@ -69,13 +69,33 @@ Returns the sign-on settings in effect: the external authentication authorities,
 |---------|-------------|
 | `AuthenticationAuthorities` | The external authentication services. A user whose authentication source is an authority's `Name` signs in through the service at its `Url`. |
 | `OidcProviders` | The OpenID Connect providers the sign-in page offers (see [GetSignInOptions](GetSignInOptions.md)). `ClientSecret` is masked: eight asterisks and the secret's last 10 characters, enough to tell which secret is in use (a secret shorter than 20 characters shows only its last half). `ClientSecretSet` says whether there is one. `Scopes` is space separated. The callback address registered with the provider is `/oidc/callback/{Name}`. |
-| `SysadminCheckAccount` | `user@authority`. When set, sysadmin's password is also accepted when that authority accepts it for that account. Empty: not used. |
-| `TrustedLDAPAccount` | `user@authority`. [CreateTicketforUser](../CreateTicketforUser.md) callers sign in with this account's password. Empty: not used. |
+| `SysadminCheckAccount` | `user@authority` (`authority\user` is read as the same account). When set, sysadmin signs in on the sign-in page with that account's password, checked by that authority; sysadmin's own infoRouter password is then not accepted. Empty: not used. |
+| `TrustedLDAPAccount` | `user@authority` (or `authority\user`). [CreateTicketforUser](../CreateTicketforUser.md) callers sign in with this account's password. Empty: not used. |
 | `TrustedLDAPAccountAddresses` | The addresses [CreateTicketforUser](../CreateTicketforUser.md) is accepted from, one `Address` each: an IP address or a network in CIDR form (`192.168.5.0/24`). Empty: only from the server itself. An entry that is neither is not used and is named in `Warnings`. |
 | `SysadminTempPasswordSet` | Whether a temporary password is set for sysadmin. It is stored only as a salted hash and cannot be read back. |
 | `Session` | How a signed-in session behaves; see Session below. |
 | `Warnings` | Entries in the file that are not in use (a provider without a ClientId, a name listed twice, ...), and accounts naming an authority that is not listed. Empty when all is in use. |
 | `SettingsProblem` | Present only when the file could not be read at all. Only infoRouter passwords are accepted until it is corrected. |
+
+!!! danger "Risk to accept: passwords reach an external authentication service in clear text"
+
+    A user whose authentication source is an authority types their directory (Windows/LDAP) password into
+    infoRouter, and infoRouter sends that name and password to the service at the authority's `Url`.
+
+    **When the `Url` starts with `http://` and the service is on another machine, every such password crosses
+    the network unencrypted.** Anyone who can listen on that network segment can read the directory passwords
+    of the people signing in.
+
+    - **Recommended:** install the service on the infoRouter server itself and address it as `localhost`, or
+      give it an `https://` address with a certificate the infoRouter server trusts.
+    - **If neither is possible** (no certificate, or nobody to renew it before it expires), `http://` to another
+      internal server works, and infoRouter does not refuse it. The organization then accepts that directory
+      passwords travel in clear text between the two servers, and must keep both on a network only trusted
+      machines can reach.
+    - The service answers anyone who can reach its address. Allow only the infoRouter server to connect to it
+      (firewall rule).
+    - Where the directory offers OpenID Connect (Entra ID, AD FS and others), an `OidcProviders` entry signs
+      people in without any password reaching infoRouter.
 
 ### Session
 
@@ -135,6 +155,7 @@ authenticationTicket=abc123
   ```
 
   Without the file only infoRouter's own passwords are accepted, and the session values are the defaults. Any value of the `Session` section may be left out. An authority may also be written the 8.7 way, `AuthorityName` and `AuthorityUrl`.
+- While `SysadminCheckAccount` is set, sysadmin's own infoRouter password is not accepted on the sign-in page: only the check account's password is (and the temporary password). An account whose authority is not listed therefore shuts sysadmin's password sign-in; `Warnings` names it.
 - A `ClientSecret` typed into the file in plain text is encrypted in the file, and a `SysadminTempPassword` typed in plain text is replaced by its salted hash, when infoRouter reads it.
 - Edit the file and call [FlushApplicationCache](FlushApplicationCache.md) to apply a change without a restart. OpenID Connect providers follow too: a new one can be signed in with at once, a changed one uses its new settings from its next sign-in, a removed one is no longer offered.
 - Every sign-in with the temporary password is written to the error log, unless it is also sysadmin's own password. Remove `SysadminTempPassword` from the file once it is no longer needed.
