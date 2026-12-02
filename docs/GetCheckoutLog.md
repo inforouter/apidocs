@@ -52,10 +52,10 @@ Returns a `<response>` element with `success="true"` containing a `<logs>` eleme
 ```xml
 <response success="true">
   <logs>
-    <log TYPE="DOCUMENT" ID="1234" NAME="Report.docx" DATE="2026-02-01 14:30:00"
+    <log TYPE="DOCUMENT" ID="1234" NAME="Report.docx" DATE="2026-02-01T11:30:00.000Z"
          DOMAINID="1" DOMAINNAME="MyLibrary" PATH="\MyLibrary\Reports"
          USERID="5" FULLNAME="John Smith" />
-    <log TYPE="DOCUMENT" ID="1235" NAME="Invoice.pdf" DATE="2026-01-28 09:15:00"
+    <log TYPE="DOCUMENT" ID="1235" NAME="Invoice.pdf" DATE="2026-01-28T06:15:00.000Z"
          DOMAINID="1" DOMAINNAME="MyLibrary" PATH="\MyLibrary\Finance"
          USERID="8" FULLNAME="Jane Doe" />
   </logs>
@@ -69,7 +69,7 @@ Returns a `<response>` element with `success="true"` containing a `<logs>` eleme
 | `TYPE` | string | Object type — always `DOCUMENT`. |
 | `ID` | int | Document identifier. |
 | `NAME` | string | Name of the checked out document. |
-| `DATE` | string | Date and time of the checkout action (server local time, `yyyy-MM-dd HH:mm:ss`). |
+| `DATE` | string | Date and time of the checkout action (ISO-8601 in UTC, for example `2026-02-01T11:30:00.000Z`). |
 | `DOMAINID` | int | Internal ID of the library the document belongs to. |
 | `DOMAINNAME` | string | Name of the library (first path segment). |
 | `PATH` | string | Full parent path of the document. |
@@ -186,7 +186,7 @@ Leave `pathFilter` empty to search everywhere.
 - **pathFilter wildcards**: use `*` as a trailing wildcard. `\MyLibrary\Reports*` matches all checkouts under that folder. An exact path is used when no `*` is present.
 - **Library-only path**: when `pathFilter` is exactly a library name (e.g. `\MyLibrary`), the path filter is cleared internally and all checkout records within that library are returned.
 - **UTC input**: `startDate` and `endDate` may be submitted as UTC values; the server converts them to local time before filtering.
-- **DATE format**: the `DATE` attribute in the response is server local time, not UTC.
+- **DATE format**: the `DATE` attribute in the response is ISO-8601 in UTC, for example `2026-02-01T11:30:00.000Z`.
 - Checkout logging must be enabled in the domain policies for entries to be recorded.
 
 ---

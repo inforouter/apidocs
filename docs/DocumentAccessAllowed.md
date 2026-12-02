@@ -52,7 +52,7 @@ Returns whether the currently authenticated user is allowed to perform the speci
 ### Access Denied or Error
 
 ```xml
-<response success="false" error="Access denied" />
+<response success="false" errorCode="4030" error="Access denied" />
 ```
 
 A `success="true"` response means the calling user **has** the specified permission on the document. A `success="false"` response means the user **does not** have that permission, or an error occurred.

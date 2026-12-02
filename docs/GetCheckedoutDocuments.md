@@ -44,7 +44,7 @@ Returns a `<response>` root element with `<document>` child elements -" one per 
 
 ```xml
 
-<response success="true" error="">
+<response success="true" error="" recordCount="1" startingRow="0" rowCount="1">
 
   <document DocumentID="1051"
 
@@ -171,6 +171,14 @@ Returns a `<response>` root element with `<document>` child elements -" one per 
 </response>
 
 ```
+
+### Root Attributes
+
+| Attribute | Description |
+|-----------|-------------|
+| `recordCount` | Total number of documents the user has checked out. |
+| `startingRow` | Always `0`: this operation does not page. |
+| `rowCount` | Number of `<document>` elements in this answer; the same as `recordCount` here. |
 
 ### Document Element Attributes
 

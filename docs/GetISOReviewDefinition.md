@@ -49,7 +49,7 @@ Returns the ISO review schedule definition currently set on a document. Includes
 </root>
 ```
 
-When no ISO review is defined on the document, `scheduleDef` will be empty and all other fields will reflect default/zero values.
+A document with no ISO review definition is not answered with an empty definition: the answer is a refusal with `errorCode="4041"`.
 
 ### Error Response
 
@@ -175,7 +175,7 @@ All three ISO operations are document only: a folder path is answered "document 
 
 ## Notes
 
-- When no ISO review schedule is set, `scheduleDef` is empty and `nextReviewDate` reflects the system base date
+- When the document has no ISO review definition the answer is a `4041` refusal; treat it as "no definition".
 - The `taskRequirements` bitmask can be combined with the values in `ISOReviewDefinitionModel` when calling `SetISOReviewDefinition`
 
 ## Related APIs

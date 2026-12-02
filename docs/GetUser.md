@@ -8,8 +8,8 @@ Returns the detailed properties of the specified infoRouter user, including prof
 > `Enabled` and `ReadOnlyUser` beside it are `"TRUE"` and `"FALSE"` in capitals. Compare them
 > case-insensitively.
 >
-> **There is no user type here.** `<User>` carries no author/reader attribute, so what
-> [ChangeUserType](ChangeUserType.md) sets cannot be read back through this operation.
+> **The user type is `UserType`.** `0` unspecified, `1` author, `2` read-only. `ReadOnlyUser` is the same
+> fact as a boolean. It is the number [ChangeUserType](ChangeUserType.md) takes and sets.
 
 ## Endpoint
 
@@ -51,7 +51,8 @@ Returns a `<User>` element nested inside the `<response>` element with full user
         LastLogonDate="2024-01-15"
         LastPasswordChangeDate="2024-01-01"
         AuthenticationAuthority="native"
-        ReadOnlyUser="FALSE">
+        ReadOnlyUser="FALSE"
+        UserType="1">
     <Preferences Language="English"
                  DefaultPortal=""
                  ShowArchives="FALSE"

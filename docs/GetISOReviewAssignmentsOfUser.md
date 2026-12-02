@@ -35,10 +35,10 @@ Returns a paged list of documents assigned to the specified user for ISO review.
 ### Success Response
 
 ```xml
-<root success="true" totalcount="12">
+<response success="true" error="" recordCount="12" startingRow="0" rowCount="12">
   <document id="510" name="QualityPolicy.docx" path="/ISO/QualityPolicy.docx" ... />
   <document id="622" name="ProcedureManual.pdf" path="/ISO/ProcedureManual.pdf" ... />
-</root>
+</response>
 ```
 
 Documents come back as the full `<document>` element. Since 9.0 it also carries `AIEnhanced`, which says which of the document's
@@ -129,7 +129,7 @@ than adding a free-form comment, and a user with no assignment is refused `4000`
 
 - Use `startingRow=0` and `rowCount=0` to retrieve all ISO review assignments.
 - Results are returned in ascending order by document name.
-- The `totalcount` attribute on the root element reflects the total number of ISO review assignments for the user, regardless of paging parameters.
+- The `recordCount` attribute on the root element is the total number of ISO review assignments of the user, regardless of the paging parameters; `startingRow` is the row asked for and `rowCount` the number of rows in this answer.
 - This API was formerly named `GetISOReviewAssignments`. Callers using the old name must update to `GetISOReviewAssignmentsOfUser` and add the `startingRow` and `rowCount` parameters.
 - Each `<document>` element includes a `UserViewStatus` integer attribute: `0` = never viewed, `1` = viewed but the published version has since changed, `2` = viewed the current published version. See `GetDocument` for the full attribute reference.
 

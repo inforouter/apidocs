@@ -39,6 +39,7 @@ Returns the co-workers of the currently authenticated user with configurable sor
           FirstName="Jane"
           LastName="Smith"
           Email="jane.smith@example.com"
+          MobileNumber="+1 555 0100"
           Enabled="TRUE"
           UserName="jsmith"
           Domain="Finance"
@@ -69,11 +70,14 @@ Returns the co-workers of the currently authenticated user with configurable sor
           FirstName="Jane"
           LastName="Smith"
           Email="jane.smith@example.com"
+          MobileNumber="+1 555 0100"
           Enabled="TRUE"
           UserName="jsmith" />
   </users>
 </response>
 ```
+
+`MobileNumber` is sent for every user, in both modes; it is empty when the user has none.
 
 ### Error Response
 

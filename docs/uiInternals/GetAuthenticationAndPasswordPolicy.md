@@ -78,12 +78,10 @@ Returns the authentication and password policy settings including password compl
 
 ## AuthenticationAndPasswordPolicy Properties
 
-| Property | Type | Admin Only | Description |
-|----------|------|------------|-------------|
-| `PasswordPolicy` | object | No | Password complexity and expiration settings |
-| `PasswordRePromptActions` | object | No | Actions that require password re-confirmation |
-
-**Admin Only**: Fields marked "Yes" are only populated for administrators with `UpdateApplicationSettingsAndPolicies` permission. Regular users receive default value (`false`).
+| Property | Type | Description |
+|----------|------|-------------|
+| `PasswordPolicy` | object | Password complexity and expiration settings |
+| `PasswordRePromptActions` | object | Actions that require password re-confirmation |
 
 ## PasswordPolicy Properties
 
@@ -122,20 +120,7 @@ The switches are enforced by the server: an action that is switched on is refuse
 ## Required Permissions
 
 - User must be authenticated (anonymous users cannot access this API)
-- **Regular users**: Can access `PasswordPolicy` and `PasswordRePromptActions` fields with actual values; `LibraryManagersEditPolicy` is hidden (returns `false`)
-- **Administrators** (with `UpdateApplicationSettingsAndPolicies` permission): Can access all fields with actual values
-
-### Permission-Based Response
-
-This API returns different data based on the user's permissions:
-
-| Field | Regular Users | Administrators |
-|-------|---------------|----------------|
-| `LibraryManagersEditPolicy` | `false` (default) | Actual value |
-| `PasswordPolicy` | Full object | Full object |
-| `PasswordRePromptActions` | Full object | Full object |
-
-**Note**: Regular users receive a default value for `LibraryManagersEditPolicy` to maintain a consistent response structure. The `PasswordPolicy` and `PasswordRePromptActions` objects are always returned with their actual values for all authenticated users, as these are needed for client-side password validation and security prompts.
+- Every signed-in user receives the whole answer with its real values: `PasswordPolicy` and `PasswordRePromptActions`. The user interfaces need them to show the password rules and to ask for the password again.
 
 ## Use Cases
 

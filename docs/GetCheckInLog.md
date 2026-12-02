@@ -32,10 +32,10 @@ Returns the check-in log for documents matching the specified date range and pat
 ```xml
 <response success="true">
   <logs>
-    <log TYPE="DOCUMENT" ID="1234" NAME="Report.docx" DATE="2026-02-01 14:30:00"
+    <log TYPE="DOCUMENT" ID="1234" NAME="Report.docx" DATE="2026-02-01T11:30:00.000Z"
          DOMAINID="1" DOMAINNAME="MyLibrary" PATH="\MyLibrary\Reports"
          USERID="5" FULLNAME="John Smith" />
-    <log TYPE="DOCUMENT" ID="1235" NAME="Invoice.pdf" DATE="2026-01-28 09:15:00"
+    <log TYPE="DOCUMENT" ID="1235" NAME="Invoice.pdf" DATE="2026-01-28T06:15:00.000Z"
          DOMAINID="1" DOMAINNAME="MyLibrary" PATH="\MyLibrary\Finance"
          USERID="8" FULLNAME="Jane Doe" />
   </logs>
@@ -65,7 +65,7 @@ Each `<log>` element contains:
 | `TYPE` | string | Object type — always `DOCUMENT` |
 | `ID` | integer | Document identifier |
 | `NAME` | string | Name of the checked-in document |
-| `DATE` | DateTime | Date and time of the check-in action |
+| `DATE` | string | Date and time of the check-in action (ISO-8601 in UTC, for example `2026-02-01T11:30:00.000Z`) |
 | `DOMAINID` | integer | Library/domain identifier |
 | `DOMAINNAME` | string | Library name (first path segment of the document path) |
 | `PATH` | string | Full parent path of the document |
@@ -155,10 +155,9 @@ HTTP 400 before the operation runs - not with this API's error document. An empt
 default, which leaves the range open at that end, and a range given backwards is accepted and reports
 nothing.
 
-**Its dates are not like the others.** Every sibling here writes `DATE` as ISO-8601 in UTC, for
-example `2026-09-16T18:23:37.457Z`. This one writes the server's own format in the server's local
-time - `16.09.2026 21:23:37` - which does not change with the caller's language, so reading it means
-knowing the server's locale. Treat that as something to work around rather than to rely on.
+`DATE` is ISO-8601 in UTC, for example `2026-09-16T18:23:37.457Z`, as in the other audit logs. Builds up to
+setup 9.0.315 wrote it in the server's own format and local time (`16.09.2026 21:23:37`); a client that
+has to read both can tell them apart by the trailing `Z`.
 
 ```javascript
 const root = await call('GetCheckInLog', {
@@ -209,5 +208,6 @@ The `errorCode` values this operation returns, checked against a running server:
 
 ## Version History
 
+- **Updated**: `DATE` is ISO-8601 in UTC, as in the other audit logs. It was the server's own format in server local time.
 - **Updated**: `pathFilter` now controls both query scope and required permission level. `DOMAINNAME` attribute added to each log entry.
 - **New**: Added to provide programmatic access to check-in log previously only available through the Control Panel UI
