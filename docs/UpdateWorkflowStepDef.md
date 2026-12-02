@@ -108,6 +108,7 @@ await call('UpdateWorkflowStepDef', {
 ## Notes
 
 - To clear the on-start folder move without setting a new one, pass an empty string for `onStartMoveToFolderPath`.
+- When the folder is changed to another one, the caller must be allowed to add documents to that folder (`4030` otherwise): the workflow moves documents there without asking again, so the right is checked when the folder is named. The folder may be in another library. Since 9.0.317. A folder already stored is not checked again.
 - Only the step name and on-start folder move are updatable via this API. To change step order or task definitions, use [DeleteFlowStepDef](DeleteFlowStepDef.md) and [AddFlowStepDef1](AddFlowStepDef1.md).
 - Use [GetFlowDef](GetFlowDef.md) to retrieve existing step numbers and names before calling this API.
 
@@ -129,6 +130,6 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown |
 | `4041` | `stepNumber` names no step of that definition |
 | `4000` | no definition by that name, or `onStartMoveToFolderPath` names no folder |
-| `4030` | the caller may not manage workflows in that library |
+| `4030` | the caller may not manage workflows in that library, or may not add documents to the folder named in `onStartMoveToFolderPath` |
 | `4090` | another step of the definition already has `newStepName` (compared without regard to case) |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

@@ -115,6 +115,7 @@ await call('SetTaskComment', {
 
 ## Notes
 
+- A task of a workflow step that has not started is refused (`4000`, "This task belongs to a workflow step that has not started yet."): nothing is written on a task until the steps before it are finished. Since 9.0.317.
 - Comments are stored in two places: a database field (truncated to 255 characters) and a warehouse XML file (full length). Retrieving the task via [GetTask](GetTask.md) returns the full-length comment from the warehouse.
 - Setting a comment does **not** complete the task. Call [CompleteTask](CompleteTask.md) to advance the workflow.
 - The associated document must not be in an **offline** state.
@@ -134,6 +135,6 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
-| `4000` | no task by that id, or the caller may not comment on it |
+| `4000` | no task by that id, or the caller may not comment on it, or its workflow step has not started |
 | `4030` | there is no ticket at all |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

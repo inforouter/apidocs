@@ -107,6 +107,7 @@ await call('CompleteTask', {
 
 ## Notes
 
+- A task of a workflow step that has not started is refused (`4000`, "This task belongs to a workflow step that has not started yet."): nothing is written on a task until the steps before it are finished. Since 9.0.317.
 - The calling user must be the **assignee** of the task. Attempting to complete a task assigned to a different user returns an access-denied error.
 - The task must be in **InProgress** (10) or **DueDateChanged** (20) status. Tasks in any of the following states cannot be completed:
   - `NotStarted` (0) -" the assignee must open and start the task first.
@@ -138,6 +139,6 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
-| `4000` | no task by that id, it is already complete, or a requirement has not been met |
+| `4000` | no task by that id, it is already complete, or a requirement has not been met, or its workflow step has not started |
 | `4030` | there is no ticket at all |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

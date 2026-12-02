@@ -129,7 +129,7 @@ await call('CreateFlowDef1', {
 
 ## Notes
 
-- `OnEndMoveToPath` must refer to an existing infoRouter folder if provided. An invalid path returns an error.
+- `OnEndMoveToPath` must refer to an existing infoRouter folder if provided. An invalid path returns an error. The caller must be allowed to add documents to that folder (`4030` otherwise): the workflow moves documents there without asking again, so the right is checked when the folder is named. The folder may be in another library. Since 9.0.317.
 - Pass an empty string for `OnEndMoveToPath` to create the workflow without an end-move folder (equivalent to `CreateFlowDef`).
 - The workflow is created in **inactive** state. Activate with `ActivateFlowDef` after adding steps and tasks.
 - The typical workflow-building sequence is: **CreateFlowDef1 -' AddFlowStepDef -' AddFlowTaskDef -' ActivateFlowDef**.
@@ -150,5 +150,5 @@ The `errorCode` values this operation returns, checked against a running server:
 |---:|---|
 | `4010` | the ticket is expired or unknown |
 | `4041` | always - the supervisor lookup is run against an empty name (see Notes) |
-| `4030` | the caller may not manage workflows in that library |
+| `4030` | the caller may not manage workflows in that library, or may not add documents to the folder named in `OnEndMoveToPath` |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

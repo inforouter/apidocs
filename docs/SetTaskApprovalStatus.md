@@ -123,6 +123,7 @@ console.log(root.querySelector('ApprovalStatus').textContent);   // "Approved"
 
 ## Notes
 
+- A task of a workflow step that has not started is refused (`4000`, "This task belongs to a workflow step that has not started yet."): nothing is written on a task until the steps before it are finished. Since 9.0.317.
 - When the password re-prompt policy is on for this action (`PasswordRePromptActions.OnReviewTask`), the call is refused with error code `4031` unless the caller presented their password recently with `RenewTicket`. See [Actions that ask for the password again](rules/password-re-prompt.md).
 - Setting the approval status does **not** complete the task. Call [CompleteTask](CompleteTask.md) after setting the approval status to advance the workflow.
 - To clear a previously set decision, pass `approvalDecision=0`.
@@ -144,5 +145,5 @@ The `errorCode` values this operation returns, checked against a running server:
 |---:|---|
 | `4031` | the password re-prompt policy is on for this action (`OnReviewTask`) and the caller has not presented their password recently enough: call `RenewTicket` with the password, then repeat. See [Actions that ask for the password again](rules/password-re-prompt.md) |
 | `4010` | the ticket is expired or unknown |
-| `4000` | `approvalDecision` is not 0, 5 or 6, or no task by that id |
+| `4000` | `approvalDecision` is not 0, 5 or 6, or no task by that id, or its workflow step has not started |
 | `4030` | there is no ticket at all |

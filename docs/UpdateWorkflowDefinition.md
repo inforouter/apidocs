@@ -196,7 +196,7 @@ Putting a different name in `<NewFlowName>` renames the definition.
 - To rename the workflow, supply a different value in `NewFlowName`. The new name must be unique within the domain; if a workflow with that name already exists, the call returns an error.
 - Activating a workflow (`Active=true`) requires that at least one step with at least one task is defined. If no steps or tasks exist, the activation is rejected.
 - `ActiveFolderPath` must point to a folder within the same domain as the workflow. Specifying a folder from a different domain returns an error.
-- Setting `OnEndMoveToPath` to an empty string clears any existing on-end move-to folder.
+- Setting `OnEndMoveToPath` to an empty string clears any existing on-end move-to folder. When the folder is changed to another one, the caller must be allowed to add documents to that folder (`4030` otherwise): the workflow moves documents there without asking again, so the right is checked when the folder is named. The folder may be in another library. Since 9.0.317. A folder already stored is not checked again.
 - Multiple supervisors can be specified — both individual users (`SupervisorUserNames`) and groups (`SupervisorUsergroupNames`) are supported simultaneously.
 - For `SupervisorUsergroupNames`, use the format `DomainName/GroupName` when the group name is not unique across domains. If the group name is unique, just the group name is sufficient.
 - Use `ActivateFlowDef` or `DeactivateFlowDef` if you only need to toggle the active state without changing other properties.
@@ -222,5 +222,5 @@ The `errorCode` values this operation returns, checked against a running server:
 | `5000` | `xmlParameters` is not a `<WorkflowDefinitionRequest>` document |
 | `4000` | no definition by that name, or no folder at `ActiveFolderPath` |
 | `4041` | a supervisor name that is not a user |
-| `4030` | the caller may not manage workflows in that library |
+| `4030` | the caller may not manage workflows in that library, or may not add documents to the folder named in `OnEndMoveToPath` |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

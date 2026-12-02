@@ -139,6 +139,7 @@ try {
 
 ## Notes
 
+- A task of a workflow step that has not started is refused (`4000`, "This task belongs to a workflow step that has not started yet."): nothing is written on a task until the steps before it are finished. Since 9.0.317.
 - The error message in a failure response is human-readable and describes exactly which requirement is not yet satisfied, making it suitable for display in a user interface.
 - Call this before [CompleteTask](CompleteTask.md) to surface unmet requirements to the user without triggering the side effects of task completion.
 - To retrieve all requirements associated with a task, use [GetTask](GetTask.md) and inspect the `<RequirementDetails>` element.
@@ -157,5 +158,5 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
-| `4000` | no task by that id, or a requirement has not been met |
+| `4000` | no task by that id, or a requirement has not been met, or its workflow step has not started |
 | `4030` | there is no ticket at all |

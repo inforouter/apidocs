@@ -116,6 +116,7 @@ console.log(root.getAttribute('StepNumber'));   // "2" when Review was added fir
 
 - The workflow definition must be **inactive** before steps can be added. If the workflow is currently active, first call `DeactivateFlowDef` to deactivate it.
 - `OnStartMoveTo` is a **folder ID** (integer), not a folder path. Use `GetFolder` or `GetFolders` to look up the folder ID if you only know the path. Pass `0` to leave the on-start folder unset.
+- A non-zero `OnStartMoveTo` must be the ID of an existing folder (`4041` otherwise). The caller must be allowed to add documents to that folder (`4030` otherwise): the workflow moves documents there without asking again, so the right is checked when the folder is named. The folder may be in another library. Since 9.0.317. Before, any number was stored as given.
 - When a non-zero `OnStartMoveTo` folder ID is provided, the target folder is automatically marked as a workflow folder in the system (`WFFOLDER=1`). This flag indicates the folder participates in workflow routing.
 - Step numbers are assigned automatically as `MAX(existing step number) + 1`. There is no way to insert a step at a specific position.
 - `StepName` must consist of alphanumeric characters only (letters and digits); spaces and special characters are not allowed. Maximum length is 32 characters.
@@ -138,5 +139,6 @@ The `errorCode` values this operation returns, checked against a running server:
 |---:|---|
 | `4010` | the ticket is expired or unknown |
 | `4000` | no definition by that name in the library, or the definition is active |
-| `4030` | the caller may not manage workflows in that library |
+| `4041` | `OnStartMoveTo` is not the ID of a folder |
+| `4030` | the caller may not manage workflows in that library, or may not add documents to the folder named in `OnStartMoveTo` |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

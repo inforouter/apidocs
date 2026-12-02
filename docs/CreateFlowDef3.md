@@ -150,7 +150,7 @@ console.log(flowDef.getAttribute('FlowDefID'),
 
 - `Supervisor` is a **login name** (username), not a display name or user ID. The user must exist in the infoRouter system.
 - Pass an empty string for `Supervisor` to create the workflow without a supervisor.
-- `OnEndMoveToPath` must refer to an existing folder if non-empty. An invalid path returns an error.
+- `OnEndMoveToPath` must refer to an existing folder if non-empty. An invalid path returns an error. The caller must be allowed to add documents to that folder (`4030` otherwise): the workflow moves documents there without asking again, so the right is checked when the folder is named. The folder may be in another library. Since 9.0.317.
 - `OnEndEventUrl` is a plain URL string stored against the workflow. When the workflow ends (completed, rejected, or stopped) the server POSTs JSON `{WorkflowId, WorkflowDefId, FinishDate, FinishStatus, DocumentId, FinishedWithTaskId}` with `Content-Type: application/json`; `FinishStatus` is `Approved`, `Rejected`, `NoResult` or `Stop`. Only HTTP 200 counts as success; failures are written to the server error log and not retried. The call is synchronous, with the default 100-second timeout. The URL in force when the document was submitted is used. Pass an empty string to disable the webhook.
 - `Hide=true` marks the workflow hidden. The server does not enforce Hide: GetFolderFlows, GetDomainFlows and GetWorkflowDefinitions return hidden definitions to any caller, and SubmitDocumentToFlow accepts them. Clients are expected to leave hidden workflows out of their submit lists.
 - `FlowName` must be alphanumeric, maximum 32 characters, and unique within the domain/library.
@@ -178,5 +178,5 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown |
 | `4041` | no folder at `ActiveFolderPath`, or no user by the name in `Supervisor` - including an empty one |
 | `4090` | a definition of that name already exists in the library |
-| `4030` | the caller may not manage workflows in that library |
+| `4030` | the caller may not manage workflows in that library, or may not add documents to the folder named in `OnEndMoveToPath` |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
