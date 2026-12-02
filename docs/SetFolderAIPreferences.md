@@ -40,12 +40,14 @@ Names are case-insensitive.
 | `AutoClassify` | Work out the document type of new document versions. |
 | `ExtractDataPropertySet` | **Not a switch:** the property set read out of every new document version, e.g. `INVOICE`. **Naming one turns extraction on**; an empty value turns it off. It must be an existing property set (otherwise `4041`), and is stored as the set spells its own name. |
 | `AutoExtractData` | Kept for compatibility; extraction is on exactly when `ExtractDataPropertySet` names a set. `off` clears the set. `on` is refused with `4000` unless a set is named, in the same call or already on the folder. |
-| `ScrubPII` | Scrub PII before document text is handed to the AI provider. |
+| `ScrubPII` | `on`: PII is always scrubbed before document text is handed to the AI provider, whatever the server is configured for. `off`: the server's own setting decides (it is not a request to skip scrubbing). |
 | `ApplyToSubfolders` | Apply the preferences to the subfolder tree as well (see Notes). |
 
 > **Switching one on does not process the documents already in the folder.** Preferences take effect for documents uploaded, checked in, imported, copied or moved into the folder afterwards - a copied or moved document is not asked again for what its `AIEnhanced` flags say it already has. To produce content for a document already there, ask for it directly with GetConnectProfile.
 
 > **Every answer is its own switch, and asks for nothing else.** A folder that switches on `AutoDescribe` alone gets a description - not a summary, keywords or a document type along with it. Switching several on still costs one call, because one call answers all of them; see [GetFolderAIPreferences](GetFolderAIPreferences.md) for exactly what gets queued.
+
+> **A queued job does what the folder asks for when it runs.** Work queued for a document is checked against the preferences of the folder the document is in at the moment it runs. A document moved into a folder that asks for less, or a folder whose preferences were switched off, gets only what is still asked for - nothing is sent to the AI provider when nothing is. `ScrubPII` is likewise read when the job runs. A request a user made for a document directly is not affected.
 
 > **There is no `AutoProfile`.** Pre-release builds carried one preference standing for `AutoDescribe`, `AutoSummarize`, `AutoExtractKeywords` and `AutoClassify` together; name the ones you want instead. `AutoProfile` is an unknown preference name now and is ignored like any other.
 

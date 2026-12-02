@@ -74,7 +74,7 @@ A folder that has no preferences of its own inherits them from the nearest paren
 | `AutoClassify` | `"on"` / `"off"` | Work out the document type of new document versions. |
 | `AutoExtractData` | `"on"` / `"off"` | `on` exactly when `ExtractDataPropertySet` names a set: it is not stored separately. |
 | `ExtractDataPropertySet` | a property set name, or empty | The property set read out of every new document version. Empty when none is named - then nothing is extracted. The folder rules' auto prompt property set is not used for extraction. |
-| `ScrubPII` | `"on"` / `"off"` | Scrub PII before document text is handed to the AI provider. |
+| `ScrubPII` | `"on"` / `"off"` | `on`: PII is always scrubbed before document text is handed to the AI provider. `off`: the server's own setting decides. |
 | `ApplyToSubfolders` | `"on"` / `"off"` | The preferences also govern the subfolder tree, including subfolders created later. |
 
 ### What actually runs when a document arrives
