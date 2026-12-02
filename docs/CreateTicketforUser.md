@@ -55,7 +55,7 @@ A typical use case is a trusted back-end service that needs to act on behalf of 
 - No infoRouter authentication ticket is required.
 - The caller must know the password of the **trusted account** configured on the server.
 - The call must come from an **accepted address**: see below.
-- The system administrator account (configured as `SysadminAccountName` in `appsettings.json`) **cannot** be impersonated -" attempting to do so always returns `[902]`.
+- The system administrator account **cannot** be impersonated, however its name is typed (other case, trailing spaces): the account the name finds is what is checked, and the call returns `[902]`.
 
 ## Accepted addresses
 
