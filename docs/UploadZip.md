@@ -22,8 +22,8 @@ Imports a ZIP archive as a folder and document structure into the specified fold
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser` |
 | `folderPath` | string | Yes | Full infoRouter path of the destination folder (e.g. `/Domain/Folder`). The folder must exist |
 | `zipContent` | byte[] | Yes | Raw ZIP file bytes; Base64-encoded when sent over HTTP |
-| `changedOnly` | bool | Yes | When `true`, existing documents are updated only if the uploaded content differs from the current version. When `false`, all matching documents are updated regardless |
-| `checkOutCheckIn` | bool | Yes | When `true`, existing documents are checked out before update and checked back in afterwards. Automatically set to `true` when `changedOnly` is `true` |
+| `changedOnly` | bool | Yes | When `true`, a document already in the folder is skipped (a notice in the log) if the uploaded content is the same as its current version. Takes effect with `checkOutCheckIn=true` |
+| `checkOutCheckIn` | bool | Yes | When `true`, a document already in the folder is checked out, gets the new version and is checked back in. When `false`, such a document is refused as existing, whatever `changedOnly` says |
 | `sendEmail` | bool | Yes | When `true`, email notifications are sent to folder subscribers |
 
 ## Response
@@ -32,15 +32,21 @@ Imports a ZIP archive as a folder and document structure into the specified fold
 
 ```xml
 <root success="true">
-  <logs />
+  <logs>
+    <log notice="true"><item>report.docx</item><error>Document successfully published.</error></log>
+    <log notice="true"><item>budget.xlsx</item><error>Skipped. No change was detected.</error></log>
+  </logs>
 </root>
 ```
 
-The `<logs>` element is empty on a fully successful import. Log entries are only written for items that could not be processed.
+`success="true"` means no item was refused. The `<logs>` element can still hold notices, marked
+`notice="true"`: a new version of a document that was already in the folder, a file skipped as unchanged
+(`changedOnly`), or a document that was imported although a step after it (such as queueing infoRouter
+Connect work) failed. The messages are in the user's language.
 
 ### Failure
 
-When the ZIP extraction or import fails, `success="false"` is returned. The `<logs>` element contains an entry for each item that could not be processed:
+When the ZIP cannot be unpacked, or at least one item was refused, `success="false"` is returned. Every refused item has a `<log>` without the `notice` attribute; the other items were imported, and notices can appear beside them:
 
 ```xml
 <root success="false">
@@ -160,9 +166,9 @@ and what could not be unpacked is listed inside `<logs>`.
 ## Notes
 
 - The ZIP archive's internal folder structure is recreated under the destination folder. Subfolders in the archive become subfolders in infoRouter.
-- `changedOnly=true` implicitly enables `checkOutCheckIn` behavior.
+- A document that is already in the folder is updated only with `checkOutCheckIn=true`; otherwise it is refused as existing. `changedOnly=true` then skips it when its content has not changed.
 - The following parameters are always applied with system defaults during import: classification level (`NoMarkings`), importance (`0`), retention schedule (`none`), declassify/downgrade dates (`none`).
-- The response `<log>` children are always emitted regardless of success or failure and describe each item processed during import.
+- The response `<log>` children are emitted for refused items and for notices (`notice="true"`); only the refused ones make `success` `false`.
 
 ## Related APIs
 

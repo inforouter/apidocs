@@ -23,8 +23,8 @@ Imports a ZIP archive as a folder and document structure into the specified fold
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser` |
 | `folderPath` | string | Yes | Full infoRouter path of the destination folder (e.g. `/Domain/Folder`). The folder must exist |
 | `uploadHandler` | string (GUID) | Yes | Upload handler GUID returned by `CreateUploadHandler` after all chunks have been sent via `UploadFileChunk` |
-| `changedOnly` | bool | Yes | When `true`, existing documents are updated only if the uploaded content differs from the current version. When `false`, all matching documents are updated regardless |
-| `checkOutCheckIn` | bool | Yes | When `true`, existing documents are checked out before update and checked back in afterwards. Automatically applied when `changedOnly` is `true` |
+| `changedOnly` | bool | Yes | When `true`, a document already in the folder is skipped (a notice in the log) if the uploaded content is the same as its current version. Takes effect with `checkOutCheckIn=true` |
+| `checkOutCheckIn` | bool | Yes | When `true`, a document already in the folder is checked out, gets the new version and is checked back in. When `false`, such a document is refused as existing, whatever `changedOnly` says |
 | `sendEmail` | bool | Yes | When `true`, email notifications are sent to folder subscribers |
 
 ## Chunked Upload Workflow
@@ -215,13 +215,21 @@ document.getElementById("uploadBtn").addEventListener("click", async () => {
 
 ```xml
 <root success="true">
-  <logs />
+  <logs>
+    <log notice="true"><item>report.docx</item><error>Document successfully published.</error></log>
+    <log notice="true"><item>budget.xlsx</item><error>Skipped. No change was detected.</error></log>
+  </logs>
 </root>
 ```
 
-The `<logs>` element is empty on a fully successful import. Log entries are only written for items that could not be processed.
+`success="true"` means no item was refused. The `<logs>` element can still hold notices, marked
+`notice="true"`: a new version of a document that was already in the folder, a file skipped as unchanged
+(`changedOnly`), or a document that was imported although a step after it (such as queueing infoRouter
+Connect work) failed. The messages are in the user's language.
 
 ### Failure
+
+When the ZIP cannot be unpacked, or at least one item was refused, `success="false"` is returned. Every refused item has a `<log>` without the `notice` attribute; the other items were imported, and notices can appear beside them:
 
 ```xml
 <root success="false">
@@ -303,7 +311,7 @@ The `errorCode` values this operation returns, checked against a running server:
 - The ZIP archive's internal folder structure is recreated under the destination folder.
 - `changedOnly=true` implicitly enables `checkOutCheckIn` behaviour.
 - Classification level, importance, and retention schedule are always applied with system defaults.
-- The `<logs>` response children are always emitted and describe each item processed during import.
+- The `<logs>` response children are emitted for refused items and for notices (`notice="true"`); only the refused ones make `success` `false`.
 - For small ZIP files where chunked upload is not required, use `UploadZip` instead.
 
 ## Related APIs
