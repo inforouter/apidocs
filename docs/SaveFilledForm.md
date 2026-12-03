@@ -218,13 +218,15 @@ The format also gives the field its type:
 - `Name.Length > 0` tests that a value was entered.
 - Avoid quotes in conditions: Word turns typed `""` into curly quotes, which are not quotes to the template engine.
 - Do not test a `date` or `number` field in a condition: a name used in a condition is listed as `text`. Give the condition its own text field.
+- A condition compares and combines values: names, `.Length`, numbers, text, `==`, `!=`, `<`, `>`, `&&`, `||`, `!` and brackets. A condition that calls a method (`Name.ToUpper()`) or makes an object (`new`) is refused.
 
 ##### Other rules
 
 - A value with several lines (a `<textarea>`) keeps its lines.
 - Placeholders work in the page headers and footers, footnotes and endnotes too.
 - Formatting the placeholder (bold, font, colour) formats the value that replaces it.
-- Loops (`{{#Items}}...{{/Items}}`) and dotted names (`{{Customer.Name}}`) are not form fields: no single form value can fill them.
+- Loops (`{{#Items}}...{{/Items}}`) and dotted names (`{{Customer.Name}}`) are not form fields: no single form value can fill them. A template that loops over a name the form fills is refused.
+- Limits: the template's XML may unpack to at most 100 MB, and the values it prints may add up to at most 20 million characters (a value printed in ten places counts ten times). A paragraph so large and so full of braces that reading it takes more than 2 seconds also fails the call.
 - Drop-down lists, default values and maximum lengths cannot be expressed in a Word template. When a form needs them, pair the Word template with an HTML form template (`render-with`, above).
 - A template the engine cannot read, such as a `{?{...}}` with no closing `{{/}}`, fails the call with an error starting `[00100]WordFunctions.FillWordTemplate()`, and nothing is created.
 
