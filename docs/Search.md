@@ -26,13 +26,14 @@ Prepares a search result set using criteria provided in XML format. The search i
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `xmlcriteria` | string | Yes | XML document describing the search criteria. See the **XML Criteria Reference** section below for all supported elements. Pass an empty string to return all accessible documents. |
-| `SortBy` | string | Yes | Field by which results are sorted. See **Sort Field Values** below. Pass an empty string to use the default sort order. |
+| `SortBy` | string | No | Field by which results are sorted. See **Sort Field Values** below. Empty or left out for the default order: the sort the user keeps for searches, or relevance when there are `KEYWORDS`. |
 | `AscendingOrder` | bool | Yes | `true` to sort ascending, `false` to sort descending. |
 
 ### Sort Field Values
 
 | Value | Description |
 |-------|-------------|
+| `RELEVANCE` | Sort by full-text relevance; only with `KEYWORDS` - without them the default order is used |
 | `DOCUMENTNAME` | Sort by document or folder name |
 | `DOCUMENTSIZE` | Sort by file size |
 | `MIMETYPEDESCRIPTION` | Sort by MIME type / file format description |
@@ -43,9 +44,7 @@ Prepares a search result set using criteria provided in XML format. The search i
 | `PERCENTCOMPLETE` | Sort by percent complete |
 | `CREATIONDATE` | Sort by creation date |
 | `MODIFIEDBYNAME` | Sort by the name of the user who last modified the item |
-| `DESCRIPTION` | Sort by description |
 | `OWNERNAME` | Sort by owner name |
-| `FLOWNAME` | Sort by workflow name |
 | `VIEW` | Sort by last view date |
 | `CHECKEDOUTBYNAME` | Sort by the name of the user who checked out the document |
 | `COMPLETIONDATE` | Sort by completion date |
@@ -59,7 +58,9 @@ Prepares a search result set using criteria provided in XML format. The search i
 | `NEXTISOREVIEW` | Sort by next ISO review date |
 | `STEPNUMBER` | Sort by workflow step number |
 | `STEPNAME` | Sort by workflow step name |
-| `PROPERTSETNAME.FIELDNAME` | Sort by a custom property set field (use dot notation, e.g. `MyPSet.MyField`) |
+| `PROPERTYSETNAME.FIELDNAME` | Sort by a custom property set field, e.g. `INVOICE.AMOUNT`. The property set must be the one in the `PROPERTYSETNAME` criterion (or the one the user's search view shows); any other is refused with `4000` |
+
+`DESCRIPTION` and `FLOWNAME` are still accepted so that older callers keep working, but they order by document name: the search does not read descriptions or workflow names.
 
 ---
 
@@ -664,13 +665,14 @@ The names include `SEARCHSCOPE`, `SEARCHFOR`, `KEYWORDS`, `DOCUMENTNAME`, `DOCUM
 
 ### SortBy
 
-Required - it is a non-nullable string, so it cannot be left out even though the search has a
-default sort of its own. A column it does not know is refused `4000` and the message lists them all:
-`DOCUMENTNAME`, `DOCUMENTSIZE`, `MIMETYPEDESCRIPTION`, `MODIFICATIONDATE`, `STATUSCODE`,
-`FOLDERNAME`, `LASTVERSIONNUMBER`, `PERCENTCOMPLETE`, `CREATIONDATE`, `MODIFIEDBYNAME`,
-`DESCRIPTION`, `OWNERNAME`, `FLOWNAME`, `VIEW`, `CHECKEDOUTBYNAME`, `COMPLETIONDATE`, `IMPORTANCE`,
-`RDDEFID`, `CLEVEL`, `DECLASSIFYON`, `DOWNGRADEON`, `DISPOSITIONDATE`, `LASTISOREVIEW`,
-`NEXTISOREVIEW`, and `PROPERTYSETNAME.FIELDNAME` for a custom field.
+Optional - empty or left out is the default order. A column it does not know is refused `4000` and
+the message lists them all: `RELEVANCE`, `DOCUMENTNAME`, `DOCUMENTSIZE`, `MIMETYPEDESCRIPTION`,
+`MODIFICATIONDATE`, `STATUSCODE`, `FOLDERNAME`, `LASTVERSIONNUMBER`, `PERCENTCOMPLETE`, `CREATIONDATE`,
+`MODIFIEDBYNAME`, `OWNERNAME`, `VIEW`, `CHECKEDOUTBYNAME`, `COMPLETIONDATE`, `IMPORTANCE`, `RDDEFID`,
+`CLEVEL`, `DECLASSIFYON`, `DOWNGRADEON`, `DISPOSITIONDATE`, `LASTISOREVIEW`, `NEXTISOREVIEW`,
+`STEPNUMBER`, `STEPNAME`, and `PROPERTYSETNAME.FIELDNAME` for a custom field. A custom field sort
+whose property set the search does not read (not the `PROPERTYSETNAME` criterion, nor the view's) is
+refused `4000` too, rather than ignored.
 
 A criteria document that is not well formed is refused with `4000`, the same as a criterion name
 the parser does not recognise.
@@ -683,7 +685,7 @@ the parser does not recognise.
 
 - Passing an empty string for `xmlcriteria` returns all documents and folders accessible to the user, subject to permissions.
 
-- Passing an empty string for `SortBy` uses the system default sort (by document name, ascending).
+- Passing an empty string for `SortBy` uses the default order: the sort the user keeps for searches, relevance when there are `KEYWORDS`, otherwise document name.
 
 - Full-text search (`KEYWORDS`) requires a content search service (Windows Search, DTSearch, or Remote Search) to be configured and running. If no content search service is available, keyword searches return only metadata matches.
 
@@ -726,6 +728,7 @@ The `errorCode` values this operation returns, checked against a running server:
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4000` | a criterion name the parser does not know, or a `SortBy` that is not one of the columns |
+| `4000` | `SortBy` names a property set field, but the search does not read that property set |
 | `4000` | the document was not well-formed XML; the message carries the parser's own words |
 | `4041` | a criterion names a user who is not there |
 | `4030` | a criterion names another user whose lists or view history the caller may not read, or a user the caller may not see |

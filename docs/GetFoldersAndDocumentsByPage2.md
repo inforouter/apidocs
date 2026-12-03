@@ -23,7 +23,7 @@ Returns a paged list of documents and folders at the specified path using an adv
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `Path` | string | Yes | Full infoRouter path to the folder to list (e.g. `/Finance/Reports`). Only direct children are included. |
 | `filterXml` | string | No | Optional XML filter criteria. Defines field-level filters, date ranges, and full-text query terms. Pass empty string or null for no filtering. |
-| `SortBy` | string | Yes | Column to sort by, or `PROPERTYSETNAME.FIELDNAME` to sort by a custom field. Case-insensitive. One of: `DOCUMENTNAME`, `DOCUMENTSIZE`, `MIMETYPEDESCRIPTION`, `MODIFICATIONDATE`, `STATUSCODE`, `FOLDERNAME`, `LASTVERSIONNUMBER`, `PERCENTCOMPLETE`, `CREATIONDATE`, `MODIFIEDBYNAME`, `DESCRIPTION`, `OWNERNAME`, `FLOWNAME`, `VIEW`, `CHECKEDOUTBYNAME`, `COMPLETIONDATE`, `IMPORTANCE`, `RDDEFID`, `CLEVEL`, `DECLASSIFYON`, `DOWNGRADEON`, `DISPOSITIONDATE`, `LASTISOREVIEW`, `NEXTISOREVIEW`. Anything else is refused with `4000`, and the message lists the accepted values. |
+| `SortBy` | string | No | Column to sort by, or `PROPERTYSETNAME.FIELDNAME` to sort by a custom field (its property set must be the one in the filter or the folder view's, or it is refused with `4000`). Case-insensitive. One of: `RELEVANCE`, `DOCUMENTNAME`, `DOCUMENTSIZE`, `MIMETYPEDESCRIPTION`, `MODIFICATIONDATE`, `STATUSCODE`, `FOLDERNAME`, `LASTVERSIONNUMBER`, `PERCENTCOMPLETE`, `CREATIONDATE`, `MODIFIEDBYNAME`, `OWNERNAME`, `VIEW`, `CHECKEDOUTBYNAME`, `COMPLETIONDATE`, `IMPORTANCE`, `RDDEFID`, `CLEVEL`, `DECLASSIFYON`, `DOWNGRADEON`, `DISPOSITIONDATE`, `LASTISOREVIEW`, `NEXTISOREVIEW`, `STEPNUMBER`, `STEPNAME` (`DESCRIPTION` and `FLOWNAME` are accepted for older callers but order by name). Anything else is refused with `4000`, and the message lists the accepted values. Empty or left out for the folder's saved sort. |
 | `AscendingOrder` | bool | Yes | Sort direction. `true` = ascending (A-'Z, oldest first), `false` = descending (Z-'A, newest first). |
 
 ---
@@ -141,9 +141,8 @@ items matched; the items themselves come from `GetNextSearchPage` on the same se
 `Path` is a non-nullable string on the REST action, so an empty one is refused by model binding with
 HTTP 400 before the operation runs - there is no error document to read in that case.
 
-`SortBy` is a non-nullable string too, so an empty one is refused the same way. Sort names are
-case-insensitive, and a name that is not on the list is refused with `4000` and a message naming the
-ones that are.
+An empty `SortBy` is the folder's saved sort. Sort names are case-insensitive, and a name that is not
+on the list is refused with `4000` and a message naming the ones that are.
 
 ```javascript
 const opened = await call('GetFoldersAndDocumentsByPage2', {
@@ -175,7 +174,7 @@ well-formed is refused with `4000` carrying the parser's own message.
 - Returns only **direct** children (one level deep) of the specified path.
 - The API response contains a `count` and creates a server-side search session. Use the search session to retrieve paginated results.
 - `filterXml` syntax is defined by the infoRouter search filter format -" the same format used by the `Search` API.
-- **`Rank` is not an accepted `SortBy` value here**, despite being one wherever search results are ranked: passing it is answered `4000`. `ranksorted` on the response reports whether the prepared session ended up rank-sorted; the rank of each individual document, and the part of the document the term was found in, come back on the pages as `<RankInfo>`.
+- **Relevance order is `RELEVANCE`** (`Rank` is answered `4000`); it applies only when the filter has keywords. `ranksorted` on the response reports whether the prepared session ended up rank-sorted; the rank of each individual document, and the part of the document the term was found in, come back on the pages as `<RankInfo>`.
 - This API requires the infoRouter content search service to be configured and running for full-text filtering.
 - For simpler paged listings (name filter only), use `GetFoldersAndDocumentsByPage`.
 
@@ -199,9 +198,9 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown |
 | `4041` | no folder at that path - including one the caller may not see, which is not told apart from one that does not exist |
 | `4000` | `SortBy` is not one of the accepted sort names; the message lists them |
+| `4000` | `SortBy` names a property set field, but the listing does not read that property set |
 | `4000` | the document was not well-formed XML; the message carries the parser's own words |
 | `HTTP 400` | `Path` was empty; refused by model binding, so there is no error document |
-| `HTTP 400` | `SortBy` was empty; also refused by model binding |
 
 A call with no ticket at all is not automatically refused: it signs in as the anonymous user, so a
 library flagged as anonymous can be listed without authenticating. Everything else answers `4041`,
