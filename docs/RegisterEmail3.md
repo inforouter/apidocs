@@ -78,7 +78,7 @@ The value is a well-formed XML document. The root element name is arbitrary. Eac
 | `TextBody` | No | Plain text body content of the email. |
 | `Keywords` | No | Comma-separated list of user-defined keywords to assign to the document (e.g. `invoice,Q1,finance`). |
 | `MessageId` | No | The email's Message-ID header value (e.g. `CABxyz123@mail.example.com`). Used for duplicate detection: if a document with the same `EmailName` and the same `MessageId` already exists in the folder, the call fails. |
-| `AttachmentHandlers` | No | Semicolon-separated list of attachment descriptors in the format `{filename}:{upload-handler-guid}`. Upload handlers must be pre-created with `CreateUploadHandler`. |
+| `AttachmentHandlers` | No | Semicolon-separated list of attachment descriptors in the format `{filename}:{upload-handler-guid}`. Upload handlers must be pre-created with `CreateUploadHandler`. Two attachments with the same file name are both kept: the next ones are stored as `name(1).ext`, `name(2).ext`. |
 
 > **Note:** `MessageId` is only available via `RegisterEmail3`. The other `RegisterEmail` variants do not expose this field.
 

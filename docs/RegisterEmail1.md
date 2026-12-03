@@ -49,6 +49,7 @@ The `AttachmentHandlers` parameter format is:
 ```
 
 - Entries are separated by `;`
+- Two attachments may have the same file name: the first keeps it and the next ones are stored as `name(1).ext`, `name(2).ext`, as when a `.eml` or `.msg` is imported. Names that differ only in case count as the same name on a Windows server.
 
 - Within each entry, the file name and handler GUID are separated by `:`
 
