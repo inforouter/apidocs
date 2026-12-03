@@ -262,8 +262,10 @@ nav:
     - Search: Search.md
     - GetNextSearchPage: GetNextSearchPage.md
     - GetNextSearchPage1: GetNextSearchPage1.md
+    - GetNextSearchPage2: GetNextSearchPage2.md
     - GetPreviousSearchPage: GetPreviousSearchPage.md
     - GetPreviousSearchPage1: GetPreviousSearchPage1.md
+    - GetPreviousSearchPage2: GetPreviousSearchPage2.md
     - CreateSavedSearch: CreateSavedSearch.md
     - UpdateSavedSearch: UpdateSavedSearch.md
     - GetSavedSearch: GetSavedSearch.md

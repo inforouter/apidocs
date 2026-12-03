@@ -390,7 +390,7 @@ value, before sending it.
 
 ```xml
 
-<response success="true" ranksorted="false" />
+<response success="true" count="3" ranksorted="false" searchId="6f1c2a8e-3b7d-4c55-9a51-0d2e8b4f7c10" />
 
 ```
 
@@ -398,6 +398,7 @@ value, before sending it.
 |-----------|-------------|
 | `success` | `true` if the query was prepared successfully. |
 | `ranksorted` | `true` if results are sorted by full-text relevance rank; `false` otherwise. |
+| `searchId` | The id of the search just prepared. Pass it to [GetNextSearchPage2](GetNextSearchPage2.md) and [GetPreviousSearchPage2](GetPreviousSearchPage2.md) to page this search even after others have been started on the same ticket (another tab, another thread). A ticket keeps its last 10 searches. |
 
 After a successful `Search` call, use `GetNextSearchPage` to retrieve the first page of results.
 

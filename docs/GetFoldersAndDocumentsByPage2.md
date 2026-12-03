@@ -35,7 +35,7 @@ The initial response returns a result count and session information, **not** the
 ### Success Response
 
 ```xml
-<response success="true" error="" count="42" ranksorted="false" />
+<response success="true" error="" count="42" ranksorted="false" searchId="6f1c2a8e-3b7d-4c55-9a51-0d2e8b4f7c10" />
 ```
 
 ### Error Response
@@ -49,6 +49,7 @@ The initial response returns a result count and session information, **not** the
 | `success` | `"true"` if the search executed successfully. |
 | `count` | Total number of matching items found. |
 | `ranksorted` | `"true"` if results are sorted by relevance rank (full-text search); `"false"` for field-sorted results. |
+| `searchId` | The id of the listing just prepared. Pass it to [GetNextSearchPage2](GetNextSearchPage2.md) and [GetPreviousSearchPage2](GetPreviousSearchPage2.md) to page this listing even after other searches have been started on the same ticket. |
 
 ### Relevance and Where the Term Was Found
 

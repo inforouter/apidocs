@@ -402,8 +402,10 @@ The pages describe the API as version 9 answers it. On an 8.7 server the same AP
 ### Search
 - [GetNextSearchPage](GetNextSearchPage.md) - Get the next page of a prepared search result set
 - [GetNextSearchPage1](GetNextSearchPage1.md) - Get the next page of a prepared search with a row count for the call
+- [GetNextSearchPage2](GetNextSearchPage2.md) - Get the next page of the prepared search named by its id
 - [GetPreviousSearchPage](GetPreviousSearchPage.md) - Get the previous page of a prepared search result set
 - [GetPreviousSearchPage1](GetPreviousSearchPage1.md) - Get the previous page of a prepared search with a row count for the call
+- [GetPreviousSearchPage2](GetPreviousSearchPage2.md) - Get the previous page of the prepared search named by its id
 - [CreateSavedSearch](CreateSavedSearch.md) - Create a new saved search or search page definition
 - [DeleteSavedSearch](DeleteSavedSearch.md) - Delete a saved search or search page definition by ID
 - [GetSavedSearch](GetSavedSearch.md) - Get the full definition of a single saved search or search page including field-visibility configuration
