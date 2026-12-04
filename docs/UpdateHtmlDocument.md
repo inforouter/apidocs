@@ -55,7 +55,12 @@ The calling user must have Check Out permission on the document. If the document
 
 ## Document Format
 
-The provided `htmlContent` is wrapped in the standard infoRouter HTML form data structure before storage:
+What is stored depends on how the document was made:
+
+- **An uploaded `.htm` / `.html` file** (`TemplateID` 0, or a document made from a template): `htmlContent`
+  is the file of the new version, as UTF-8. It is stored as sent, not escaped or wrapped.
+- **A page made with [CreateHtmlDocument](CreateHtmlDocument.md)** (`TemplateID` 999): the page is rendered
+  from form data, so `htmlContent` is wrapped in the standard infoRouter HTML form data structure:
 
 ```xml
 <FORMDATA>
@@ -64,6 +69,9 @@ The provided `htmlContent` is wrapped in the standard infoRouter HTML form data 
 ```
 
 Special XML characters in `htmlContent` (such as `<`, `>`, `&`) are escaped automatically before storage.
+
+Before 9.0.318 the body went into the form data for both kinds, so an uploaded `.html` file got a new
+version with no content (size `0`) while the call answered `success="true"`.
 
 ## Checkout Behaviour
 
@@ -129,7 +137,8 @@ enum, so `99` was accepted as readily as `0`. [UpdateURLDocument](UpdateURLDocum
 unchecked cast and checks it too.
 
 Use [UpdateURLDocument](UpdateURLDocument.md) for a `.url` document. Pointing this one at a `.url`
-or a shortcut is refused with `4000`, and the document is not checked out.
+or a shortcut is refused with `4000`, and the document is not checked out. So is a document that is not
+HTML at all (a `.txt`, a `.docx`), which until 9.0.318 was given an empty new version.
 
 ## Notes
 

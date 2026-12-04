@@ -59,6 +59,7 @@ The `AccessListXML` parameter must be a valid XML string with the following stru
 - `<Anonymous>` is ignored by SetAccessList; anonymous access is not set here.
 - The list is replaced: a holder not in the XML (including DomainMembers) has no entry afterwards.
 - Right values outside the range 0 to 6 are refused with `4000` naming the value, and nothing is written. They used to be clamped, which turned a typo like `Right="66"` into a grant of full control.
+- Only members of the item's library can be named: a user who is a member of the library (on their own, or through a user group that is a member), a global user group that is a member of the library, and the library's own (local) user groups. A list that names anyone else is refused with `4000`, the error names every user and group that is not a member, and nothing is written. Before 9.0.318 such an entry was stored and the call answered `success="true"`, but it was never shown by [GetAccessList](GetAccessList.md) and granted nothing, because the list is read and checked through the library's members only. Add the user or group to the library first ([AddUserAsDomainMember](AddUserAsDomainMember.md), [AddUserGroupAsDomainMember](AddUserGroupAsDomainMember.md)).
 
 ---
 
@@ -217,6 +218,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4041` | nothing at that path - including one the caller may not see |
 | `4030` | the caller may not change security on this item |
 | `4000` | `AccessListXML` is not well-formed XML |
+| `4000` | a user or group that is not a member of the item's library; the error names them all, and nothing is written |
 | `4041` | an unknown user or group; nothing is written. |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
 
