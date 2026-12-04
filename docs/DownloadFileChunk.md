@@ -26,8 +26,8 @@ Downloads a single chunk of a staged file using an open download handler. Return
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `DownloadHandler` | string (GUID) | Yes | The handler GUID returned by `GetDownloadHandler`, `GetDownloadHandlerByVersion`, or `DownloadZipWithHandler`. Must be a valid GUID string. |
-| `StartOffset` | int | Yes | Byte offset within the file at which to begin reading. Use `0` for the first chunk. For each subsequent chunk, increment by the previous chunk's `chunklength` value. |
-| `ChunkSize` | int | Yes | Maximum number of bytes to read for this chunk. The actual bytes returned may be less for the final chunk. |
+| `StartOffset` | long | Yes | Byte offset within the file at which to begin reading, `0` or more. Use `0` for the first chunk. For each subsequent chunk, increment by the previous chunk's `chunklength` value. Equal to the file length: an empty last chunk. It is a 64-bit number since 9.0, so files beyond 2 GB (a large `DownloadZipWithHandler` archive) can be read to the end. |
+| `ChunkSize` | int | Yes | Maximum number of bytes to read for this chunk, `1` or more. Above 33554432 (32 MB) it is reduced to 32 MB. The bytes returned (`chunklength`) are fewer at the end of the file. |
 
 ## Response
 
@@ -58,7 +58,7 @@ The chunk bytes are returned as **base64-encoded text** in the XML element body.
 | `success` | bool | `true` if the chunk was read successfully. |
 | `filelength` | int | Total size of the staged file in bytes. Use this to calculate the total number of chunks. |
 | `chunklength` | int | Actual number of bytes returned in this chunk. May be less than `ChunkSize` for the final chunk. Always use `chunklength` (not `ChunkSize`) when advancing `StartOffset`. |
-| `lastchunk` | bool | `"true"` when this is the last chunk of the file (`StartOffset + ChunkSize >= filelength`). Stop iterating when this is `"true"`. |
+| `lastchunk` | bool | `"true"` when this chunk reaches the end of the file (`StartOffset + chunklength >= filelength`). Stop iterating when this is `"true"`. |
 | `chunkCRC32` | string | CRC32 checksum of this chunk's bytes. Use to verify chunk integrity after decoding from base64. |
 | *(body)* | string | Base64-encoded bytes of the chunk content. |
 
@@ -231,7 +231,9 @@ never a GUID is also `4000`.
 
 - The chunk content is **base64-encoded** in the XML body -" decode it before writing to the output file.
 
-- Use `chunklength` (not `ChunkSize`) when advancing `StartOffset` to correctly handle the shorter final chunk.
+- Use `chunklength` (not `ChunkSize`) when advancing `StartOffset` to correctly handle the shorter final chunk and a `ChunkSize` the server reduced.
+
+- Before 9.0 a final chunk shorter than `ChunkSize` failed, so a file could only be read to the end with a chunk size that divided its length exactly.
 
 - Check `chunkCRC32` after decoding each chunk to verify it was not corrupted in transit.
 
@@ -266,6 +268,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4000` | `StartOffset` is past the end of the file |
+| `4000` | `StartOffset` is negative, or `ChunkSize` is `0` or negative |
 | `4000` | the handler is unknown, expired or already deleted |
 | `4000` | `DownloadHandler` is not a GUID |
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
