@@ -12,7 +12,7 @@ search:
     form and no promise of backward compatibility, and it may change or be removed in any release
     without notice. Do not use it in an integration.
 
-Returns the SMTP settings in effect: the address infoRouter's email comes from, the SMTP server, its port, encryption and timeout, the account infoRouter signs in with, and who receives the technical status reports. The password is never returned. Administrators only; [SetSmtpSettings](SetSmtpSettings.md) changes them.
+Returns the SMTP settings in effect: the address infoRouter's email comes from, the SMTP server, its port, encryption and timeout, the account infoRouter signs in with, who receives the technical status reports, and whether email goes through the SMTP server or through Microsoft Graph, with which app registration. The password and the client secret are never returned. Administrators only; [SetSmtpSettings](SetSmtpSettings.md) changes them.
 
 ## Endpoint
 
@@ -45,6 +45,10 @@ Returns the SMTP settings in effect: the address infoRouter's email comes from, 
     <SmtpSendUserName>inforouter@example.com</SmtpSendUserName>
     <PasswordSet>true</PasswordSet>
     <TechnicalContactEmail>it@example.com</TechnicalContactEmail>
+    <SendMethod>Smtp</SendMethod>
+    <GraphTenantId></GraphTenantId>
+    <GraphClientId></GraphClientId>
+    <GraphClientSecretSet>false</GraphClientSecretSet>
   </SmtpSettings>
 </response>
 ```
@@ -59,6 +63,10 @@ Returns the SMTP settings in effect: the address infoRouter's email comes from, 
 | `SmtpSendUserName` | string | The account infoRouter signs in with. Empty: it does not sign in. |
 | `PasswordSet` | bool | Whether a password is saved for that account. The password itself is never returned. |
 | `TechnicalContactEmail` | string | Who receives the technical status reports. Empty: nobody. |
+| `SendMethod` | string | `Smtp`: email goes through the SMTP server. `MicrosoftGraph`: through Microsoft Graph, as the system email address's mailbox, and the SMTP values are not used (see [SetSmtpSettings](SetSmtpSettings.md#sending-through-microsoft-graph)). Since 9.0.318. |
+| `GraphTenantId` | string | The Microsoft 365 tenant Microsoft Graph signs in to: its directory (tenant) ID or a domain name of it. Kept when `SendMethod` is `Smtp`. |
+| `GraphClientId` | string | The application (client) ID of the app registration infoRouter signs in as. |
+| `GraphClientSecretSet` | bool | Whether a client secret is saved for that app registration. The secret itself is never returned. |
 | `SettingsProblem` | string | Present only when the settings file could not be read (see Notes). Says what is wrong with it; email cannot be sent until it is corrected or the settings are saved. |
 
 ### Error Response
@@ -87,7 +95,7 @@ authenticationTicket=abc123
 
 ## Notes
 
-- The settings are kept in their own file, `config\smtp-setting.json` in infoRouter's application folder, not in `appsettings.json`. The password is stored encrypted. Without that file there is no SMTP server: the values are empty, and email is queued but not sent.
+- The settings are kept in their own file, `config\smtp-setting.json` in infoRouter's application folder, not in `appsettings.json`. The password and the client secret are stored encrypted. Without that file there is no SMTP server: the values are empty, and email is queued but not sent.
 - The answer is what infoRouter is using now: the file as it was last read (at start or by [FlushApplicationCache](FlushApplicationCache.md)), or as SetSmtpSettings last saved it. A change made to the file by hand is used after FlushApplicationCache or a restart.
 - infoRouter 8.7 kept these settings in `web.config`; the upgrade to 9.0 moves them to this file and encrypts the password.
 - [GetApplicationParameters](../getApplicationParameters.md) also returns the system email address to everyone, and the SMTP server, port, timeout and user name to administrators.
