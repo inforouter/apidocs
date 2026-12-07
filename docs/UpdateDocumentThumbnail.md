@@ -97,6 +97,7 @@ Read it back with [GetDocumentThumbnail](GetDocumentThumbnail.md), and clear it 
 - If a thumbnail already exists for the document it is replaced by the new content.
 - To retrieve the current thumbnail, use `GetDocumentThumbnail`.
 - To remove a thumbnail without replacing it, use `DeleteDocumentThumbnail`.
+- An image over 150 million pixels is refused, and so is a PNG, GIF or BMP over 50 million pixels (a JPEG is read at a fraction of its size, so large photos are accepted). The size is taken from the image header, before anything is decoded; the error names the image's width and height (9.0).
 - JPEG is the native thumbnail format used by infoRouter since 9.0; before that it was GIF. Whatever is uploaded is re-encoded as a JPEG of at most 240 pixels on the longest edge, with the aspect ratio preserved and no enlargement of a smaller image, so the stored thumbnail will not match the uploaded bytes.
 
 ## Related APIs

@@ -134,6 +134,7 @@ it is regenerated on next use.
 - Thumbnails are stored as JPEG images, at most 240 pixels on the longest edge, regardless of the source document type. The aspect ratio of the source image is preserved, and an image already smaller than 240 pixels in both dimensions is not enlarged.
 - Thumbnails created before 9.0 were 50 pixel GIF images. They were deleted by the 9.0 upgrade and are regenerated as JPEG on the first request, so the first call for a given document may be slower than usual.
 - There is no flag on `GetDocument` that says whether a thumbnail exists; call this API and treat an empty body as "none".
+- No thumbnail is made of an image over 150 million pixels, or of a PNG, GIF or BMP over 50 million pixels; the call answers as it does for any other failure (9.0).
 - To upload or replace a thumbnail, use `UpdateDocumentThumbnail`.
 - To delete a thumbnail, use `DeleteDocumentThumbnail`.
 
