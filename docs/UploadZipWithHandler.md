@@ -229,7 +229,7 @@ Connect work) failed. The messages are in the user's language.
 
 ### Failure
 
-When the ZIP cannot be unpacked, or at least one item was refused, `success="false"` is returned. Every refused item has a `<log>` without the `notice` attribute; the other items were imported, and notices can appear beside them:
+When the ZIP cannot be unpacked, is over the limits (see Notes), or at least one item was refused, `success="false"` is returned. Every refused item has a `<log>` without the `notice` attribute; the other items were imported, and notices can appear beside them:
 
 ```xml
 <root success="false">
@@ -248,7 +248,9 @@ When the ZIP cannot be unpacked, or at least one item was refused, `success="fal
 ## Required Permissions
 
 - User must be authenticated.
-- Caller must have document creation permission on the destination folder.
+- Caller must be allowed to add documents or folders to the destination folder. This is checked before the ZIP is
+  unpacked; without it the call is refused as a whole with `4030` and nothing is imported or written to the server.
+- Each file is then checked again as it is imported (document creation permission, folder rules).
 - If the folder rule `DisallowNewDocument` is set, the import will be rejected.
 
 ## Example Requests
@@ -293,7 +295,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4000` | the upload handler is unknown, expired, or has already been committed |
 | `4041` | no folder at `folderPath` |
-| `4030` | the caller may not add documents there, or the folder rules forbid the file type |
+| `4030` | the caller may add neither documents nor folders there (nothing is unpacked), or a file was refused by the folder rules |
 | `HTTP 400` | a required parameter was empty; refused by model binding, so there is no error document |
 | `4080` | (REST) the request was still arriving when the `FileUploadTimeOut` time ran out; see GetGeneralAppSettings |
 
@@ -305,9 +307,13 @@ The `errorCode` values this operation returns, checked against a running server:
 | Handler not found / expired | The handler GUID is valid but the server-side temp file no longer exists |
 | Access denied | Caller lacks document creation permission on the destination folder |
 | Unzip operation failed | The uploaded bytes are not a valid ZIP archive |
+| Over the limits | More than 100,000 files, more than 10 GB unpacked, not enough free disk space, or a name outside the folder; logged under the ZIP's name and nothing is imported |
 
 ## Notes
 
+- Limits (9.0): a ZIP is refused, and nothing in it imported, when it holds more than 100,000 files, unpacks to more
+  than 10 GB, would leave less than 1 GB free on the server's temp drive, or names a file outside the destination
+  folder (`../`). The refusal is a `<log>` under the ZIP's name.
 - The ZIP archive's internal folder structure is recreated under the destination folder.
 - `changedOnly=true` implicitly enables `checkOutCheckIn` behaviour.
 - Classification level, importance, and retention schedule are always applied with system defaults.
