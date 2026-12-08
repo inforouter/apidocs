@@ -125,8 +125,8 @@ await call('UpdatePropertySetRowForUser', {
 
 It can only rewrite a row that is already there - use
 [AddPropertySetRowForUser](AddPropertySetRowForUser.md) to create the first one. Asking it to update
-a row the user does not have is a **plain success that stores nothing**, while `rownbr="0"` is
-refused `4000`.
+a row the user does not have is refused `4000`, as is `rownbr="0"`. Row numbers stay when a row is
+deleted, so after row 1 is deleted the user's rows are 2 and up, and `rownbr="1"` is refused.
 
 ## Notes
 
@@ -151,5 +151,5 @@ The `errorCode` values this operation returns, checked against a running server:
 |---:|---|
 | `4010` | the ticket is expired or unknown |
 | `4041` | no user by that name - including for a caller with no ticket |
-| `4000` | no set by that name, `rownbr` is 0, or `xmlpset` is not well formed |
+| `4000` | no set by that name, `rownbr` is 0 or names a row the user does not have, or `xmlpset` is not well formed |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

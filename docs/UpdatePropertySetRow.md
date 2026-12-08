@@ -128,8 +128,9 @@ await call('UpdatePropertySetRow', {
   written back empty, so send every field you want to keep.
 - **`rownbr` must name a row that exists.** `0` is refused `4000` "property set data row not found",
   where `AddPropertySetRow` reads `0` as "a new row". There is no way to say "the first row".
-- **A `rownbr` that is not there is accepted and changes nothing.** So `0` fails and `99` succeeds,
-  for the one condition "there is no such row".
+- **Row numbers stay when a row is deleted.** Rows 1, 2 and 3 less row 1 are rows 2 and 3: `rownbr="3"`
+  still names the third, and `rownbr="1"` is refused like any number the object does not have. Read the
+  numbers from [GetPropertySets](GetPropertySets.md) rather than counting rows.
 - The answer on success carries **no `errorCode`**, the same as the other two row operations.
 
 ## Notes
@@ -156,7 +157,7 @@ The `errorCode` values this operation returns, checked against a running server:
 |---:|---|
 | `4010` | the ticket is expired or unknown |
 | `4041` | no document and no folder at `Path` |
-| `4000` | no set by that name, `rownbr` is 0, or `xmlpset` is not well formed |
+| `4000` | no set by that name, `rownbr` is 0 or names a row the object does not have, or `xmlpset` is not well formed |
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4030` | the caller may not change the metadata of that document or folder |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

@@ -43,8 +43,9 @@ Adds a new property set row to a document or folder. The target object is resolv
   thing that identifies it.
 - Each third-level element represents one row. Field names are attributes of that element.
 - Field names are **case-insensitive** during lookup but are stored in uppercase.
-- `rownbr` only ever means "a new row". `0`, or the attribute left out, appends a row and
-  numbers it from 1 up. **Naming a row that already exists is refused** - use
+- `rownbr` only ever means "a new row". `0`, or the attribute left out, appends a row numbered one
+  above the highest the object has (1 for the first); the number of a deleted row is not used again.
+  **Naming a row that already exists is refused** - use
   [UpdatePropertySetRow](UpdatePropertySetRow.md) to change one. Until 9.0 it was accepted and did
   nothing at all.
 - Multiple `<pset>` elements may be included in a single call.
