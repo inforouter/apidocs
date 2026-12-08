@@ -172,6 +172,15 @@ A change to these takes effect after FlushApplicationCache, without a restart. A
 - Introduced in 9.0.
 - The two lists are always present; an empty list means none is configured.
 - `LoginUrl` includes the application's virtual path when the server runs under one.
+- **A refused sign-in:** when the provider signs the user in but infoRouter does not, the browser comes back to the application's root with no session, and the reason, in the user's language, is in the `oidc_signin_error` cookie (URL-encoded, readable by script, five minutes). The sign-in page shows it and deletes it. infoRouter refuses: no verified e-mail address from the provider, an address no account or several accounts hold, a disabled account, the system administrator account, and a licence for infoRouter sign-in only. A refused sign-in never becomes a guest session. A cookie and not a query parameter, because any link could put any text in an address:
+
+```javascript
+const match = document.cookie.match(/(?:^|; )oidc_signin_error=([^;]*)/);
+if (match) {
+  showSignInError(decodeURIComponent(match[1]));
+  document.cookie = 'oidc_signin_error=; Max-Age=0; Path=/';
+}
+```
 - Windows authentication, anonymous access and each provider are independent: any combination can be on.
 
 ## Related APIs
