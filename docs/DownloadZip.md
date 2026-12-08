@@ -195,7 +195,7 @@ archive built from a list with one typo in it is smaller than expected rather th
 
 - If none of the provided paths resolve to a valid document or folder, an empty byte array is returned.
 
-- System-configured zip restrictions apply: if the total document count or combined file size exceeds the configured limits, an empty byte array is returned.
+- The zip download setting applies (9.0): with zip downloads switched off (`ZipDownloadSetting.Enabled` false) the call is refused with `4030`. The documents, those selected and those in the selected folders' trees together, must keep to `MaxTotalCount` and `MaxTotalSize`, or the call is refused with `4000`. A limit of 0 is no limit. Until 9.0 the switch was not read, the selected documents' own sizes were not compared with the size limit, and a single limit of 0 refused every download. The answer is then an empty byte array, with the code in `X-InfoRouter-ErrorCode`.
 
 - For large archives that may cause memory or timeout issues, use `DownloadZipWithHandler` to stage the zip on the server and retrieve it in chunks via `DownloadFileChunk`.
 
@@ -229,7 +229,8 @@ The `errorCode` values this operation returns, checked against a running server:
 |-----------|--------|
 | Invalid or missing authentication ticket | Empty byte array returned |
 | No valid paths resolved | Empty byte array returned |
-| Zip size or count restriction exceeded | Empty byte array returned |
+| Zip downloads switched off | Empty byte array returned; `X-InfoRouter-ErrorCode: 4030` |
+| Zip size or count limit exceeded | Empty byte array returned; `X-InfoRouter-ErrorCode: 4000` |
 | Zip creation failure | Empty byte array returned |
 
 ---

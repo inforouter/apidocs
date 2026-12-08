@@ -169,9 +169,9 @@ When processing holidays for business-day calculations, check the year of `Holid
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `Enabled` | boolean | Whether ZIP downloads are enabled |
-| `MaxTotalSize` | long | Maximum total size of all files in a ZIP download (bytes) |
-| `MaxTotalCount` | integer | Maximum number of files in a ZIP download |
+| `Enabled` | boolean | Whether ZIP downloads are enabled. Off: DownloadZip and DownloadZipWithHandler are refused with `4030` |
+| `MaxTotalSize` | long | Maximum total size of all files in a ZIP download (bytes); 0 is no limit |
+| `MaxTotalCount` | integer | Maximum number of files in a ZIP download; 0 is no limit |
 
 ## Required Permissions
 

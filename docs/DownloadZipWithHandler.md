@@ -241,7 +241,7 @@ The same `|` separator as [DownloadZip](DownloadZip.md).
 
 - With `partialResult=true` (partial mode), the operation succeeds as long as the zip file was created, even if some items were excluded. Check for `error="[log]"` and inspect log entries to see what was skipped.
 
-- System-configured zip restrictions apply: if the total document count or combined file size exceeds the configured limits, the operation fails.
+- The zip download setting applies (9.0): with zip downloads switched off (`ZipDownloadSetting.Enabled` false) the call is refused with `4030`. The documents, those selected and those in the selected folders' trees together, must keep to `MaxTotalCount` and `MaxTotalSize`, or the call is refused with `4000`. A limit of 0 is no limit. Until 9.0 the switch was not read, the selected documents' own sizes were not compared with the size limit, and a single limit of 0 refused every download.
 
 - When including a folder path, all documents within that folder and its sub-folders are included in the archive.
 
@@ -268,6 +268,8 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4000` | nothing in `Paths` resolved to a document or folder |
+| `4000` | the documents go past the zip download count or size limit |
+| `4030` | zip downloads are switched off |
 | `4000` | the ticket is expired or unknown. Every other operation reports that as `4010`; this one rebuilds the answer from the message alone and the code is lost, so the text still reads "[901]Session expired or Invalid ticket" |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
 
