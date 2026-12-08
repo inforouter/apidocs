@@ -121,6 +121,10 @@ reports `4041` for the identical condition.
 
 - All applied property set data for all documents, folders, and users is permanently lost when the definition is deleted.
 - The underlying `CUSTOM_<PropertySetName>` database table is physically dropped.
+- **Folders that name the set for infoRouter Connect to fill in stop naming it**: their `ExtractDataPropertySet`
+  preference (see [SetFolderAIPreferences](SetFolderAIPreferences.md)) is cleared, and so is the set on the AI jobs
+  already queued. Their other AI preferences stay, and the queued jobs still produce the rest of what they ask for.
+  Until 9.0 the name stayed, and every AI job of those folders failed.
 - This operation is transactional -" either everything is deleted or nothing is (in case of a database error).
 
 ## Related APIs

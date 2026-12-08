@@ -129,6 +129,10 @@ An empty `DomainNames` **clears** the restriction back to global rather than lea
 
 - To also update the `PrivatePropertySet` flag in a single call, use [UpdatePropertySetDefinition1](UpdatePropertySetDefinition1.md).
 - Renaming a property set renames the underlying `CUSTOM_xxx` table in the database. This is done atomically within a transaction.
+- **The folders that name the set for infoRouter Connect to fill in follow the rename**, in the same transaction:
+  the `ExtractDataPropertySet` preference of [SetFolderAIPreferences](SetFolderAIPreferences.md) and the AI jobs
+  already queued for those folders' documents. Until 9.0 they kept the old name, and every AI job of those folders
+  failed, summary and keywords included.
 - If `DomainNames` contains names not found in the system, those names are silently ignored.
 - At least one of `AppliestoDocuments`, `AppliestoFolders`, or `AppliestoUsers` should be `true` for the property set to be usable.
 
