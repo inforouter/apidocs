@@ -126,15 +126,20 @@ Anonymous access is not permitted.
 ## Constraints
 
 - **System property sets** (managed internally by infoRouter) cannot be applied or removed manually. Attempting to do so returns an error.
-- The property set must be defined in the same infoRouter library as the target document or folder.
+- **A set restricted to libraries is added only in those libraries.** A row of it on a document or folder in
+  another library is refused `4000` "This property set is not available in this library"; a global set goes
+  anywhere. A row already there (written before the set was restricted, or carried by a document moved in from
+  one of its libraries) can still be changed with [UpdatePropertySetRow](UpdatePropertySetRow.md) and removed with
+  [DeletePropertySetRow](DeletePropertySetRow.md). Until 9.0 a restricted set could be added in any library by name.
+- **A private set** (hidden from guests) is refused `4030` to an anonymous caller.
 - Only fields defined in the property set definition are accepted. **An unrecognised field name is
   refused**, and the refusal names it. Until 9.0 it was dropped silently - the row was written with
   the fields that do exist and the caller was not told, so a misspelled name looked like a success
   until the row was read back.
 - A field marked required and left out is refused `4000`, with `SETNAME.FIELDNAME` in the
   message. A value longer than a `CHAR` field is refused the same way.
-- **The `AppliesTo` flags on the definition are not enforced here.** A set created with
-  `AppliestoFolders=false` is applied to a folder without complaint.
+- **The `AppliesTo` flags on the definition are enforced.** A set created with `AppliestoFolders=false`
+  is refused on a folder: "This property set does not apply to items of this kind".
 - After successfully adding a row to a document, infoRouter sends an `ON_UPDATE` notification to all document subscribers.
 
 ## Example
@@ -256,7 +261,7 @@ The `errorCode` values this operation returns, checked against a running server:
 |---:|---|
 | `4010` | the ticket is expired or unknown |
 | `4041` | no document and no folder at `Path` |
-| `4000` | no set by that name, a required field was left out, a value is longer than its field, or `xmlpset` is not well formed |
+| `4000` | no set by that name, the set is restricted to other libraries, a required field was left out, a value is longer than its field, or `xmlpset` is not well formed |
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4030` | the caller may not change the metadata of that document or folder |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
