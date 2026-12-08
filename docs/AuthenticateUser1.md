@@ -16,6 +16,12 @@ Authenticates a user against infoRouter using their user name and password, and 
 - **POST** `/srv.asmx/AuthenticateUser1` (form data)
 - **SOAP** Action: `http://tempuri.org/AuthenticateUser1`
 
+!!! warning "Use POST or SOAP, not GET"
+    A GET request carries the password (`PWD`) in the address. infoRouter does not log addresses, but IIS does by
+    default (the query string is in `u_ex*.log`), and so do reverse proxies and load balancers; a browser
+    keeps it in its history. POST and SOAP send it in the body, where none of these record it. The GET form is
+    kept only so that integrations written for infoRouter 8.7 keep working; do not use it in new code.
+
 ## Parameters
 
 | Parameter | Type | Required | Description |
