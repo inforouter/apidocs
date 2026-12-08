@@ -2,7 +2,15 @@
 
 **Available in:** infoRouter 9.0 and later
 
-Updates a task definition on a currently executing (running) workflow step. The entire updated task configuration — deadline, assignees, permissions, requirements, and instructions — is passed as a single XML string in the `taskDefXML` parameter, replacing the current values.
+Updates a task definition of a step of a running workflow. The task configuration — deadline, assignees, permissions, requirements, and instructions — is passed as a single XML string in the `taskDefXML` parameter.
+
+What happens depends on the step:
+
+| Step | Effect |
+|------|--------|
+| Not started yet | Its planned tasks of this definition are replaced by the ones described; the step starts with them. |
+| Running | Its tasks stay as they are, open or done. Each user named who has no task of this definition yet gets a started one (someone to help with the task), with the deadline, instructions and requirements given here. The step finishes only once these are done too. To take a task away, drop or reassign it. |
+| Finished | Refused with `4000`: its tasks and their votes are what the workflow decided on. |
 
 The workflow must be **actively running** on the document. Use [UpdateWorkflowTaskDef](UpdateWorkflowTaskDef.md) to update task definitions on **inactive** workflow definitions.
 
@@ -189,6 +197,8 @@ The calling user must be one of:
 
 Anyone else is refused with `4030`. Being the workflow's supervisor, its submitter, or the system administrator does not by itself allow the edit; the system administrator can make it where they manage the library.
 
+A task gives its assignee rights on the document, so the users and groups named must belong to the library: users its members (directly or through a member group), groups the library's own or its member groups. A caller who is neither a library manager nor an administrator naming anyone else is refused with `4000`, the error listing them. Disabled users are left out; a running step's group gets tasks for its active members only.
+
 ## Example
 
 ### POST Request
@@ -260,7 +270,7 @@ await call('UpdateRunningWorkflowTaskDef', {
 - The document must have an **actively running** workflow. Use [UpdateWorkflowTaskDef](UpdateWorkflowTaskDef.md) to modify task definitions on inactive workflow definitions.
 - The `DeadLine` field in `taskDefXML` is required and must be greater than `0`.
 - `taskDefId` must refer to a task definition in the specified `stepNumber` of the running workflow. Use the running workflow data to identify valid IDs.
-- The entire task definition is replaced by the supplied `taskDefXML`. Any attributes or child elements omitted from the XML will revert to their defaults.
+- For a step not started yet, the entire task definition is replaced by the supplied `taskDefXML`. Any attributes or child elements omitted from the XML will revert to their defaults. For a running step the values apply to the new tasks only.
 - `SupervisorNotificationOnDue` is in days relative to the task due date (negative = before due, `0` = at the due date, positive = after); it is not limited by `DeadLine`. `ReminderTimeSpan` must not exceed the `DeadLine` value.
 
 ## Related APIs
@@ -278,6 +288,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
+| `4000` | the step has finished; a user or group named is not in the library (caller not a library manager or administrator); nobody named can take the task (all disabled or deleted); or the step started while it was being changed (try again) |
 | `4030` | the caller holds no earlier task with `EditNextStep` or `EditAllSteps` |
 | `4041` | no document at that path, `stepNumber` names no step, or `taskDefId` names no task definition |
 | `4230` | the document is marked offline |
