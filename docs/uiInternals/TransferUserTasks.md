@@ -12,7 +12,7 @@ search:
     form and no promise of backward compatibility, and it may change or be removed in any release
     without notice. Do not use it in an integration.
 
-Transfers all open workflow tasks from one user to another. Used when a user is leaving or is temporarily unavailable.
+Transfers the open workflow tasks of one user to another: all of them, or with `domainName` only those on documents in one library. Used when a user is leaving or is temporarily unavailable.
 
 > **A transfer to the same user is accepted... no longer.** `fromUserName` and `toUserName` may
 > not name one account: the call is refused with `4000`, because moving everything away from an
@@ -27,7 +27,7 @@ Transfers all open workflow tasks from one user to another. Used when a user is 
 
 ## Methods
 
-- **GET** `/api/UIInternals/TransferUserTasks?authenticationTicket=...&fromUserName=...&toUserName=...`
+- **GET** `/api/UIInternals/TransferUserTasks?authenticationTicket=...&fromUserName=...&toUserName=...&domainName=...`
 - **POST** `/api/UIInternals/TransferUserTasks` (form data)
 
 ## Parameters
@@ -37,6 +37,7 @@ Transfers all open workflow tasks from one user to another. Used when a user is 
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `fromUserName` | string | Yes | The username whose tasks will be transferred away. |
 | `toUserName` | string | Yes | The username who will receive the transferred tasks. It cannot be a disabled user. |
+| `domainName` | string | No | New in 9.0.321. Only the open tasks on documents in this library move; the tasks in other libraries stay. Omitted or empty: every task moves, as before. A name that is no library is refused with `4041`. |
 
 ---
 
@@ -45,13 +46,15 @@ Transfers all open workflow tasks from one user to another. Used when a user is 
 ### Success Response
 
 ```xml
-<root success="true" />
+<root success="true" errorCode="0" movedCount="3" notMovedCount="0" />
 ```
+
+`movedCount` is how many open tasks moved, `notMovedCount` how many stayed with `fromUserName` because `toUserName` already had the same task (new in 9.0.321).
 
 ### Success Response (with warnings)
 
 ```xml
-<root success="true" warnings="Some tasks could not be transferred." />
+<root success="true" errorCode="0" movedCount="2" notMovedCount="1" warnings="Some tasks could not be transferred. 1" />
 ```
 
 ### Error Response
@@ -66,7 +69,9 @@ Transfers all open workflow tasks from one user to another. Used when a user is 
 
 **An administrator's work** (the `sysadmin` account or a member of `[Administrators]` as `fromUserName`) can be transferred by administrators only; anyone else is refused with `4030`. Transferring work *to* an administrator is not restricted. See [AdministrativeRoles](../AdministrativeRoles.md).
 
-**System administrator.** Only system administrators can transfer user data between accounts.
+**Administrators and User Managers**, for any user. **Without `domainName`**, a library manager may also transfer the tasks of the local users of their library, to another of them.
+
+**With `domainName`**, the managers of that library may transfer any user's tasks in it, besides administrators and User Managers; a library manager calling without `domainName`, or for another library, is refused with `4030`. The caller must be able to see both users (a library manager: users who share a library with them), so the receiver is in practice a member of the library.
 
 ---
 
@@ -136,7 +141,7 @@ not go with it.
 
 ## Notes
 
-- Transfers all **open** (not yet completed) workflow tasks assigned to `fromUserName`.
+- Transfers the **open** (not yet completed) workflow tasks assigned to `fromUserName`: all of them, or with `domainName` those on documents in that library, stand-alone tasks included.
 - If some tasks cannot be transferred (e.g., due to workflow rules), a `warnings` attribute is included in the success response describing the issue.
 - When `fromUserName` is a member of `[R&D Managers]` and `toUserName` is not, the tasks still move and the `warnings` attribute says that the new assignee is not in the group; the disposition tasks among them cannot be completed until they are given to a member.
 - The response root element is `<root>`, not `<response>`.
@@ -161,7 +166,8 @@ The `errorCode` values this operation returns, checked against a running server:
 |---:|---|
 | `4010` | the ticket is expired or unknown |
 | `4030` | there is no ticket at all |
-| `4041` | no user by either name |
+| `4030` | the caller may not transfer these users' tasks (with `domainName`: is not a manager of that library, an administrator or a User Manager) |
+| `4041` | no user by either name, or `domainName` names no library |
 | `4000` | `fromUserName` and `toUserName` name the same account |
 | `HTTP 400` | `fromUserName` or `toUserName` was empty; refused by model binding, so there is no error document |
 
