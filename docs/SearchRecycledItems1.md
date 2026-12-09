@@ -38,10 +38,10 @@ Searches the deleted documents and folders of the whole instance, one page at a 
 
 ### Success Response
 
-`totalCount` is the number of items the whole search matches, not the number on the page. The child elements are the `<document>` and `<folder>` elements of [SearchRecycledItems](SearchRecycledItems.md). `RecycledItemStatusId` on each one says where it is: `0` in a user's recycle bin, `1` in the system recycle bin.
+`totalCount` is the number of items the whole search matches, not the number on the page. `documentCount`, `folderCount` and `totalSize` (bytes) are also of the whole search: a folder counts once, its contents in its size, as in [GetRecycleBinStatistics](uiInternals/GetRecycleBinStatistics.md); they are new in 9.0.321. The child elements are the `<document>` and `<folder>` elements of [SearchRecycledItems](SearchRecycledItems.md). `RecycledItemStatusId` on each one says where it is: `0` in a user's recycle bin, `1` in the system recycle bin.
 
 ```xml
-<response success="true" error="" totalCount="801">
+<response success="true" error="" totalCount="801" documentCount="760" folderCount="41" totalSize="52428800">
   <document Handler="..." Name="q3.pdf" DeletePath="\Finance\Reports" DeletedByName="Jane Doe" DateDeleted="2026-09-18T10:22:31.000Z" TotalSize="71994" ... />
   <folder Handler="..." Name="Old drafts" ... />
 </response>
