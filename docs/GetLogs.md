@@ -116,6 +116,7 @@ The response XML varies depending on the `logType` requested. The log entries ar
       <LastName>Smith</LastName>
       <Email>jsmith@example.com</Email>
       <IpAddress>192.168.1.100</IpAddress>
+      <Browser>Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0</Browser>
     </Login>
     <Login>
       <LogDate>2025-01-15T09:02:00Z</LogDate>
@@ -125,6 +126,7 @@ The response XML varies depending on the `logType` requested. The log entries ar
       <LastName>Jones</LastName>
       <Email>mjones@example.com</Email>
       <IpAddress>192.168.1.101</IpAddress>
+      <Browser>Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1</Browser>
       <SignInMethod>Microsoft</SignInMethod>
       <ProviderEmail>mary.jones@example.com</ProviderEmail>
       <Match>Linked</Match>
@@ -162,6 +164,13 @@ The response XML varies depending on the `logType` requested. The log entries ar
   </Value>
 </root>
 ```
+
+#### Where a sign-in came from
+
+`IpAddress` is the caller's address as the server's connection sees it. Behind a reverse proxy (IIS ARR, a load
+balancer) that is the proxy's address: `X-Forwarded-For` is not read. `Browser` is the caller's User-Agent; a
+`Login` record carries it since 9.0.321, and records written before 9.0.321 have neither `IpAddress` nor `Browser`.
+In a `LoginAttempt`, `HostName` repeats the address (no reverse lookup is made) and `Platform` is empty.
 
 #### Sign-ins an identity provider vouched for
 
