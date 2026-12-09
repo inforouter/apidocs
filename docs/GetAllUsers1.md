@@ -28,7 +28,7 @@ Returns a paged and filtered list of infoRouter users with full detail, supporti
 | `userNameFilter` | string | No | Filter by username (partial match). Pass empty or null for no filter. |
 | `emailFilter` | string | No | Filter by email address (partial match). Pass empty or null for no filter. |
 | `authenticationSourceFilter` | string | No | Filter by authentication source (partial match). Pass empty or null for no filter. |
-| `domainNameFilter` | string | No | Filters local users by their home library, given by name or as `~L<id>` with the library's id. It does not test library membership, and global users never match. A library that is not there is refused. Pass empty or null for no filter. |
+| `domainNameFilter` | string | No | Filters local users by their home library, given by name or as `~L<id>` with the library's id. It does not test library membership, and global users never match. A library that is not there is refused. Pass empty or null for no filter. `*` lists every local user, and `Acc*` the local users of the libraries whose names start with `Acc`; a pattern needs the right to list every user (administrators, User Managers). A name that is no library is refused with `4041`. |
 | `StatusFilter` | int | Yes | Filter by account status. Valid values: `-1` = no filter (all users), `0` = disabled only, `1` = enabled only. |
 | `SortBy` | int | Yes | Sort field. Valid values: `0` = default (first name + last name ascending), `1` = username, `2` = first name + last name, `3` = last name + first name, `4` = email, `5` = status, `6` = authentication source, `7` = domain/library, `8` = user type, `9` = last sign-in (ascending: those who never signed in first, then the longest unused; added 2026-11-06). |
 | `SortAscending` | bool | Yes | If `true`, sort in ascending order; if `false`, sort in descending order. |
@@ -209,6 +209,7 @@ The `errorCode` values this operation returns, checked against a running server:
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4030` | the caller is not a system administrator |
+| `4041` | domainNameFilter names no library (or `~L<id>` an id that is no library); `Library not found` |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
 
 Every filter has to be present - they are declared as plain strings, so an omitted one is an

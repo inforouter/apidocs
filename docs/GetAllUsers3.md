@@ -30,7 +30,7 @@ A user who is not a member of any library, and is in no user group that is, can 
 | `userNameFilter` | string | No | Filter by user name. Matched exactly, unless it contains `*`, which stands for any run of characters. Empty for no filter. |
 | `emailFilter` | string | No | Filter by email address. Empty for no filter. |
 | `authenticationSourceFilter` | string | No | Filter by authentication source. Empty for no filter. |
-| `domainNameFilter` | string | No | The library that local users belong to, by name or as `~L<id>` with the library's id. Empty for no filter. |
+| `domainNameFilter` | string | No | The library that local users belong to, by name or as `~L<id>` with the library's id. Empty for no filter. `*` lists every local user, and `Acc*` the local users of the libraries whose names start with `Acc`; a pattern needs the right to list every user (administrators, User Managers). A name that is no library is refused with `4041`. |
 | `userStatusFilter` | int | Yes | `-1` no filter, `0` disabled, `1` enabled. |
 | `userTypeFilter` | int | Yes | `-1` no filter, `1` author, `2` reader. |
 | `sortBy` | int | Yes | Sort column, as in `GetAllUsers2`: `0` default, `1` user name, `2` first name then last, `3` last name then first, `4` email, `5` status, `6` authentication source, `7` library, `8` user type, `9` last sign-in. With `9` ascending, those who never signed in come first, then the longest unused. |
@@ -98,6 +98,7 @@ authenticationTicket=abc123&startingRowNumber=1&numberOfRow=25&userStatusFilter=
 | `4000` | `sortBy`, `userStatusFilter` or `userTypeFilter` is not a known value |
 | `4010` | `[901]` the ticket is expired or unknown |
 | `4030` | The caller may not list users |
+| `4041` | domainNameFilter names no library (or `~L<id>` an id that is no library); `Library not found` |
 
 ## Since
 
