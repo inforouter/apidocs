@@ -475,6 +475,8 @@ The pages describe the API as version 9 answers it. On an 8.7 server the same AP
 - [GetDomainMembershipsOfUser](GetDomainMembershipsOfUser.md) - Get domain/library memberships of a specified user
 - [GetLocalUsers](GetLocalUsers.md) - Get direct (local) user members of a domain/library
 - [GetUser](GetUser.md) - Get full properties of a specific user
+- [GetUserSocialSignInLinks](GetUserSocialSignInLinks.md) - Get a user's Google and Microsoft sign-in links (admin only)
+- [RemoveUserSocialSignInLink](RemoveUserSocialSignInLink.md) - Remove a user's Google or Microsoft sign-in link (admin only)
 - [SendWelcomeEmailForUser](SendWelcomeEmailForUser.md) - Send a welcome email to a user with login URL and password reset link (admin only)
 - [UpdateUserContactInfo](UpdateUserContactInfo.md) - **[Obsolete]** Update another user's email address and mobile number — use UpdateUserContactInfo1 instead
 - [UpdateUserContactInfo1](UpdateUserContactInfo1.md) - Update a user's email address and mobile number; your own address with your current password

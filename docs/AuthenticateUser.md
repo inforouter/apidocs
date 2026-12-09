@@ -36,7 +36,7 @@ Authenticates a user against infoRouter using their user name and password, and 
 ### Success Response
 
 ```xml
-<root success="true"
+<response success="true"
       ticket="3f2a1b4c-5d6e-7f8a-9b0c-1d2e3f4a5b6c"
       userid="42"
       username="jsmith"
@@ -68,7 +68,7 @@ Authenticates a user against infoRouter using their user name and password, and 
 ### Error Response
 
 ```xml
-<root success="false" error="[900] Authentication failed" />
+<response success="false" error="[900] Authentication failed" />
 ```
 
 ## Required Permissions

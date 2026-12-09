@@ -2,7 +2,7 @@
 
 **Available in:** infoRouter 9.0 and later
 
-Signs a user in with their Google account instead of an infoRouter password. The browser gets an ID token from Google for this installation's OAuth client (Google Identity Services) and posts it here; the server checks the token, finds the infoRouter user with the token's email address and returns exactly what [AuthenticateUser](AuthenticateUser.md) returns: an authentication ticket and profile information. A user is never created this way.
+Signs a user in with their Google account instead of an infoRouter password. The browser gets an ID token from Google for this installation's OAuth client (Google Identity Services) and posts it here; the server checks the token, finds the infoRouter user the account is linked to or that has its email address, and returns exactly what [AuthenticateUser](AuthenticateUser.md) returns: an authentication ticket and profile information. A user is never created this way.
 
 Google sign-in is switched on and configured by an administrator in the Control Panel ([SetSocialSignInSettings](uiInternals/SetSocialSignInSettings.md)): the OAuth 2.0 client ID and, optionally, a Google Workspace domain. The sign-in page reads the public values from `GetAppInfo` (`socialSignIn.google`).
 
@@ -24,6 +24,7 @@ There is no GET form: a token in the address would be written to IIS and proxy l
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `Token` | string | Yes | The ID token (a JWT) Google issued for this installation's OAuth 2.0 client ID |
+| `UserName` | string | No | Only on the second call of the "choose an account" step: the account the person chose from the list the first call returned. Send the same `Token` |
 
 > **Note:** This method does not require an `authenticationTicket`: it is a login method that produces one.
 
@@ -38,7 +39,15 @@ Nothing in the token is believed until all of these pass, in this order:
 5. `email_verified` is true.
 6. When a Workspace domain is configured, the token's `hd` is that domain.
 
-The infoRouter user with the token's `email`, compared without regard to case, is signed in. The system administrator account always signs in with its infoRouter password, and a disabled user, or an address several users share, is refused.
+## Which user signs in
+
+1. **The linked user.** The first sign-in with a Google account links the user to the account's permanent ID (`sub`). From then on that account signs in to that user, whatever address Google gives and whatever the user's address now is: a new colleague handed a departed one's address does not land in the old account.
+2. **Otherwise by address.** The users whose address is the token's `email`, compared without regard to case. Left out: the system administrator account (it always signs in with its infoRouter password), disabled users, and users already linked to another Google account.
+    - **One** user: signed in and linked.
+    - **Several:** the answer is the list to choose from (below), without a ticket. The app shows it, and calls again with the same `Token` and the chosen `UserName`. The server makes every check again and signs in, and links, only a user the list would offer. The token is still within its lifetime, so no second trip to Google is needed. The list comes only after every check of the token has passed, never for a bare address.
+    - **None:** refused.
+
+A user is never created. An administrator sees a user's links with [GetUserSocialSignInLinks](GetUserSocialSignInLinks.md) and removes one with [RemoveUserSocialSignInLink](RemoveUserSocialSignInLink.md).
 
 ## Response
 
@@ -47,7 +56,7 @@ The infoRouter user with the token's `email`, compared without regard to case, i
 The same as [AuthenticateUser](AuthenticateUser.md):
 
 ```xml
-<root success="true"
+<response success="true"
       ticket="3f2a1b4c-5d6e-7f8a-9b0c-1d2e3f4a5b6c"
       userid="42"
       username="jsmith"
@@ -60,10 +69,21 @@ The same as [AuthenticateUser](AuthenticateUser.md):
       previousLogonDate="2026-09-28T07:42:10.000Z" />
 ```
 
+### Choose an account
+
+Several users have the address and none is linked to this account:
+
+```xml
+<response success="true" error="" chooseAccount="true">
+  <account username="jsmith" fullname="John Smith" />
+  <account username="jsmith.admin" fullname="John Smith (admin)" />
+</response>
+```
+
 ### Error Response
 
 ```xml
-<root success="false" error="This Google account's email address is not verified." errorCode="4014" />
+<response success="false" error="This Google account's email address is not verified." errorCode="4014" />
 ```
 
 The `error` is a sentence the user can act on. Each case has its own `errorCode`:
@@ -74,16 +94,17 @@ The `error` is a sentence the user can act on. Each case has its own `errorCode`
 | `4012` | the token is not valid, has expired, or is not for this installation |
 | `4013` | the account is not in the configured Google Workspace domain |
 | `4014` | the Google account's email address is not verified |
-| `4015` | no infoRouter user has the address |
+| `4015` | no infoRouter user this account can sign in to has the address |
+| `4016` | `UserName` is not one of the accounts the list offers |
 | `4017` | the address is the system administrator's: it signs in with its password |
-| `4010` | the account cannot sign in: disabled, or several users have the address |
+| `4010` | the account cannot sign in: the only users with the address are disabled |
 | `6000`-`6010` | the license refuses the sign-in, as for [AuthenticateUser](AuthenticateUser.md) |
 | `5030` | the server could not fetch Google's signing keys; the reason is in the server's error log |
 
 ## Required Permissions
 
 - No prior authentication is required.
-- Google sign-in must be switched on, and the user must exist, be active, and have the account's address.
+- Google sign-in must be switched on, and the user must exist, be active, and be linked to the account or have its address.
 
 ## Example
 

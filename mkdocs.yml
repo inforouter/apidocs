@@ -285,6 +285,8 @@ nav:
   - Users & Groups:
     - GetCurrentUser: GetCurrentUser.md
     - GetUser: GetUser.md
+    - GetUserSocialSignInLinks: GetUserSocialSignInLinks.md
+    - RemoveUserSocialSignInLink: RemoveUserSocialSignInLink.md
     - GetLocalUsers: GetLocalUsers.md
     - GetAllUsers: GetAllUsers.md
     - GetAllUsers1: GetAllUsers1.md
