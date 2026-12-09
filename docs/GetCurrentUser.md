@@ -26,8 +26,10 @@ Returns the properties of the currently authenticated user. This is a convenienc
 
 ### Success Response
 
+`signInMethod` (9.0.321 and later) says how this session's user last presented credentials: `Password`, `Windows`, `OpenIdConnect`, `Microsoft` or `Google`. A password re-prompt asks for the password, or goes to Microsoft or Google and renews with [RenewTicket](RenewTicket.md)'s `ReauthToken`.
+
 ```xml
-<root success="true">
+<response success="true" error="" signInMethod="Microsoft">
   <User exists="true"
         UserID="42"
         FirstName="John"
@@ -57,7 +59,7 @@ Returns the properties of the currently authenticated user. This is a convenienc
       </TaskRedirection>
     </TaskRedirectionsFrom>
   </User>
-</root>
+</response>
 ```
 
 ### Response Attributes
@@ -80,7 +82,7 @@ Returns the properties of the currently authenticated user. This is a convenienc
 ### Error Response
 
 ```xml
-<root success="false" error="[ErrorCode] Error message" />
+<response success="false" error="[ErrorCode] Error message" />
 ```
 
 ## Required Permissions

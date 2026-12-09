@@ -53,7 +53,7 @@ A user is never created. An administrator sees a user's links with [GetUserSocia
 
 ### Success Response
 
-The same as [AuthenticateUser](AuthenticateUser.md):
+The same as [AuthenticateUser](AuthenticateUser.md), with `signInMethod="Google"`. The password re-prompt for this session goes through Google: [RenewTicket](RenewTicket.md) with `ReauthToken`.
 
 ```xml
 <response success="true"
@@ -66,7 +66,8 @@ The same as [AuthenticateUser](AuthenticateUser.md):
       email="jsmith@example.com"
       expireOn="2026-03-20T14:35:00Z"
       isAuthenticated="True"
-      previousLogonDate="2026-09-28T07:42:10.000Z" />
+      previousLogonDate="2026-09-28T07:42:10.000Z"
+      signInMethod="Google" />
 ```
 
 ### Choose an account

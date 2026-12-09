@@ -30,17 +30,18 @@ No prior authentication ticket is required -" this method acts as a combined val
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `UID` | string | Yes | The user's login name. Always validated against the database regardless of ticket status. |
-| `PWD` | string | Yes | The user's password. Always validated regardless of ticket status. |
+| `UID` | string | With `PWD` | The user's login name. Always validated against the database regardless of ticket status. With `ReauthToken` it may be left out; given, it must be the session's user. |
+| `PWD` | string | Unless `ReauthToken` | The user's password. Always validated regardless of ticket status. |
 | `Lang` | string | No | Language code for the session (e.g. `en`, `de`, `fr`, `tr`). If omitted or empty, the user's preferred language from their profile is used. |
 | `OldTicket` | string | No | The existing ticket GUID to renew. If omitted or empty, the server checks the `ticket` HTTP cookie. If no cookie is present either, a completely fresh session is created. Must be a valid GUID string if supplied -" an invalid format returns an error immediately. |
+| `ReauthToken` | string | No | **POST and SOAP only, 9.0.321 and later.** In place of `PWD`, for a user who signs in with Microsoft or Google: a fresh ID token from them. See below. |
 
 ## Response
 
 ### Success Response
 
 ```xml
-<root success="true"
+<response success="true"
       ticket="3f2a1b4c-5d6e-7f8a-9b0c-1d2e3f4a5b6c"
       userid="42"
       username="jsmith"
@@ -49,7 +50,9 @@ No prior authentication ticket is required -" this method acts as a combined val
       fullname="John Smith"
       email="jsmith@example.com"
       expireOn="2026-03-20T14:35:00Z"
-      isAuthenticated="True" />
+      isAuthenticated="True"
+      previousLogonDate="2026-09-28T07:42:10.000Z"
+      signInMethod="Password" />
 ```
 
 ### Response Attributes
@@ -66,11 +69,13 @@ No prior authentication ticket is required -" this method acts as a combined val
 | `email` | string | User's email address |
 | `expireOn` | datetime (UTC) | New ticket expiration timestamp (30-day sliding window from this call) |
 | `isAuthenticated` | boolean string | Whether the session is authenticated (`True`/`False`) |
+| `previousLogonDate` | datetime (UTC) | As in [AuthenticateUser](AuthenticateUser.md) |
+| `signInMethod` | string | How the credentials were presented: `Password` (infoRouter's or an external authority's), `Windows`, `OpenIdConnect`, `Microsoft` or `Google`. A password re-prompt asks for the password, or sends the user to Microsoft or Google and renews with [RenewTicket](RenewTicket.md)'s `ReauthToken`. [GetCurrentUser](GetCurrentUser.md) answers it too. Since 9.0.321 |
 
 ### Error Response
 
 ```xml
-<root success="false" error="[ErrorCode] Error message" />
+<response success="false" error="[ErrorCode] Error message" />
 ```
 
 ## Presenting the password again
@@ -82,6 +87,21 @@ Office editing session keeps its type and its own expiry date. Since 9.0.321; be
 ordinary session, which ends after the generic timeout of minutes.
 
 When `OldTicket` names a session of the user in `UID` and the credentials are refused, that session is ended: the ticket is no longer valid and the user signs in anew. A refusal by the license does not end it.
+
+## Presenting a Microsoft or Google sign-in again
+
+A user who signs in with Microsoft or Google has no password to present: the session's `signInMethod` says so. For a re-prompt the app gets a fresh ID token from the provider, as at sign-in (MSAL, Google Identity Services), and sends it as `ReauthToken` with the session's ticket (`OldTicket`, or the cookie), by POST or SOAP. `PWD` is left out.
+
+- The token is checked as [AuthenticateWithMicrosoft](AuthenticateWithMicrosoft.md) and [AuthenticateWithGoogle](AuthenticateWithGoogle.md) check it; the issuer says which provider it is from. It must lead to the session's own user: the account the user is linked to, or, not linked yet, an account with the user's address that would offer this user. Another user's account is refused with `4016`.
+- The session is renewed under its ticket, with `signInMethod` the provider. It starts when the user signed in at the provider (the token's `auth_time`), else when the token was issued, so that a token the app refreshed without the user does not pass for a password just presented. Ask the provider for a fresh sign-in (`prompt=login`, `max_age=0`) to satisfy a re-prompt.
+- A refused token does not end the session, unlike a refused password: a signed token cannot be guessed.
+
+| `errorCode` | When |
+|---:|---|
+| `4000` | neither `PWD` nor `ReauthToken` was sent; the session is kept |
+| `4010` | no session has the ticket, or `UID` is not its user |
+| `4011`-`4014` | the token was refused, as at sign-in |
+| `4016` | the account is not the session user's |
 
 ## Required Permissions
 
