@@ -42,7 +42,7 @@ Returns the sign-on settings in effect: the external authentication authorities,
     </AuthenticationAuthorities>
     <OidcProviders>
       <OidcProvider Name="auth0" DisplayName="Sign in with Auth0" Authority="https://dev-x.us.auth0.com"
-                    ClientId="MiykO4tiD6Ya" ClientSecret="********ZmOZg_11Uv" ClientSecretSet="true"
+                    ClientId="MiykO4tiD6Ya" ClientSecretSet="true"
                     Scopes="openid profile email" UsernameClaim="preferred_username"
                     UsePkce="false" GetClaimsFromUserInfoEndpoint="true" />
     </OidcProviders>
@@ -68,7 +68,7 @@ Returns the sign-on settings in effect: the external authentication authorities,
 | Element | Description |
 |---------|-------------|
 | `AuthenticationAuthorities` | The external authentication services. A user whose authentication source is an authority's `Name` signs in through the service at its `Url`. |
-| `OidcProviders` | The OpenID Connect providers the sign-in page offers (see [GetSignInOptions](GetSignInOptions.md)). `ClientSecret` is masked: eight asterisks and the secret's last 10 characters, enough to tell which secret is in use (a secret shorter than 20 characters shows only its last half). `ClientSecretSet` says whether there is one. `Scopes` is space separated. The callback address registered with the provider is `/oidc/callback/{Name}`. A sign-in is matched to the infoRouter account holding the address in the provider's `email` claim, or, without one, its `upn` claim (Entra ID, AD FS), so `Scopes` should include `email`. `UsernameClaim` is kept in the file but no longer read: a user name, even one with an `@`, is never taken for an address, because many providers let users choose it. |
+| `OidcProviders` | The OpenID Connect providers the sign-in page offers (see [GetSignInOptions](GetSignInOptions.md)). The client secret is not returned, not even masked: `ClientSecretSet` says whether there is one. `Scopes` is space separated. The callback address registered with the provider is `/oidc/callback/{Name}`. A sign-in is matched to the infoRouter account holding the address in the provider's `email` claim, or, without one, its `upn` claim (Entra ID, AD FS), so `Scopes` should include `email`. `UsernameClaim` is kept in the file but no longer read: a user name, even one with an `@`, is never taken for an address, because many providers let users choose it. |
 | `SysadminCheckAccount` | `user@authority` (`authority\user` is read as the same account). When set, sysadmin signs in on the sign-in page with that account's password, checked by that authority; sysadmin's own infoRouter password is then not accepted. Empty: not used. |
 | `TrustedLDAPAccount` | `user@authority` (or `authority\user`). [CreateTicketforUser](../CreateTicketforUser.md) callers sign in with this account's password. Empty: not used. |
 | `TrustedLDAPAccountAddresses` | The addresses [CreateTicketforUser](../CreateTicketforUser.md) is accepted from, one `Address` each: an IP address or a network in CIDR form (`192.168.5.0/24`). Empty: only from the server itself. An entry that is neither is not used and is named in `Warnings`. |
