@@ -71,6 +71,7 @@ Returns the Google and Microsoft sign-in settings: both providers, a switched-of
 | `4030` | the caller may not change application settings (administrators only) |
 
 ## Notes
+- [CheckSocialSignInConnection](CheckSocialSignInConnection.md) checks that the server can fetch the provider's signing keys.
 
 - The settings are kept in the application folder's `config/social-signin-setting.json`. [FlushApplicationCache](FlushApplicationCache.md) reads a file edited by hand again.
 - A file that switches Microsoft on without a client ID, or with a tenant that is not a directory ID, is read as switched off.

@@ -69,6 +69,7 @@ Replaces one provider's Google or Microsoft sign-in settings and applies them at
 | `4030` | the caller may not change application settings (administrators only) |
 
 ## Notes
+- [CheckSocialSignInConnection](CheckSocialSignInConnection.md) checks that the server can fetch the provider's signing keys.
 
 - Saved to the application folder's `config/social-signin-setting.json`.
 - What the sign-in page reads changes at once: `GetAppInfo`'s `socialSignIn` carries, for a provider that is on, `enabled`, `clientId` and, for Microsoft, `tenantId` and `cloud` (`commercial`, `gcchigh`, `dod`), for Google `domain` when one is set. A provider that is off is `{ "enabled": false }`.

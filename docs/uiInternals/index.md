@@ -26,6 +26,7 @@ Each operation keeps its own permission check. The public web API is documented 
 - [GetContentSearchSettings](GetContentSearchSettings.md) - Returns the content search settings in effect
 - [SetContentSearchSettings](SetContentSearchSettings.md) - Replaces the content search settings and applies them at once, without restarting infoRouter
 - [GetSignOnSettings](GetSignOnSettings.md) - Returns the sign-on settings in effect
+- [CheckSocialSignInConnection](CheckSocialSignInConnection.md) - Check connection for Google or Microsoft sign-in: whether the server can fetch the provider's signing keys, and if not why
 - [GetSocialSignInSettings](GetSocialSignInSettings.md) - Returns the Google and Microsoft sign-in settings, both providers
 - [SetSocialSignInSettings](SetSocialSignInSettings.md) - Replaces one provider's Google or Microsoft sign-in settings and applies them at once
 - [GetConnectSettings](GetConnectSettings.md) - Returns what this infoRouter instance can ask the **infoRouter Connect** AI service for
