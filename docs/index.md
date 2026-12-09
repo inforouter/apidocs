@@ -31,6 +31,8 @@ The pages describe the API as version 9 answers it. On an 8.7 server the same AP
 - [AuthenticateUser](AuthenticateUser.md) - Authenticate with user name and password, returns ticket and profile info
 - [AuthenticateUser1](AuthenticateUser1.md) - Authenticate with user name, password, and an explicit session language
 - [AuthenticateUserViaWindows](AuthenticateUserViaWindows.md) - Authenticate using the Windows identity (NTLM/Kerberos) from the HTTP request context
+- [AuthenticateWithGoogle](AuthenticateWithGoogle.md) - Authenticate with a Google ID token, returns ticket and profile info
+- [AuthenticateWithMicrosoft](AuthenticateWithMicrosoft.md) - Authenticate with a Microsoft (Entra ID) ID token, returns ticket and profile info
 - [ChangePasswordUsingSecretText](ChangePasswordUsingSecretText.md) - Complete a password reset using the one-time token emailed by ForgotPassword
 - [ChangeUserPassword](ChangeUserPassword.md) - **[Obsolete]** Set another user's password — use ChangeUserPassword1 instead
 - [ChangeUserPassword1](ChangeUserPassword1.md) - Change your own password with the current one, or another user's

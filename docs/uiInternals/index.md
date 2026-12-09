@@ -26,6 +26,8 @@ Each operation keeps its own permission check. The public web API is documented 
 - [GetContentSearchSettings](GetContentSearchSettings.md) - Returns the content search settings in effect
 - [SetContentSearchSettings](SetContentSearchSettings.md) - Replaces the content search settings and applies them at once, without restarting infoRouter
 - [GetSignOnSettings](GetSignOnSettings.md) - Returns the sign-on settings in effect
+- [GetSocialSignInSettings](GetSocialSignInSettings.md) - Returns the Google and Microsoft sign-in settings, both providers
+- [SetSocialSignInSettings](SetSocialSignInSettings.md) - Replaces one provider's Google or Microsoft sign-in settings and applies them at once
 - [GetConnectSettings](GetConnectSettings.md) - Returns what this infoRouter instance can ask the **infoRouter Connect** AI service for
 - [GetGeneralAppSettings](GetGeneralAppSettings.md) - Returns the general application settings including upload limits, work days configuration, holidays, and system preferences
 - [SetGeneralAppSettings](SetGeneralAppSettings.md) - Updates the global *General Application Settings* by sending a serialized `GeneralSettings` object
