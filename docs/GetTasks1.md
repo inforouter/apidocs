@@ -54,8 +54,10 @@ The `xmlcriteria` parameter accepts an XML string with `<param>` elements, each 
 |------|-----------|-------------|
 | `TASKCOMPLETIONSTATUS` | string (enum) | Filter by task completion status (see values below) |
 | `PRIORITY` | string (enum) | Filter by task priority (see values below) |
-| `STARTDATE` | DateTime | Filter tasks with start date on or after this date |
-| `ENDDATE` | DateTime | Filter tasks with start date on or before this date |
+| `STARTDATE` | DateTime | Tasks **due** on or after this moment (it compares the due date, not the start date) |
+| `ENDDATE` | DateTime | Tasks **due** before this moment (exclusive; it compares the due date) |
+| `FINISHEDFROM` | DateTime | New in 9.0.321. Tasks finished on or after this moment. An open task has no finish date and never matches |
+| `FINISHEDTO` | DateTime | New in 9.0.321. Tasks finished on or before this moment (inclusive); a date with no time, such as `2026-12-09`, takes in the whole day |
 | `DOMAINID` / `LIBRARYID` | integer | Filter by domain/library ID (both names accepted) |
 | `ASSIGNEEID` | integer | Filter by assignee user ID |
 | `ASSIGNEDBYID` | integer | Filter by the user ID who assigned the task |
@@ -379,6 +381,7 @@ console.log(root.getAttribute('taskCount'),     // everything that matched
 
 ## Notes
 
+- Finished tasks stay listed: there is no separate task history. `TASKCOMPLETIONSTATUS=Archived` lists every finished task (completed, dropped, reassigned), `Completed` only the completed ones; add `FINISHEDFROM` / `FINISHEDTO` for a period, for example the tasks of one library completed this week.
 - When `rowCount` is `0` or negative the server defaults to `100` rows per page.
 - `taskCount` always reflects the total number of matching tasks, not just the current page.
 - The `xmlcriteria` parameter must be valid XML. An empty criteria element `<criteria></criteria>` returns all tasks visible to the authenticated user.
