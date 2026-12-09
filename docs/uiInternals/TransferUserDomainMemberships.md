@@ -36,7 +36,7 @@ Transfers domain/library memberships from one user to another. The target user i
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `fromUserName` | string | Yes | The username whose domain memberships will be transferred. |
-| `toUserName` | string | Yes | The username who will receive the domain memberships. |
+| `toUserName` | string | Yes | The username who will receive the domain memberships. It cannot be a disabled user. |
 
 ---
 

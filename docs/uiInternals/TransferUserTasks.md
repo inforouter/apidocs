@@ -36,7 +36,7 @@ Transfers all open workflow tasks from one user to another. Used when a user is 
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `fromUserName` | string | Yes | The username whose tasks will be transferred away. |
-| `toUserName` | string | Yes | The username who will receive the transferred tasks. |
+| `toUserName` | string | Yes | The username who will receive the transferred tasks. It cannot be a disabled user. |
 
 ---
 

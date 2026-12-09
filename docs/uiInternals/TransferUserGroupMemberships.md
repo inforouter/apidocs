@@ -36,7 +36,7 @@ Transfers user group memberships from one user to another. The target user is ad
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `fromUserName` | string | Yes | The username whose group memberships will be transferred. |
-| `toUserName` | string | Yes | The username who will receive the group memberships. |
+| `toUserName` | string | Yes | The username who will receive the group memberships. It cannot be a disabled user. |
 
 ---
 

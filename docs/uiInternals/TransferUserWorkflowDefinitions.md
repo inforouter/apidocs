@@ -36,7 +36,7 @@ Transfers workflow definition roles (assignees and supervisors) from one user to
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `fromUserName` | string | Yes | The username whose workflow definition roles will be transferred. |
-| `toUserName` | string | Yes | The username who will take over the workflow definition roles. |
+| `toUserName` | string | Yes | The username who will take over the workflow definition roles. It cannot be a disabled user. |
 
 ---
 

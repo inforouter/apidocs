@@ -36,7 +36,7 @@ Transfers ISO review tasks from one user to another. Used when an ISO reviewer i
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `fromUserName` | string | Yes | The username whose ISO review tasks will be transferred. |
-| `toUserName` | string | Yes | The username who will receive the ISO review tasks. |
+| `toUserName` | string | Yes | The username who will receive the ISO review tasks. It cannot be a disabled user. |
 
 ---
 

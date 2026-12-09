@@ -36,7 +36,7 @@ Transfers security permissions (ACL entries) from one user to another. The targe
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `fromUserName` | string | Yes | The username whose security permissions will be transferred. |
-| `toUserName` | string | Yes | The username who will receive the security permissions. |
+| `toUserName` | string | Yes | The username who will receive the security permissions. It cannot be a disabled user. |
 
 ---
 

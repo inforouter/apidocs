@@ -36,7 +36,7 @@ Transfers checked-out documents from one user to another. The check-out ownershi
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `fromUserName` | string | Yes | The username whose checked-out documents will be transferred. |
-| `toUserName` | string | Yes | The username who will take ownership of the checked-out documents. |
+| `toUserName` | string | Yes | The username who will take ownership of the checked-out documents. It cannot be a disabled user. |
 
 ---
 

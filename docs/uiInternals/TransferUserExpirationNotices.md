@@ -36,7 +36,7 @@ Transfers document expiration notices from one user to another. The target user 
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `fromUserName` | string | Yes | The username whose document expiration notices will be transferred. |
-| `toUserName` | string | Yes | The username who will receive the document expiration notices. |
+| `toUserName` | string | Yes | The username who will receive the document expiration notices. It cannot be a disabled user. |
 
 ---
 

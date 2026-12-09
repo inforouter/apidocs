@@ -36,7 +36,7 @@ Transfers domain/library manager roles from one user to another. The target user
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `fromUserName` | string | Yes | The username whose domain manager roles will be transferred. |
-| `toUserName` | string | Yes | The username who will receive the domain manager roles. |
+| `toUserName` | string | Yes | The username who will receive the domain manager roles. It cannot be a disabled user. |
 
 ---
 

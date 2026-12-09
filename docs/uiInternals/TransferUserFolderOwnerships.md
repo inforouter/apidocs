@@ -36,7 +36,7 @@ Transfers folder ownerships from one user to another. All folders owned by the s
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `fromUserName` | string | Yes | The username whose folder ownerships will be transferred. |
-| `toUserName` | string | Yes | The username who will become the new owner of the folders. |
+| `toUserName` | string | Yes | The username who will become the new owner of the folders. It cannot be a disabled user. |
 
 ---
 

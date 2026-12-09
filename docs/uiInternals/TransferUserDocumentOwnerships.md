@@ -36,7 +36,7 @@ Transfers document ownerships from one user to another. All documents owned by t
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `fromUserName` | string | Yes | The username whose document ownerships will be transferred. |
-| `toUserName` | string | Yes | The username who will become the new owner of the documents. |
+| `toUserName` | string | Yes | The username who will become the new owner of the documents. It cannot be a disabled user. |
 
 ---
 
