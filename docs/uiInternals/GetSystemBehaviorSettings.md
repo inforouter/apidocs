@@ -56,8 +56,8 @@ Returns the system behavior settings including login logging configuration, logi
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `LogLogins` | boolean | false | Whether to log successful login events to the audit log |
-| `LogLoginAttempts` | boolean | false | Whether to log failed login attempts to the audit log |
+| `LogLogins` | boolean | true | Whether to log successful login events, with the caller's IP address, to the Logins log |
+| `LogLoginAttempts` | boolean | true | Whether to log failed login attempts, known user names and unknown ones alike, to the LoginAttempts log. Off means nothing is written there |
 | `LoginDelay` | integer | 0 | Delay in milliseconds added to every failed login response (successful logins are not delayed). 0–2000; values outside are clamped on save. Apart from this setting, repeated wrong passwords for one user name slow that name's sign-in by a second each, 20 at most (see [AuthenticateUser](../AuthenticateUser.md)). |
 | `AllowLibraryManagersToEditPolicy` | boolean | true | Whether library managers can view and edit the library policies (per-action rights and logging, via GetDomainPolicies/SetDomainPolicies) of the libraries they manage. It does not affect the password policy, which is system-wide and needs an administrator or Policy Manager. Default TRUE. |
 
@@ -163,8 +163,8 @@ The following database keys in the `ApplicationSettings` table map to these prop
 
 | Database Key | Property | Default |
 |--------------|----------|---------|
-| `LOGLOGINS` | LogLogins | FALSE |
-| `LOGLOGINATTEMPTS` | LogLoginAttempts | FALSE |
+| `LOGLOGINS` | LogLogins | TRUE (a missing row reads as on, since 9.0.321) |
+| `LOGLOGINATTEMPTS` | LogLoginAttempts | TRUE (a missing row reads as on, since 9.0.321) |
 | `LOGINDELAY` | LoginDelay | 0 |
 | `LIBMANAGERS_EDITPOLICY` | AllowLibraryManagersToEditPolicy | TRUE |
 

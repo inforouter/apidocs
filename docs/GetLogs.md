@@ -115,6 +115,7 @@ The response XML varies depending on the `logType` requested. The log entries ar
       <FirstName>John</FirstName>
       <LastName>Smith</LastName>
       <Email>jsmith@example.com</Email>
+      <IpAddress>192.168.1.100</IpAddress>
     </Login>
     <!-- Additional Login entries -->
   </Value>
