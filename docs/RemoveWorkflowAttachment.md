@@ -41,7 +41,7 @@ Removes a previously attached document from an active workflow task. The documen
 
 ## Required Permissions
 
-The calling user must be the task assignee or a workflow supervisor.
+The calling user must be the task assignee. A supervisor cannot do it. The task must be open: a completed, dropped or reassigned task's attachments cannot be changed.
 
 ## Example
 
