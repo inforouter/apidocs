@@ -120,4 +120,6 @@ Token=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6...
 
 - The server needs outbound HTTPS to `login.microsoftonline.com` (or `login.microsoftonline.us`) to fetch the signing keys.
 - No client secret is used: the apps are public clients.
+- Every sign-in and every refusal is written to the sign-in logs ([GetLogs](GetLogs.md) `Logins` and `LoginAttempts`, when they are switched on) with the provider, the address, how the user was found and the refusal's code.
+- A user linked to an account has no password reset: [ForgotPassword](ForgotPassword.md) sends no token.
 - See also [AuthenticateWithGoogle](AuthenticateWithGoogle.md).

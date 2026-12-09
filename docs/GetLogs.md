@@ -117,6 +117,18 @@ The response XML varies depending on the `logType` requested. The log entries ar
       <Email>jsmith@example.com</Email>
       <IpAddress>192.168.1.100</IpAddress>
     </Login>
+    <Login>
+      <LogDate>2025-01-15T09:02:00Z</LogDate>
+      <UserName>mjones</UserName>
+      <UserId>57</UserId>
+      <FirstName>Mary</FirstName>
+      <LastName>Jones</LastName>
+      <Email>mjones@example.com</Email>
+      <IpAddress>192.168.1.101</IpAddress>
+      <SignInMethod>Microsoft</SignInMethod>
+      <ProviderEmail>mary.jones@example.com</ProviderEmail>
+      <Match>Linked</Match>
+    </Login>
     <!-- Additional Login entries -->
   </Value>
 </root>
@@ -135,10 +147,37 @@ The response XML varies depending on the `logType` requested. The log entries ar
       <Platform>Windows</Platform>
       <Browser>Chrome</Browser>
     </LoginAttempt>
+    <LoginAttempt>
+      <LogDate>2025-01-15T09:06:00Z</LogDate>
+      <UserName>someone@example.com</UserName>
+      <IpAddress>192.168.1.102</IpAddress>
+      <HostName>192.168.1.102</HostName>
+      <Platform></Platform>
+      <Browser></Browser>
+      <SignInMethod>Google</SignInMethod>
+      <ProviderEmail>someone@example.com</ProviderEmail>
+      <ErrorCode>4015</ErrorCode>
+    </LoginAttempt>
     <!-- Additional LoginAttempt entries -->
   </Value>
 </root>
 ```
+
+#### Sign-ins an identity provider vouched for
+
+Since 9.0.321 a `Login` or `LoginAttempt` record of a sign-in with Microsoft, Google
+([AuthenticateWithMicrosoft](AuthenticateWithMicrosoft.md), [AuthenticateWithGoogle](AuthenticateWithGoogle.md), [RenewTicket](RenewTicket.md)'s `ReauthToken`)
+or the OpenID Connect sign-in page carries more. A password sign-in's record is as it was.
+
+| Element | Description |
+|---------|-------------|
+| `SignInMethod` | `Microsoft`, `Google` or `OpenIdConnect` |
+| `ProviderEmail` | The address the provider gave. Empty for a token refused before it was believed (not verified, the provider switched off or out of reach) |
+| `Match` | How the user was found: `Linked` (the account is linked to the user), `Address` (the one user with the address; linked now), `Chosen` (picked from several with the address; linked now). Left out when nobody was found |
+| `ErrorCode` | `LoginAttempt` only: the refusal's reason. It is the answer's `errorCode`, except for a refusal by the state of the account (disabled `4000`, licence), which the answer reports as `4010`, as `AuthenticateUser` does; the log keeps the reason |
+
+`UserName` is the user found, or, when nobody was, the address given (or the name chosen); empty for a refused token,
+or the session's user for a `RenewTicket`.
 
 #### Notifications
 

@@ -136,6 +136,7 @@ A wrong or spent secret is refused, so treat a thrown error as "ask them to star
 - **Same-password restriction:** The new password must differ from the user's current password. Attempting to set the same password fails.
 - **Password policy enforcement:** The new password is validated against the application's password complexity rules (minimum length, character requirements, etc.) configured in `GetAuthenticationAndPasswordPolicy`. If the new password does not comply, the call fails with a descriptive policy error message.
 - **External authentication users:** This API only works for users whose authentication source is the native infoRouter database. Users who authenticate via LDAP, Active Directory, or another external authority cannot change their password through infoRouter and must use their identity provider.
+- **Users who sign in with Google or Microsoft (9.0.321 and later):** a user linked to a Google or Microsoft account has no password to reset. A token mailed before the user was linked is refused with `4000` and a sentence saying which provider to sign in with; the password stays as it was.
 - **Typical integration:** This method is called by the sign-in page of the document library (`/inforouter-doclib/#/login`, its "I already have a code" form), which the link in the mail opens with `user` and `code` in the address. Applications implementing a custom reset flow should extract the `userName` and `secretText` from the emailed link and pass them to this API.
 
 ## Related APIs
@@ -151,6 +152,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the user name is unknown, or the secret is wrong or spent |
+| `4000` | the user is linked to a Google or Microsoft account (9.0.321 and later) |
 
 
 | Error | Description |

@@ -122,4 +122,6 @@ Token=eyJhbGciOiJSUzI1NiIsImtpZCI6IjFlOWdkazcifQ...
 
 - The server needs outbound HTTPS to `accounts.google.com` and `www.googleapis.com` to fetch the signing keys.
 - No client secret is used: the apps are public clients.
+- Every sign-in and every refusal is written to the sign-in logs ([GetLogs](GetLogs.md) `Logins` and `LoginAttempts`, when they are switched on) with the provider, the address, how the user was found and the refusal's code.
+- A user linked to an account has no password reset: [ForgotPassword](ForgotPassword.md) sends no token.
 - See also [AuthenticateWithMicrosoft](AuthenticateWithMicrosoft.md).
