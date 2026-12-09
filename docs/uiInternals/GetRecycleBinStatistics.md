@@ -46,8 +46,8 @@ See [What happens to a deleted document or folder](../rules/recycle-bin.md) for 
   <systemRecycleBin folderCount="26" documentCount="9078" totalSize="9816823965" />
   <userRecycleBins recycleBinCount="2" folderCount="1244" documentCount="232" totalSize="410046">
     <!-- only with withDetails=true, sorted by username -->
-    <recyclebin username="jane"  folderCount="1222" documentCount="12"  totalSize="210023" />
-    <recyclebin username="utkuc" folderCount="22"   documentCount="220" totalSize="200023" />
+    <recyclebin username="jane" userId="1062" firstName="Jane" lastName="Doe" folderCount="1222" documentCount="12"  totalSize="210023" />
+    <recyclebin username="utkuc" userId="1071" firstName="Utku" lastName="Cakar" folderCount="22"   documentCount="220" totalSize="200023" />
   </userRecycleBins>
   <purgeQueue folderCount="3" documentCount="41" totalSize="1048576" />
 </response>
@@ -57,7 +57,7 @@ See [What happens to a deleted document or folder](../rules/recycle-bin.md) for 
 |---------|----------------|
 | `<systemRecycleBin>` | What has been emptied out of the users' recycle bins. Only a system administrator can find, restore or purge it ([SearchRecycledItems1](../SearchRecycledItems1.md) with `searchIn=1`). |
 | `<userRecycleBins>` | What is still in the users' own recycle bins, where each user can restore it. `recycleBinCount` is how many users' recycle bins hold anything. |
-| `<recyclebin>` | Only with `withDetails=true`: one user's recycle bin. `username` is empty for a recycle bin nobody owns any more. The numbers of all `<recyclebin>` elements add up to those of `<userRecycleBins>`. |
+| `<recyclebin>` | Only with `withDetails=true`: one user's recycle bin. `username`, `userId`, `firstName` and `lastName` name its owner, so a list needs no GetUser per row; for a recycle bin nobody owns any more the names are empty and `userId` is `0`. `userId`, `firstName` and `lastName` are new in 9.0.321. The numbers of all `<recyclebin>` elements add up to those of `<userRecycleBins>`. |
 | `<purgeQueue>` | What is queued for the purge job, which removes it for good within minutes. Nothing in it can be restored or found by a search. |
 
 Each element carries:

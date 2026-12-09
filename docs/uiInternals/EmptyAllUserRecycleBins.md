@@ -44,8 +44,8 @@ recycle bin's automatic purge, if it is configured, applies to them from then on
 
 ```xml
 <response success="true" error="" recycleBinCount="2" folderCount="1244" documentCount="232" totalSize="410046">
-  <recyclebin username="utkuc" folderCount="22" documentCount="220" totalSize="200023" />
-  <recyclebin username="jane" folderCount="1222" documentCount="12" totalSize="210023" />
+  <recyclebin username="utkuc" userId="1071" firstName="Utku" lastName="Cakar" folderCount="22" documentCount="220" totalSize="200023" />
+  <recyclebin username="jane" userId="1062" firstName="Jane" lastName="Doe" folderCount="1222" documentCount="12" totalSize="210023" />
 </response>
 ```
 
@@ -64,6 +64,7 @@ numbers for that bin alone (the answer of [EmptyUserRecycleBin](../EmptyUserRecy
 | Attribute | Description |
 |-----------|-------------|
 | `username` | The user the recycle bin belongs to. Empty for a recycle bin nobody owns any more. |
+| `userId`, `firstName`, `lastName` | The owner's id and name (new in 9.0.321). `0` and empty for a recycle bin nobody owns any more. |
 | `folderCount`, `documentCount`, `totalSize` | What this call moved from that recycle bin. A folder's size is that of its contents when it was deleted. |
 
 The root's four numbers are `0`, and there is no `<recyclebin>`, when every user's Recycle Bin was already empty.
