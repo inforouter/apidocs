@@ -99,7 +99,7 @@ await call('DeactivateFlowDef', {
 
 ## Notes
 
-- The operation is **idempotent**: if the workflow is already inactive, the call succeeds without error.
+- The operation is **idempotent**: if the workflow is already inactive, the call succeeds without error. The caller's rights are checked first: a caller who may not manage the workflow gets `4030` whatever its state (since 9.0.321).
 - Unlike `ActivateFlowDef`, deactivation does not perform structural validation -" it always succeeds as long as permissions are met.
 - After deactivating, you can add or remove steps and task definitions. When finished, call `ActivateFlowDef` to put the workflow back into service.
 - Active workflow **instances** (documents currently in the workflow) are not affected by deactivation. Only new submissions are blocked while the definition is inactive.

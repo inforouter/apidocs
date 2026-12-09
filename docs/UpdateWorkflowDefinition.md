@@ -219,7 +219,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
-| `5000` | `xmlParameters` is not a `<WorkflowDefinitionRequest>` document |
+| `4000` | `xmlParameters` is empty, is not a `<WorkflowDefinitionRequest>` document, or has a document type declaration (read after the sign-in; 5000 with the exception text before 9.0.321) |
 | `4000` | no definition by that name, or no folder at `ActiveFolderPath` |
 | `4041` | a supervisor name that is not a user |
 | `4030` | the caller may not manage workflows in that library, or may not add documents to the folder named in `OnEndMoveToPath` |
