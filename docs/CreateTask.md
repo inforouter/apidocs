@@ -63,7 +63,7 @@ To specify no requirements, use an empty element:
 |-------|------|-------------|
 | `RequestedAssigneeName` | string | Login name of the user to assign the task to |
 | `Instructions` | string | Task instructions shown to the assignee |
-| `DueDate` | DateTime | Due date for the task (ISO 8601 format) |
+| `DueDate` | DateTime | Due date for the task (ISO 8601 format). It cannot be in the past; a date with no time (00:00) is due at the end of that day, so today's date is accepted |
 | `Priority` | enum | Task priority — see **Priority Values** below |
 | `RightType` | enum | Document access right granted while task is active — see **RightType Values** below |
 | `PermissionChangeDueDate` | bool | Allow assignee to change the due date |
