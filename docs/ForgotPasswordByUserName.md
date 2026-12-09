@@ -87,10 +87,20 @@ SOAPAction: "http://tempuri.org/ForgotPasswordByUserName"
 Once the API returns success, the user receives an email at their registered address containing a reset link in the form:
 
 ```
-https://yourserver/resetpassword.aspx?username=jsmith&secretText=3f2a1b4c-5d6e-7f8a-9b0c-1d2e3f4a5b6c
+https://yourserver/inforouter-doclib/#/login?user=jsmith&code=3f2a1b4c-5d6e-7f8a-9b0c-1d2e3f4a5b6c
 ```
 
-The `secretText` value (a GUID) and the `username` from this link are then passed to `ChangePasswordUsingSecretText` together with the desired new password to complete the reset.
+The link opens the sign-in page of the document library; the user name and the code in it are URL-escaped. The mail
+also shows the code itself, labelled ("Reset code: ..."), for the user to paste into the page's "I already have a
+code" form. The code is valid for one hour.
+
+The code (a GUID) and the user name are then passed to `ChangePasswordUsingSecretText` together with the desired new
+password to complete the reset.
+
+Since 9.0.321. Before, the link named `resetpassword.aspx?username=...&secretText=...`, a page of the earlier user
+interface that 9.0 does not serve, and only the English mail showed the code. A customised `ResetPassword` template
+can use `<%=ResetPasswordLink%>`, `<%=ResetCode%>` (the code alone) and `<%=Password%>` (the labelled line; for an
+account of an external authentication source, the notice that the account is managed there).
 
 ## JavaScript
 

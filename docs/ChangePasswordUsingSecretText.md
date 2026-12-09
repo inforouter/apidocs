@@ -5,7 +5,7 @@
 Changes a user's password using a one-time password-reset token (the "secret text") that was issued by the `ForgotPassword` or `ForgotPasswordByUserName` API and delivered to the user by email.
 
 This method is used to complete the self-service password-reset flow:
-1. The user calls `ForgotPassword` (by email) or `ForgotPasswordByUserName` -" the server emails them a reset link containing a GUID token.
+1. The user calls `ForgotPassword` (by email) or `ForgotPasswordByUserName` -" the server emails them a link to the sign-in page carrying their user name and a GUID code, and the code itself.
 2. The user (or the application handling the reset link) calls `ChangePasswordUsingSecretText` with that token and the desired new password.
 
 No authentication ticket is required.
@@ -136,7 +136,7 @@ A wrong or spent secret is refused, so treat a thrown error as "ask them to star
 - **Same-password restriction:** The new password must differ from the user's current password. Attempting to set the same password fails.
 - **Password policy enforcement:** The new password is validated against the application's password complexity rules (minimum length, character requirements, etc.) configured in `GetAuthenticationAndPasswordPolicy`. If the new password does not comply, the call fails with a descriptive policy error message.
 - **External authentication users:** This API only works for users whose authentication source is the native infoRouter database. Users who authenticate via LDAP, Active Directory, or another external authority cannot change their password through infoRouter and must use their identity provider.
-- **Typical integration:** This method is called by the infoRouter password-reset web page when a user clicks the reset link in their email. Applications implementing a custom reset flow should extract the `userName` and `secretText` from the emailed link and pass them to this API.
+- **Typical integration:** This method is called by the sign-in page of the document library (`/inforouter-doclib/#/login`, its "I already have a code" form), which the link in the mail opens with `user` and `code` in the address. Applications implementing a custom reset flow should extract the `userName` and `secretText` from the emailed link and pass them to this API.
 
 ## Related APIs
 

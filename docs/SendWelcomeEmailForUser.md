@@ -45,7 +45,7 @@ The email sent depends on the user's authentication type:
 
 | Authentication Type | Email Template | Password Reset Link |
 |--------------------|----------------|---------------------|
-| Native (infoRouter) | `WELCOMETOIR` | Yes — 48-hour expiry |
+| Native (infoRouter) | `WELCOMETOIR` | Yes — 48-hour expiry, and the code shown in the mail |
 | External (LDAP, OAuth, etc.) | `WELCOMETOIREXTERNAL` | No — shows authentication source name |
 
 The email is rendered in the **user's configured language preference**.
@@ -104,7 +104,11 @@ was handed over, not that it was delivered - the address is whatever
 
 ## Notes
 
-- The password reset link embedded in native-account welcome emails expires after 48 hours.
+- The password reset link embedded in native-account welcome emails expires after 48 hours. It opens the sign-in page
+  of the document library (`/inforouter-doclib/#/login?user=...&code=...`, both URL-escaped), and the mail shows the
+  code, labelled, for the user to paste there. Since 9.0.321: the link used to name `resetpassword.aspx`, which 9.0
+  does not serve, and the code was in the link only. A customised `WELCOMETOIR` template can use
+  `<%=PasswordResetLink%>`, `<%=ResetCode%>` (the code alone) and `<%=Password%>` (the labelled line).
 - The SMTP server must be configured in `appsettings.json` for emails to be delivered.
 
 ## Error Codes
