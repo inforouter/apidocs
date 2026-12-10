@@ -2,7 +2,7 @@
 
 **Available in:** infoRouter 9.0 and later
 
-Returns a list of users with paging, filtering and sorting, and two parameters more than [GetAllUsers2](GetAllUsers2.md): `onlyUsersInNoLibrary`, to list the users who belong to no library, and `lastLogonBefore`, to list the accounts nobody has used since a date.
+Returns a list of users with paging, filtering and sorting, and three parameters more than [GetAllUsers2](GetAllUsers2.md): `onlyUsersInNoLibrary`, to list the users who belong to no library, `lastLogonBefore`, to list the accounts nobody has used since a date, and `userScopeFilter`, to list only global or only local users.
 
 A user who is not a member of any library, and is in no user group that is, can sign in and reach nothing. `onlyUsersInNoLibrary=true` finds them.
 
@@ -14,7 +14,7 @@ A user who is not a member of any library, and is in no user group that is, can 
 
 ## Methods
 
-- **GET** `/srv.asmx/GetAllUsers3?authenticationTicket=...&startingRowNumber=...&numberOfRow=...&...&onlyUsersInNoLibrary=...&lastLogonBefore=...`
+- **GET** `/srv.asmx/GetAllUsers3?authenticationTicket=...&startingRowNumber=...&numberOfRow=...&...&onlyUsersInNoLibrary=...&lastLogonBefore=...&userScopeFilter=...`
 - **POST** `/srv.asmx/GetAllUsers3` (form data)
 - **SOAP** Action: `http://tempuri.org/GetAllUsers3`
 
@@ -37,6 +37,7 @@ A user who is not a member of any library, and is in no user group that is, can 
 | `sortAscending` | bool | Yes | `true` for ascending order. |
 | `onlyUsersInNoLibrary` | bool | Yes | `true` returns only the users who belong to no library. `false` returns all users: the call is then `GetAllUsers2`. |
 | `lastLogonBefore` | DateTime | No | Only the users whose last sign-in is before this date/time (`yyyy-MM-dd` or `yyyy-MM-ddTHH:mm:ss`; UTC values are converted to server local time). Those who never signed in are included: they are unused too. Empty, or left out over SOAP, for no filter. |
+| `userScopeFilter` | int | No | `0` or left out: every user. `1`: global users only (no home library), the users Add Members can offer for any library. `2`: local users only. Any other value is refused with `4000`. With `domainNameFilter` naming a library, `1` lists nobody (a library's users are local). Since 9.0.322. |
 
 ## Response
 

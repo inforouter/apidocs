@@ -72,7 +72,7 @@ A server with no single sign-on and no external authority returns the two lists 
 |-----------|------|-------------|
 | `PasswordSignIn` | boolean | Whether to show the user name and password form, which signs in with [AuthenticateUser](../AuthenticateUser.md). Always `true` today; read it rather than assuming. |
 | `WindowsAuthentication` | boolean | Whether Windows authentication is on. When `true`, offer a sign-in that calls [AuthenticateUserViaWindows](../AuthenticateUserViaWindows.md). The same value as `WindowsAuthenticationIsOn` in [ServerInfo](../ServerInfo.md). |
-| `AnonymousAccess` | boolean | Whether this server allows anonymous access. When `true`, a guest entry can be offered. The same value as `AnonymousAccessIsOn` in [ServerInfo](../ServerInfo.md). |
+| `AnonymousAccess` | boolean | Whether this server allows anonymous access. When `true`, a guest entry can be offered. The same value as `AnonymousAccessIsOn` in [ServerInfo](../ServerInfo.md): the licence carries it and, unless the customer is a legacy customer, the support subscription is running (9.0.322). |
 
 ## OidcProvider Attributes
 

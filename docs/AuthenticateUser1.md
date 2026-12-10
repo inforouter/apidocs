@@ -169,7 +169,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | `[900]` the sign-in was refused: a wrong user name or password (one text for both), or, with the right password, an account that cannot be signed in to (the text says why) |
-| `6010` | `[900]` the anonymous account, on a licence without Anonymous Access; a client can stop offering guest access |
+| `6010` | `[900]` the anonymous account, on a licence without Anonymous Access, or (9.0.322, not for a legacy customer) once the support subscription has ended - the message then says so and names the end date; a client can stop offering guest access |
 
 
 | Error | Description |
