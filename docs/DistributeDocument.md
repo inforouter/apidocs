@@ -39,7 +39,7 @@ Sends an immediate OnChange distribution notification email to all subscribers o
 
 ## Required Permissions
 
-The caller must have read access to the document. Subscription notifications must be enabled in system settings.
+The caller must be signed in and have the Read right on the document; a caller who may only list it is refused with `4030` (since 9.0.322; before, any signed-in caller who could find the document could distribute it). Subscription notifications must be enabled in system settings.
 
 ## Example
 
@@ -112,6 +112,7 @@ only; a folder path is answered "document not found".
 - Only subscribers with the **OnChange** subscription type receive the notification email
 - If the document has no OnChange subscribers the call succeeds silently
 - The operation fails if subscription notifications are disabled in system settings
+- A document is distributed at most once in 10 minutes, whoever asks, administrators included: a second call within that time is refused with `4290` and nothing is sent. The count is kept in each web server's memory, so a restart forgets it. Since 9.0.322.
 
 ## Related APIs
 
@@ -124,6 +125,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
+| `4030` | the caller does not have the Read right on the document |
 | `4041` | no document at that path - including a folder path |
-| *(none)* | a caller with no ticket is accepted for any document they can read |
+| `4290` | the document was distributed less than 10 minutes ago |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

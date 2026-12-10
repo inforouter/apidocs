@@ -21,7 +21,7 @@ Sends one or more infoRouter documents and/or folders to a list of recipients by
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser` |
-| `recipients` | string | Yes | Comma- or semicolon-separated list of recipient email addresses |
+| `recipients` | string | Yes | Comma- or semicolon-separated list of recipient email addresses, at most 50 |
 | `subject` | string | Yes | Email subject line |
 | `body` | string | No | Email body text |
 | `itemPaths` | string | Yes | Pipe-delimited list of infoRouter paths. Paths ending with `/` or `\` are resolved as folders; all others are resolved as documents. See [itemPaths format](#itempaths-format) below. |
@@ -160,6 +160,7 @@ that is not one is refused `4000` and the message names it.
 ## Notes
 
 - Recipients may be separated by commas or semicolons; both are accepted and normalised before sending.
+- A message can have at most 50 recipients, and one user can send to at most 200 recipients in an hour (all their messages together, administrators included). Past either limit nothing is sent: more than 50 is refused with `4000`, past the hour's 200 with `4290`. The hourly count is kept in each web server's memory, so a restart forgets it. Since 9.0.322.
 - The email sender address is determined by system settings: either the system email address or the authenticated user's own email address (if *Send Emails From User's Email* is enabled).
 
 ## Related APIs
@@ -176,5 +177,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4041` | one of the `itemPaths` is not a document the caller can see |
 | `4000` | one of the `recipients` is not an email address; the message names it |
+| `4000` | more than 50 `recipients` |
+| `4290` | the caller has sent to 200 recipients in the last hour |
 | `5030` | the mail service is not reachable |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

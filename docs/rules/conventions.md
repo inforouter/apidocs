@@ -23,6 +23,7 @@ HTTP knows the bands. The text is for people and changes with the language; bran
 | `4170` | Expectation failed | A value of the wrong shape, such as `~L` followed by something that is not an id |
 | `4200` | Unclassified | A refusal the server could not place in a band; rare, and each site is being classified |
 | `4230` | Locked | Checked out by somebody else, frozen, offline, in a workflow: the caller may get it later |
+| `4290` | Too many requests | Too many in too short a time: the mail one user sends, a document distributed again. Nothing was done; send it again later. Since 9.0.322 |
 | `5000` | Server error | Something went wrong on the server. When it is a failure the server words itself, the text names it. An error the server did not expect is answered with one general sentence, the same for every such error; what happened is in the server's error log, for an administrator to read |
 | `5030` | Service unavailable | A service the server depends on is down: Connect, search, mail. Also "busy": the rows the action needed were held by another operation for every attempt the server made, or the wait for the serialization lock ran out. Nothing about the request was wrong; send it again in a moment |
 | `6000` | Licence | The licence does not allow it: library count, user count |
