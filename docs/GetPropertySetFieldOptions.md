@@ -66,6 +66,13 @@ For external database lookup fields, columns from the SQL query result are retur
 </response>
 ```
 
+The server attaches no meaning to the columns. **Which column is stored** is matched by name, as the
+8.7 pages did and infoRouter's own pages still do: when the user picks a row, the column named after the
+lookup field is stored as its value, and every other column named after a field of the same property set
+fills that field too (case is ignored). A column that matches no field is only shown. A query of a single
+column named `value` fills the lookup field alone. For a field `CATEGORY`, a sentence returning
+`CategoryCode AS CATEGORY, CategoryName` stores the code and shows the name.
+
 ### Error Response
 
 ```xml

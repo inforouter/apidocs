@@ -257,9 +257,16 @@ column of the query is an attribute named after it:
 | *(empty)* | `LIKE '%'` | every row, up to the limit in the sentence |
 | `O'B` | `LIKE 'O''B%'` | a quote is text like any other, so "O'Brien" is searched for |
 
-The server returns every column and attaches no meaning to them: which attribute is stored as the
-field's value and which are only shown is decided by the client. A column that is null in the database
+The server returns every column and attaches no meaning to them. A column that is null in the database
 comes back as an empty attribute.
+
+**Which column is stored.** infoRouter's own pages match the columns **by name**, as the 8.7 pages did:
+when the user picks a row, the column named after the lookup field is stored as its value, and every
+other column named after a field of the same property set fills that field too (case is ignored). A
+column that matches no field is only shown. A query of a single column named `value` fills the lookup
+field alone. So name the column to store after the field: for the field `STATE` above, write
+`state_code AS STATE` to store the code; as written (`CODE`, `NAME`, `REGION`) the example fills nothing
+unless the property set has fields with those names.
 
 MySQL keeps the case of an alias as written, so `AS Name` comes back as the attribute `Name`. Whether `LIKE` ignores case depends on the column's collation.
 
