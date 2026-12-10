@@ -215,6 +215,11 @@ finished. `<ReturnedContent>` holds one element per thing the call produced, wit
 characters for text, a count for a list. At the `Simple` level those elements are empty; at `Full`
 each holds what came back.
 
+Only an administrator reads that content (since 9.0.322). For an Audit Manager every `SentText` and
+every element under `<ReturnedContent>` that holds something comes back empty, marked
+`withheld="true"`, with its `length` kept: the content is from documents the reader may have no right
+to read. Everything else about the call is the same for both.
+
 ```xml
 <root success="true">
   <Value>
@@ -257,7 +262,7 @@ each holds what came back.
 | `Model` / `Provider` | The AI model and provider that answered. On an `analyze` call that only filled in a named property set, the model of that extraction (since 9.0.322; it was empty before). Empty when no model was called |
 | `Usage` | The tokens the call was charged, and `ProviderCalls`: how many AI model calls Connect made for it (since 9.0.322). `ProviderCalls="0"` is a request that needed none, such as markdown, redacted text or OCR text only, which is why it has no model. Tokens are absent on `ocr`, `status` and `document-types`, which call no model, and on an extraction-only call, whose tokens Connect does not report |
 | `ReturnedContent` | One element per thing produced; absent entirely for a call that produced nothing |
-| `SentText` | At `Full` only: the text Connect was given, or a note that the document file itself was uploaded |
+| `SentText` | At `Full` only: the text Connect was given, or a note that the document file itself was uploaded. Empty and `withheld="true"` for an Audit Manager |
 
 A document with no matching type reads as `<Types length="0" />`. The `version` attribute is the
 document type list version the match was made against.
@@ -270,7 +275,7 @@ document type list version the match was made against.
 
 ## Required Permissions
 
-The caller must be an **administrator** or a member of **[Audit Managers]**, who also see the server status, the warehouse status and the licence. Up to 8.7 only administrators could read the logs.
+The caller must be an **administrator** or a member of **[Audit Managers]**, who also see the server status, the warehouse status and the licence. Up to 8.7 only administrators could read the logs. In the `IRConnect` log an Audit Manager does not see the document content a `Full` level call log holds (see above).
 
 ## Example
 
