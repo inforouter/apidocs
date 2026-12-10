@@ -52,6 +52,9 @@ must undo it; the operation's page says how.
   name is taken.
 - **A name with a special character is refused**, `4000`, for libraries, folders, documents and groups; the
   message names the character. Folder names were cleaned up silently once; they are not any more.
+- **XML parameters take no DTD.** An XML parameter with a `<!DOCTYPE` (search criteria, preferences, policies,
+  menus, form data) is refused as malformed XML, since 9.0.322. A DTD can define entities that expand a few
+  hundred bytes into millions of characters, and no caller needs one.
 - **Reads before rights are gone.** Where a call used to look something up and only then ask the right, it asks
   the right first since the role review, so a caller without it sees `4030` and learns nothing.
 

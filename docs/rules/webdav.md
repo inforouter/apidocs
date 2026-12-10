@@ -25,7 +25,7 @@ folders and documents are served; there are no other files on the drive.
 | PUT, new name | Creates the document. The first version may be empty (Explorer creates a file empty and then writes it). A name infoRouter does not allow is the client's mistake. | `201`; `400` for a bad name |
 | PUT, existing name | A new version with the uploaded file. The same bytes again store nothing. An empty file is refused: only the first version may be empty. Checked out by somebody else: refused. A checkout PUT makes for itself is released afterwards; one the caller holds (a LOCK) stays. | `200` with the new ETag; `200` and nothing stored for the same bytes; `415` empty; `403` held by another |
 | GET | The published version's content, tagged with its ETag, `Cache-Control: private, no-store`. `?Version=` asks for another version. | `200`; `404` |
-| HEAD, PROPFIND | The document's properties; the ETag is the published version's, the same tag GET sends. | `200`, `207` |
+| HEAD, PROPFIND | The document's properties; the ETag is the published version's, the same tag GET sends. A PROPFIND body is only checked, never used: every property is sent. A body that is not XML, or that carries a DTD (`<!DOCTYPE`), is refused; so is one over 64 KB. The same at the application root, before any sign-in. | `200`, `207`; `400` not XML or a DTD; `413` over 64 KB |
 | MOVE, free name | Renames or moves the document. | `201` |
 | MOVE, onto an existing document | The document already there takes the moved file as its next version and keeps everything else; the source, usually the client's temporary file, goes to the recycle bin. With `Overwrite: F` nothing happens. While the target is checked out to the caller (a LOCK), it goes through; held by somebody else, refused. The caller must be able to read the source: its latest version if they may read it, otherwise the published one. | `204`; `412` with Overwrite F; `423` held by another; `403` a source the caller cannot read |
 | MOVE, a rename that only changes case | Refused by infoRouter's own move, as before WebDAV. | `409` |
@@ -70,6 +70,9 @@ adds `no-store`.
 
 ## Since
 
+- **9.0.322:** a PROPFIND body with a DTD is refused with `400` and one over 64 KB with `413`, also at the
+  application root before sign-in (security review S33). Before, the body was read whole and its DTD parsed,
+  so a few hundred bytes could make the server expand millions of characters. Tests: `PropFindTests`.
 - **9.0.312:** a MOVE or COPY onto an existing document asks Read on the source, as a copy to a free name
   does. Tests: `DestinationReadCheckTests`.
 - **9.0.200 (2026-10-28):** a MOVE or COPY onto an existing document makes a new version of it. From 9.0 until
