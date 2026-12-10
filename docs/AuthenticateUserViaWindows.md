@@ -155,6 +155,7 @@ const ticket = root.getAttribute('ticket');
 - **`oldTicket` format:** If `oldTicket` is provided it must be a valid GUID string (e.g. `3f2a1b4c-5d6e-7f8a-9b0c-1d2e3f4a5b6c`). A malformed value returns an error immediately: `invalid ticket format`.
 - **Windows identity resolution:** The server reads `context.User.Identity.Name`, which is set by the IIS/Kestrel Windows Authentication middleware. The value is typically in `DOMAIN\username` format; the domain portion is parsed separately to identify the authentication source.
 - **Account mapping:** The Windows account must correspond to an active infoRouter user. If no matching user is found, authentication fails with `[900] Authentication failed`.
+- **Which domains:** `DOMAIN\name` is matched to a user whose authentication source is that domain. It is matched to an infoRouter account (source `INFOROUTER`) of the same name only when `DOMAIN` is listed in `WindowsNameMatchingDomains` of `config\signon-setting.json` (see [GetSignOnSettings](uiInternals/GetSignOnSettings.md)); with none listed, only the server's own computer name and the domain it is joined to. Otherwise the answer is `4000` "You appear to be authenticated from an authentication source we do not recognize." Since 9.0.322: before, any domain matched, so `ANYDOMAIN\sysadmin` was the `sysadmin` account.
 - **Not for non-Windows deployments:** This method only works when the hosting environment supports Windows Authentication. On Linux/Docker or when anonymous authentication is used exclusively, calls will fail with an unauthenticated user error.
 - **Language behaviour:** `language` overrides the session language only -" it does not permanently change the user's profile preference.
 
@@ -173,6 +174,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | `[900]` no windows identity to sign in - including where windows authentication is off |
+| `4000` | the Windows domain may not use the infoRouter account of that name (`WindowsNameMatchingDomains`, see Notes), or the account's authentication source is another domain |
 
 
 | Error | Description |

@@ -51,6 +51,7 @@ Returns the sign-on settings in effect: the external authentication authorities,
     <TrustedLDAPAccountAddresses>
       <Address>10.1.2.3</Address>
     </TrustedLDAPAccountAddresses>
+    <WindowsNameMatchingDomains />
     <SysadminTempPasswordSet>false</SysadminTempPasswordSet>
     <Session>
       <ProfileExpirationTime>30</ProfileExpirationTime>
@@ -72,6 +73,7 @@ Returns the sign-on settings in effect: the external authentication authorities,
 | `SysadminCheckAccount` | `user@authority` (`authority\user` is read as the same account). When set, sysadmin signs in on the sign-in page with that account's password, checked by that authority; sysadmin's own infoRouter password is then not accepted. Empty: not used. |
 | `TrustedLDAPAccount` | `user@authority` (or `authority\user`). [CreateTicketforUser](../CreateTicketforUser.md) callers sign in with this account's password. Empty: not used. |
 | `TrustedLDAPAccountAddresses` | The addresses [CreateTicketforUser](../CreateTicketforUser.md) is accepted from, one `Address` each: an IP address or a network in CIDR form (`192.168.5.0/24`). Empty: only from the server itself. An entry that is neither is not used and is named in `Warnings`. |
+| `WindowsNameMatchingDomains` | The Windows domains whose users, signed in by Windows authentication as `DOMAIN\name`, may use the infoRouter account (authentication source `INFOROUTER`) of the same name; one `Domain` each, the NetBIOS name as Windows writes it (`ACME`, not `acme.local`). Empty: only the server's own, its computer name (its local accounts) and the domain it is joined to. `*`: any domain, as up to 9.0.321. An account whose source is a domain is matched only from that domain, whatever this says. New in 9.0.322 |
 | `SysadminTempPasswordSet` | Whether a temporary password is set for sysadmin. It is stored only as a salted hash and cannot be read back. |
 | `Session` | How a signed-in session behaves; see Session below. |
 | `Warnings` | Entries in the file that are not in use (a provider without a ClientId, a name listed twice, ...), and accounts naming an authority that is not listed. Empty when all is in use. |
@@ -147,6 +149,7 @@ authenticationTicket=abc123
     "SysadminCheckAccount": "admin@LDAP1",
     "TrustedLDAPAccount": "svc-tickets@LDAP1",
     "TrustedLDAPAccountAddresses": [ "10.1.2.3" ],
+    "WindowsNameMatchingDomains": [ "ACME" ],
     "SysadminTempPassword": "...",
     "Session": { "ProfileExpirationTime": 30, "OfficeEditExpirationTimeOffsetInHours": 48, "DavExpirationTimeOffsetInDays": 30,
                  "HttpOnlyCookies": true, "ShareTicketWithCustomPageAndForms": false,
@@ -160,5 +163,6 @@ authenticationTicket=abc123
 - Edit the file and call [FlushApplicationCache](FlushApplicationCache.md) to apply a change without a restart. OpenID Connect providers follow too: a new one can be signed in with at once, a changed one uses its new settings from its next sign-in, a removed one is no longer offered.
 - Every sign-in with the temporary password is written to the error log, unless it is also sysadmin's own password. Remove `SysadminTempPassword` from the file once it is no longer needed.
 - `TrustedLDAPAccountAddresses` is new in 9.0.300 and is not in an upgraded file: after an upgrade from 8.7, CreateTicketforUser is accepted only from the server itself until the calling application's address is added.
+- `WindowsNameMatchingDomains` is new in 9.0.322. Before it, `ANYDOMAIN\sysadmin` signed in by Windows authentication was the infoRouter `sysadmin` account, from any domain. A site whose Windows users sign in to infoRouter accounts from a domain the server is not joined to must list that domain; until then those users are refused and continue as guests.
 - infoRouter 8.7 kept the authorities, `TrustedLDAPAccount`, `SysadminCheckAccount`, `SysadminTempPassword` and the session values in `web.config`; the upgrade to 9.0 moves them to this file. An 8.7 `web.config` without `httpOnlyCookies` gets `true`.
 - [GetSignInOptions](GetSignInOptions.md) returns the provider and authority names to everyone, and [GetApplicationParameters](../getApplicationParameters.md) the authority names to administrators.
