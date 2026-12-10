@@ -295,6 +295,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4000` | the upload handler is unknown, expired, or has already been committed |
 | `4041` | no folder at `folderPath` |
+| `4000` | the uploaded ZIP is larger than the zip upload size (`ZipUploadMaxSize`); the handler's file is deleted and nothing is unpacked |
 | `4030` | the caller may add neither documents nor folders there (nothing is unpacked), or a file was refused by the folder rules |
 | `HTTP 400` | a required parameter was empty; refused by model binding, so there is no error document |
 | `4080` | (REST) the request was still arriving when the `FileUploadTimeOut` time ran out; see GetGeneralAppSettings |
@@ -307,13 +308,17 @@ The `errorCode` values this operation returns, checked against a running server:
 | Handler not found / expired | The handler GUID is valid but the server-side temp file no longer exists |
 | Access denied | Caller lacks document creation permission on the destination folder |
 | Unzip operation failed | The uploaded bytes are not a valid ZIP archive |
-| Over the limits | More than 100,000 files, more than 10 GB unpacked, not enough free disk space, or a name outside the folder; logged under the ZIP's name and nothing is imported |
+| Over the limits | More files than `ZipUploadMaxCount`, more than 10 GB unpacked, not enough free disk space, or a name outside the folder; logged under the ZIP's name and nothing is imported |
 
 ## Notes
 
-- Limits (9.0): a ZIP is refused, and nothing in it imported, when it holds more than 100,000 files, unpacks to more
-  than 10 GB, would leave less than 1 GB free on the server's temp drive, or names a file outside the destination
-  folder (`../`). The refusal is a `<log>` under the ZIP's name.
+- Limits (9.0): a ZIP is refused, and nothing in it imported, when it holds more files than the zip upload count
+  (`ZipUploadMaxCount`, 100,000 by default), unpacks to more than 10 GB, would leave less than 1 GB free on the
+  server's temp drive, or names a file outside the destination folder (`../`). The refusal is a `<log>` under the
+  ZIP's name.
+- A ZIP file larger than the zip upload size (`ZipUploadMaxSize`, 1 GB by default) is refused with `4000` before it
+  is unpacked (9.0.322). Both limits are general
+  settings an administrator sets in the Control Panel.
 - The ZIP archive's internal folder structure is recreated under the destination folder.
 - `changedOnly=true` implicitly enables `checkOutCheckIn` behaviour.
 - Classification level, importance, and retention schedule are always applied with system defaults.

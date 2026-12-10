@@ -179,6 +179,7 @@ with no padding, computed over the chunk's raw bytes rather than over its base64
 ## Notes
 
 - Once the last chunk has arrived the upload is finished (9.0). If the answer to the last chunk was lost, send the same last chunk again: it is answered with the same `filehexcrc` and not appended a second time. Any other chunk on a finished upload is refused with `4000`. A chunk before the last cannot be told from the next one, so resend one only when the server answered `tryagain="true"`.
+- An upload may grow to the larger of the document size limit (`UploadSettings/DocumentMaxSize`) and the zip upload size (`ZipUploadMaxSize`), because the server cannot tell yet whether it will be a document or a ZIP (9.0.322). A chunk that would take it further is refused with `4000`, and the upload is cancelled: its file is deleted, so later chunks on the handler are refused too. Both limits are general settings an administrator sets in the Control Panel.
 - Always check the `tryagain` attribute in the response. If `tryagain="true"`, the chunk checksum did not match -" resend the same chunk without advancing.
 - The recommended chunk size is returned by `CreateUploadHandler` and is between 256 KB and 32 MB.
 - Chunk sizes below 256 KB are automatically raised to 256 KB by the server.
@@ -205,6 +206,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4000` | the upload handler is unknown, expired, or has already been committed |
 | `4000` | the upload is already finished (its last chunk arrived) and this is not the same last chunk again |
+| `4000` | the chunk would take the upload past the larger of `DocumentMaxSize` and `ZipUploadMaxSize`; the upload is cancelled and its file deleted |
 | `none` | a checksum mismatch is `success="false"` with `tryagain="true"`, meaning send that chunk again |
 | `HTTP 415` | the call was a GET; the content can only be posted |
 | `HTTP 400` | a required parameter was empty; refused by model binding, so there is no error document |

@@ -111,6 +111,7 @@ The `errorCode` values this operation returns, checked against a running server:
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4041` | no folder at `folderPath` |
+| `4000` | the ZIP is larger than the zip upload size (`ZipUploadMaxSize`); nothing is written or unpacked |
 | `4030` | the caller may add neither documents nor folders there (nothing is unpacked), or a file was refused by the folder rules |
 | `HTTP 415` | the call was a GET; the content can only be posted |
 | `HTTP 400` | a required parameter was empty; refused by model binding, so there is no error document |
@@ -122,7 +123,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | Folder not found | The specified `folderPath` does not exist |
 | Access denied | Caller lacks document creation permission on the destination folder |
 | Unzip operation failed | The uploaded bytes are not a valid ZIP archive |
-| Over the limits | More than 100,000 files, more than 10 GB unpacked, not enough free disk space, or a name outside the folder; logged under the ZIP's name and nothing is imported |
+| Over the limits | More files than `ZipUploadMaxCount`, more than 10 GB unpacked, not enough free disk space, or a name outside the folder; logged under the ZIP's name and nothing is imported |
 
 ## JavaScript
 
@@ -168,9 +169,13 @@ and what could not be unpacked is listed inside `<logs>`.
 
 ## Notes
 
-- Limits (9.0): a ZIP is refused, and nothing in it imported, when it holds more than 100,000 files, unpacks to more
-  than 10 GB, would leave less than 1 GB free on the server's temp drive, or names a file outside the destination
-  folder (`../`). The refusal is a `<log>` under the ZIP's name.
+- Limits (9.0): a ZIP is refused, and nothing in it imported, when it holds more files than the zip upload count
+  (`ZipUploadMaxCount`, 100,000 by default), unpacks to more than 10 GB, would leave less than 1 GB free on the
+  server's temp drive, or names a file outside the destination folder (`../`). The refusal is a `<log>` under the
+  ZIP's name.
+- A ZIP file larger than the zip upload size (`ZipUploadMaxSize`, 1 GB by default) is refused with `4000` before it
+  is unpacked (9.0.322). Both limits are general
+  settings an administrator sets in the Control Panel.
 - The ZIP archive's internal folder structure is recreated under the destination folder. Subfolders in the archive become subfolders in infoRouter.
 - A document that is already in the folder is updated only with `checkOutCheckIn=true`; otherwise it is refused as existing. `changedOnly=true` then skips it when its content has not changed.
 - The following parameters are always applied with system defaults during import: classification level (`NoMarkings`), importance (`0`), retention schedule (`none`), declassify/downgrade dates (`none`).
