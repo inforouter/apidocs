@@ -6,7 +6,8 @@ Creates a new workflow definition on the specified domain/library with the full 
 
 > **`Supervisor` is optional and is honoured.** A name that is given is attached to the new
 > definition and comes back under `<Supervisors>` as `<User id="..." />`; a name nobody has is
-> refused with `4041`. An empty one is accepted and leaves the definition without a supervisor.
+> refused with `4041`. An empty one makes the caller the supervisor: a workflow definition always has
+> at least one (9.0.322 and later).
 
 This is the most complete variant of the CreateFlowDef family. Use it when you need to configure `OnEndEventUrl` or `Hide`.
 
@@ -38,7 +39,7 @@ This is the most complete variant of the CreateFlowDef family. Use it when you n
 | `FlowName` | string | Yes | Name of the new workflow definition. Maximum 32 alphanumeric characters. Must be unique within the domain. Maximum 32 characters; a longer value is refused with `4000`. |
 | `ActiveFolderPath` | string | Yes | Full infoRouter path of the folder where the workflow is active (e.g. `/Corporate/Contracts`). Documents in this folder can be submitted to this workflow. |
 | `OnEndMoveToPath` | string | No | Full infoRouter path of the folder where documents are automatically moved when the workflow completes. Pass an empty string to leave documents in place. |
-| `Supervisor` | string | No | Login name of the user to assign as the workflow supervisor. Pass an empty string if no supervisor is needed. |
+| `Supervisor` | string | No | Login name of the user to assign as the workflow supervisor. Empty: the caller. |
 | `OnEndEventUrl` | string | No | Webhook URL that the server calls when the workflow completes. Pass an empty string to disable the event callback. Maximum 225 characters; a longer value is refused with `4000`. |
 | `Hide` | boolean | No | When `true`, the workflow definition is hidden from the document library folder UI. Default: `false`. |
 
@@ -126,7 +127,7 @@ async function call(action, params) {
 ```
 
 The overload to use: it takes the supervisor, the end-of-workflow URL and the hidden flag. The
-supervisor is attached; an empty value is accepted.
+supervisor is attached; an empty value makes the caller the supervisor.
 
 ```javascript
 const root = await call('CreateFlowDef3', {
@@ -149,7 +150,7 @@ console.log(flowDef.getAttribute('FlowDefID'),
 ## Notes
 
 - `Supervisor` is a **login name** (username), not a display name or user ID. The user must exist in the infoRouter system.
-- Pass an empty string for `Supervisor` to create the workflow without a supervisor.
+- Pass an empty string for `Supervisor` and the caller becomes the supervisor (9.0.322 and later; before, the workflow had none).
 - `OnEndMoveToPath` must refer to an existing folder if non-empty. An invalid path returns an error. The caller must be allowed to add documents to that folder (`4030` otherwise): the workflow moves documents there without asking again, so the right is checked when the folder is named. The folder may be in another library. Since 9.0.317.
 - `OnEndEventUrl` is a plain URL string stored against the workflow. When the workflow ends (completed, rejected, or stopped) the server POSTs JSON `{WorkflowId, WorkflowDefId, FinishDate, FinishStatus, DocumentId, FinishedWithTaskId}` with `Content-Type: application/json`; `FinishStatus` is `Approved`, `Rejected`, `NoResult` or `Stop`. Only HTTP 200 counts as success; failures are written to the server error log and not retried. The call is synchronous, with the default 100-second timeout. The URL in force when the document was submitted is used. Pass an empty string to disable the webhook.
 - `Hide=true` marks the workflow hidden. The server does not enforce Hide: GetFolderFlows, GetDomainFlows and GetWorkflowDefinitions return hidden definitions to any caller, and SubmitDocumentToFlow accepts them. Clients are expected to leave hidden workflows out of their submit lists.
@@ -176,7 +177,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
-| `4041` | no folder at `ActiveFolderPath`, or no user by the name in `Supervisor` - including an empty one |
+| `4041` | no folder at `ActiveFolderPath`, or no user by the name in `Supervisor` |
 | `4090` | a definition of that name already exists in the library |
 | `4030` | the caller may not manage workflows in that library, or may not add documents to the folder named in `OnEndMoveToPath` |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

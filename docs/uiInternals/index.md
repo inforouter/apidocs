@@ -65,6 +65,8 @@ Each operation keeps its own permission check. The public web API is documented 
 ## Dashboard statistics
 
 - [GetRecycleBinStatistics](GetRecycleBinStatistics.md) - Answers what the recycle bins of the whole instance hold, by where it is
+- [GetLibraryRunningWorkflows](GetLibraryRunningWorkflows.md) - Returns a library's running workflows, each with its own steps and tasks, in one call
+- [GetRetentionStatistics](GetRetentionStatistics.md) - Counts a library's (or every library's) scheduled and held documents and folders, and each schedule's
 - [GetAllDomainStatistics](GetAllDomainStatistics.md) - Returns the statistics of every domain/library in the caller's library list, in one call
 - [GetUserStatistics](GetUserStatistics.md) - Returns activity and membership statistics for a specified user, including document counts, folder counts, task counts, workflow roles, and library memberships
 - [GetFolderAccessListStatistics](GetFolderAccessListStatistics.md) - Counts the subfolders and documents under a folder whose access list is not the folder's own

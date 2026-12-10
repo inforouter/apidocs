@@ -51,7 +51,9 @@ This is the minimal variant. Use the numbered variants for additional configurat
     OnEndMoveToPath=""
     OnEndEventUrl=""
     Hide="False">
-    <Supervisors />
+    <Supervisors>
+      <User id="4" />
+    </Supervisors>
   </FlowDef>
 </response>
 ```
@@ -68,7 +70,7 @@ This is the minimal variant. Use the numbered variants for additional configurat
 | `OnEndMoveToPath` | Path of the folder documents are moved to when the workflow ends (empty if not set). |
 | `OnEndEventUrl` | Webhook URL called when the workflow ends (empty if not set). |
 | `Hide` | Whether the workflow is hidden from the folder UI. |
-| `Supervisors` | List of supervisor users and groups. Empty for this variant. |
+| `Supervisors` | List of supervisor users and groups. For this variant, the caller (9.0.322 and later). |
 
 ### Error Response
 
@@ -123,9 +125,9 @@ async function call(action, params) {
 }
 ```
 
-Creates a workflow definition over a folder, with no supervisor. Use
-[CreateFlowDef2](CreateFlowDef2.md) or [CreateFlowDef3](CreateFlowDef3.md) to name one at creation,
-or [UpdateWorkflowDefinition](UpdateWorkflowDefinition.md) to add one later.
+Creates a workflow definition over a folder, supervised by the caller. Use
+[CreateFlowDef2](CreateFlowDef2.md) or [CreateFlowDef3](CreateFlowDef3.md) to name another supervisor at
+creation, or [UpdateWorkflowDefinition](UpdateWorkflowDefinition.md) to change them later.
 
 ```javascript
 await call('CreateFlowDef', {
@@ -141,7 +143,8 @@ await call('CreateFlowDef', {
 - The workflow is created in **inactive** state. No documents can be submitted to it until it is activated with `ActivateFlowDef`.
 - `FlowName` must be alphanumeric, maximum 32 characters, and must be unique within the domain/library.
 - `ActiveFolderPath` must refer to an existing infoRouter folder. It cannot be empty.
-- The `OnEndMoveToPath`, supervisor, `OnEndEventUrl`, and `Hide` fields are all left at their defaults (empty / `false`) by this variant. Use `CreateFlowDef1`, `CreateFlowDef2`, or `CreateFlowDef3` to configure those.
+- A workflow definition always has at least one supervisor (9.0.322 and later). This variant cannot name one, so the caller becomes the supervisor.
+- The `OnEndMoveToPath`, `OnEndEventUrl`, and `Hide` fields are all left at their defaults (empty / `false`) by this variant. Use `CreateFlowDef1`, `CreateFlowDef2`, or `CreateFlowDef3` to configure those.
 - The typical workflow-building sequence is: **CreateFlowDef -' AddFlowStepDef -' AddFlowTaskDef -' ActivateFlowDef**.
 
 ## Related APIs
@@ -163,6 +166,6 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
-| `4041` | always - the supervisor lookup is run against an empty name (see Notes) |
+| `4041` | no folder at `ActiveFolderPath`, or no library named `DomainName` |
 | `4030` | the caller may not manage workflows in that library |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

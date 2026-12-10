@@ -56,6 +56,7 @@ Prepares a search result set using criteria provided in XML format. The search i
 | `DISPOSITIONDATE` | Sort by disposition date |
 | `LASTISOREVIEW` | Sort by last ISO review date |
 | `NEXTISOREVIEW` | Sort by next ISO review date |
+| `ISOREVIEWER` | Sort by the ISO reviewer's name (`ISOReviewByName`, 9.0.322 and later). Documents without a review definition come first or last, as the database orders an empty value |
 | `STEPNUMBER` | Sort by workflow step number |
 | `STEPNAME` | Sort by workflow step name |
 | `PROPERTYSETNAME.FIELDNAME` | Sort by a custom property set field, e.g. `INVOICE.AMOUNT`. The property set must be the one in the `PROPERTYSETNAME` criterion (or the one the user's search view shows); any other is refused with `4000` |
@@ -115,7 +116,8 @@ Each element uses three attributes:
 | `DOCSRC` | -" | Source string | Filters by document source. |
 | `DOCLANG` | -" | Language code (see **Document Language Values** below) | Filters by document language. |
 | `DOCAUTHOR` | -" | Author name string | Filters by document author metadata field. |
-| `RDDEFID` | -" | Integer Retention & Disposition definition ID | Filters by retention schedule definition. |
+| `RDDEFID` | -" | A Retention & Disposition schedule id; `*` for any schedule, `NONE` for no schedule (9.0.322) | Filters by retention schedule. `0` or empty is no condition. Anything else is refused with `4000`. |
+| `RDFREEZE` | -" | `TRUE` / `FALSE` (or `1` / `0`) | Items on hold (the R&D freeze flag) or not on hold (9.0.322). Anything else is refused with `4000`. |
 | `PUBLISHSTATUS` | -" | `0` (ignore) / `1` (unpublished) / `2` (published) | Filters by publish status. |
 | `AIENHANCED` | -" | `ANY` / `ALL` / `NONE`, or a comma-separated list of attribute names (see **AI Enhanced Criteria** below) | Filters by which of a document's attributes infoRouter Connect produced. Documents only. |
 | `SUBSCRIPTIONSOF` | -" | infoRouter username | Returns items (documents and folders) that the specified user is subscribed to. |
@@ -660,7 +662,7 @@ quotes it. An **empty** `<criteria />` matches nothing rather than everything.
 The names include `SEARCHSCOPE`, `SEARCHFOR`, `KEYWORDS`, `DOCUMENTNAME`, `DOCUMENTID`, `FOLDER`,
 `FOLDERBYID`, `INCLUDESUBFOLDERS`, `FOLDERDESCRIPTION`, `DOCUMENTFORMAT`, `DOCTYPE`, `FOLDERSONLY`,
 `DOCUMENTSONLY`, `OBJECTTYPENAME`, `VIEWCRITERIA`, `CHECKOUTSTATUS`, `USERNAME`, `SIZEIS`,
-`IMPORTANCE`, `CLEVEL`, `DATECRITERIA`, `DOCSRC`, `DOCLANG`, `DOCAUTHOR`, `RDDEFID`,
+`IMPORTANCE`, `CLEVEL`, `DATECRITERIA`, `DOCSRC`, `DOCLANG`, `DOCAUTHOR`, `RDDEFID`, `RDFREEZE`,
 `TEMPLATEPATH`, `PUBLISHSTATUS`, `AIENHANCED`, `SUBSCRIPTIONSOF`, `FAVORITESOF`,
 `RECENTDOCUMENTS`, `DOWNLOADQUEOF` and `PROPERTYSETNAME`.
 
@@ -671,7 +673,7 @@ the message lists them all: `RELEVANCE`, `DOCUMENTNAME`, `DOCUMENTSIZE`, `MIMETY
 `MODIFICATIONDATE`, `STATUSCODE`, `FOLDERNAME`, `LASTVERSIONNUMBER`, `PERCENTCOMPLETE`, `CREATIONDATE`,
 `MODIFIEDBYNAME`, `OWNERNAME`, `VIEW`, `CHECKEDOUTBYNAME`, `COMPLETIONDATE`, `IMPORTANCE`, `RDDEFID`,
 `CLEVEL`, `DECLASSIFYON`, `DOWNGRADEON`, `DISPOSITIONDATE`, `LASTISOREVIEW`, `NEXTISOREVIEW`,
-`STEPNUMBER`, `STEPNAME`, and `PROPERTYSETNAME.FIELDNAME` for a custom field. A custom field sort
+`ISOREVIEWER`, `STEPNUMBER`, `STEPNAME`, and `PROPERTYSETNAME.FIELDNAME` for a custom field. A custom field sort
 whose property set the search does not read (not the `PROPERTYSETNAME` criterion, nor the view's) is
 refused `4000` too, rather than ignored.
 

@@ -44,12 +44,9 @@ Updates the properties of an existing workflow definition, including its name, a
 </WorkflowDefinitionRequest>
 ```
 
-To specify no supervisors, use empty elements:
-
-```xml
-<SupervisorUserNames />
-<SupervisorUsergroupNames />
-```
+The supervisors replace the definition's, and there must be at least one user or group: both lists
+empty is refused with `4000` (9.0.322 and later). A definition made earlier without supervisors keeps
+working; it takes one on its next update.
 
 #### WorkflowDefinitionRequestModel Fields
 
@@ -61,7 +58,7 @@ To specify no supervisors, use empty elements:
 | `OnEndMoveToPath` | string | Full infoRouter path of the folder documents are moved to when the workflow ends. Pass an empty string for no movement on end. |
 | `OnEndEventUrl` | string | URL called when the workflow ends (webhook). Pass an empty string for none. |
 | `Hide` | bool | `true` marks the workflow hidden; clients leave it out of submit lists. The server does not restrict it. `false` to show it. |
-| `SupervisorUserNames` | string[] | Login names of users to assign as workflow supervisors. Use an empty element for no user supervisors. A user id can be passed as `~U<id>` (e.g. `~U4`): that is how to send back the `<User id>` values GetFlowDef returns. An empty list is accepted and leaves the workflow with no supervisors (only administrators and library managers can then manage it). |
+| `SupervisorUserNames` | string[] | Login names of users to assign as workflow supervisors. Use an empty element for no user supervisors. A user id can be passed as `~U<id>` (e.g. `~U4`): that is how to send back the `<User id>` values GetFlowDef returns. This list and `SupervisorUsergroupNames` may not both be empty (`4000`, 9.0.322 and later). |
 | `SupervisorUsergroupNames` | string[] | Names of user groups to assign as workflow supervisors. Use the format `DomainName/GroupName` to disambiguate groups with the same name across domains, or just `GroupName` if unique. Use an empty element for no group supervisors. |
 
 ---
@@ -164,7 +161,7 @@ async function call(action, params) {
 Rewrites a definition from an XML document. The root element is **`<WorkflowDefinitionRequest>`**,
 not the class name - sending `<WorkflowDefinitionRequestModel>` is a 5000 "error in XML document
 (1, 2)". `CreateFlowDef2` and `CreateFlowDef3` also take a supervisor: the supervisor is attached;
-an empty value is accepted.
+an empty value makes the caller the supervisor.
 
 ```javascript
 const definition = `
@@ -221,6 +218,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown |
 | `4000` | `xmlParameters` is empty, is not a `<WorkflowDefinitionRequest>` document, or has a document type declaration (read after the sign-in; 5000 with the exception text before 9.0.321) |
 | `4000` | no definition by that name, or no folder at `ActiveFolderPath` |
+| `4000` | no supervisor: `SupervisorUserNames` and `SupervisorUsergroupNames` both empty (9.0.322 and later) |
 | `4041` | a supervisor name that is not a user |
 | `4030` | the caller may not manage workflows in that library, or may not add documents to the folder named in `OnEndMoveToPath` |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

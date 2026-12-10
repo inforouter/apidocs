@@ -52,7 +52,9 @@ This extends `CreateFlowDef` by adding the `OnEndMoveToPath` parameter. For the 
     OnEndMoveToPath="/Corporate/Archive"
     OnEndEventUrl=""
     Hide="False">
-    <Supervisors />
+    <Supervisors>
+      <User id="4" />
+    </Supervisors>
   </FlowDef>
 </response>
 ```
@@ -113,11 +115,10 @@ async function call(action, params) {
 }
 ```
 
-Same as `CreateFlowDef` with a folder to move the document to when the workflow ends. It carries no
-supervisor either, so it hits the same inverted check and always fails 4041.
+Same as `CreateFlowDef` with a folder to move the document to when the workflow ends. It cannot name a
+supervisor either, so the caller becomes the supervisor (9.0.322 and later).
 
 ```javascript
-// Fails with 4041 on every release that still has the inverted check.
 await call('CreateFlowDef1', {
   authenticationTicket: ticket,
   DomainName: 'Public',
@@ -149,6 +150,6 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
-| `4041` | always - the supervisor lookup is run against an empty name (see Notes) |
+| `4041` | no folder at `ActiveFolderPath` or `OnEndMoveToPath`, or no library named `DomainName` |
 | `4030` | the caller may not manage workflows in that library, or may not add documents to the folder named in `OnEndMoveToPath` |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

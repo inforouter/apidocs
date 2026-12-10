@@ -6,7 +6,8 @@ Creates a new workflow definition on the specified domain/library with an option
 
 > **`Supervisor` is optional and is honoured.** A name that is given is attached to the new
 > definition and comes back under `<Supervisors>` as `<User id="..." />`; a name nobody has is
-> refused with `4041`. An empty one is accepted and leaves the definition without a supervisor.
+> refused with `4041`. An empty one makes the caller the supervisor: a workflow definition always has
+> at least one (9.0.322 and later).
 
 This extends `CreateFlowDef1` by adding the `Supervisor` parameter. For the full parameter set see `CreateFlowDef3`.
 
@@ -38,7 +39,7 @@ This extends `CreateFlowDef1` by adding the `Supervisor` parameter. For the full
 | `FlowName` | string | Yes | Name of the new workflow definition. Maximum 32 alphanumeric characters. Must be unique within the domain. Maximum 32 characters; a longer value is refused with `4000`. |
 | `ActiveFolderPath` | string | Yes | Full infoRouter path of the folder where the workflow is active (e.g. `/Corporate/Contracts`). |
 | `OnEndMoveToPath` | string | No | Full infoRouter path of the folder where documents are moved when the workflow completes. Pass an empty string to leave documents in place. |
-| `Supervisor` | string | No | Login name of the user to assign as the workflow supervisor. Pass an empty string or omit if no supervisor is needed. |
+| `Supervisor` | string | No | Login name of the user to assign as the workflow supervisor. Empty or left out: the caller. |
 
 ## Response
 
@@ -121,8 +122,7 @@ async function call(action, params) {
 }
 ```
 
-Creates a workflow definition and names a supervisor. The supervisor is attached; an empty value
-is accepted.
+Creates a workflow definition and names a supervisor. The supervisor is attached; an empty value makes the caller the supervisor.
 
 ```javascript
 const root = await call('CreateFlowDef2', {
@@ -142,7 +142,7 @@ console.log(flowDefId);   // pass this to SubmitDocumentToFlow later
 
 - `Supervisor` is a **login name** (username), not a display name or user ID.
 - The supervisor user must exist in the infoRouter system. An invalid username returns an error.
-- Pass an empty string for `Supervisor` to create the workflow without a supervisor.
+- Pass an empty string for `Supervisor` and the caller becomes the supervisor (9.0.322 and later; before, the workflow had none).
 - `OnEndMoveToPath` must refer to an existing folder if non-empty. An invalid path returns an error. The caller must be allowed to add documents to that folder (`4030` otherwise): the workflow moves documents there without asking again, so the right is checked when the folder is named. The folder may be in another library. Since 9.0.317.
 - The `OnEndEventUrl` and `Hide` fields are fixed at `""` and `false` respectively. Use `CreateFlowDef3` to configure those.
 - The workflow is created in **inactive** state. Activate with `ActivateFlowDef` after adding steps and tasks.
@@ -162,7 +162,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
-| `4041` | no folder at `ActiveFolderPath`, or no user by the name in `Supervisor` - including an empty one |
+| `4041` | no folder at `ActiveFolderPath`, or no user by the name in `Supervisor` |
 | `4090` | a definition of that name already exists in the library |
 | `4030` | the caller may not manage workflows in that library, or may not add documents to the folder named in `OnEndMoveToPath` |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

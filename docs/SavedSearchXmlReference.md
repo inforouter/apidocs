@@ -57,7 +57,8 @@ Both are stored in the same format. What differs is what the UI does with it.
 | `DOCLANG` | `VALUE` | Language code: `en`, `de`, `es`, `fr`, `da`, `el`, `et`, `he`, `hi`, `hu`, `id`, `it`, `ja`, `ko`, `nl`, `no`, `pl`, `pt`, `ro`, `ru`, `sv`, `tk`, `tr`, `uk`, `ur`, `uz`, `vi`, `zh` |
 | `DOCAUTHOR` | `VALUE` | Document author text |
 | `TAGTEXT` | `VALUE` | Tag text |
-| `RDDEFID` | `VALUE` | Retention and disposition schedule id (`0` = none) |
+| `RDDEFID` | `VALUE` | Retention and disposition schedule id (`0` = no condition, `-1` = any schedule, `-2` = no schedule) |
+| `RDFREEZE` | `VALUE` | `TRUE` on hold, `FALSE` not on hold, empty no condition (9.0.322) |
 | `PUBLISHSTATUS` | `VALUE` | `0` any, `1` unpublished, `2` published |
 | `AIENHANCED` | `VALUE` | What infoRouter Connect produced: empty, `ANY`, `ALL`, `NONE`, or attribute names `Summary`, `Description`, `Keywords`, `OcrText`, `DocumentType`, `Abstract`, `ExtractedData`, `Markdown`, `RedactedText`, `ExtractedDataReviewPending` comma-separated (documents carrying all of them; the last is a state of the extracted rows, not covered by `ANY`/`ALL`/`NONE`) |
 | `PROPERTYSETNAME` | `VALUE`, `ATTRIBUTES`, `CONDITIONS`, `VALUES` | See [Property set criteria](#property-set-criteria) |
