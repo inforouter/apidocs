@@ -64,11 +64,9 @@ Transfers domain/library manager roles from one user to another. The target user
 
 ## Required Permissions
 
-**An administrator's work** (the `sysadmin` account or a member of `[Administrators]` as `fromUserName`) can be transferred by administrators only; anyone else is refused with `4030`. Transferring work *to* an administrator is not restricted. See [AdministrativeRoles](../AdministrativeRoles.md).
+**Administrators only:** the `sysadmin` account and members of `[Administrators]`, for any user, to anyone, themselves included. Anyone else, User Managers and library managers included, is refused with `4030` ("Access denied. Only administrators can transfer a user's work to another user.") before anything moves. Until 9.0.322 User Managers, and library managers for the local users of their library, could transfer too, and so hand another user's work and access to themselves. See [AdministrativeRoles](../AdministrativeRoles.md).
 
-An **administrator** or a **User Manager**. Unlike the other transfers, the managers of the users' library are not admitted: moving manager roles appoints a manager, which [AddManagerToDomain](../AddManagerToDomain.md) reserves for administrators and User Managers, and they are refused with `4030` before anything moves.
-
-The target must already be a member of each library; where they are not, that library's manager role stays with the source user. A User Manager cannot name **themselves** as the target: like [AddManagerToDomain](../AddManagerToDomain.md), it would make them a manager of those libraries. That is refused with `4030` before anything is transferred.
+The target must already be a member of each library; where they are not, that library's manager role stays with the source user.
 
 Up to 8.7 this call transferred nothing: the target never became a manager, and the source lost its role only where the target already managed the same library.
 
@@ -159,7 +157,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
-| `4030` | there is no ticket at all, the caller may not transfer these users' work, or a User Manager named themselves as the target |
+| `4030` | there is no ticket at all, or the caller is not an administrator |
 | `4041` | no user by either name |
 | `4000` | `fromUserName` and `toUserName` name the same account |
 | `HTTP 400` | `fromUserName` or `toUserName` was empty; refused by model binding, so there is no error document |

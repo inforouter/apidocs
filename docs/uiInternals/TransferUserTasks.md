@@ -67,11 +67,9 @@ Transfers the open workflow tasks of one user to another: all of them, or with `
 
 ## Required Permissions
 
-**An administrator's work** (the `sysadmin` account or a member of `[Administrators]` as `fromUserName`) can be transferred by administrators only; anyone else is refused with `4030`. Transferring work *to* an administrator is not restricted. See [AdministrativeRoles](../AdministrativeRoles.md).
+**Administrators only:** the `sysadmin` account and members of `[Administrators]`, for any user, to anyone, themselves included. Anyone else, User Managers and library managers included, is refused with `4030` ("Access denied. Only administrators can transfer a user's work to another user.") before anything moves. Until 9.0.322 User Managers, and library managers for the local users of their library, could transfer too, and so hand another user's work and access to themselves. See [AdministrativeRoles](../AdministrativeRoles.md).
 
-**Administrators and User Managers**, for any user. **Without `domainName`**, a library manager may also transfer the tasks of the local users of their library, to another of them.
-
-**With `domainName`**, the managers of that library may transfer any user's tasks in it, besides administrators and User Managers; a library manager calling without `domainName`, or for another library, is refused with `4030`. The caller must be able to see both users (a library manager: users who share a library with them), so the receiver is in practice a member of the library.
+`domainName` limits the transfer to one library's tasks; it does not widen who may call.
 
 ---
 
@@ -165,8 +163,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
-| `4030` | there is no ticket at all |
-| `4030` | the caller may not transfer these users' tasks (with `domainName`: is not a manager of that library, an administrator or a User Manager) |
+| `4030` | there is no ticket at all, or the caller is not an administrator |
 | `4041` | no user by either name, or `domainName` names no library |
 | `4000` | `fromUserName` and `toUserName` name the same account |
 | `HTTP 400` | `fromUserName` or `toUserName` was empty; refused by model binding, so there is no error document |

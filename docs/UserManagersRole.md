@@ -15,7 +15,7 @@ values: `ListingGroupMembershipOfUser`, `CreateUser`, `ListUsers`, `UpdateUserPr
 `RerouteUserTaskRedirection`, `ApplyRemoveCustomMetaData`, `DeleteUser`, `UpdateGroupMembers` (group ids above
 1000 only), `ListGroups`, `CreateUserGroup`, `UpdateUserGroupProperties`, `DeleteUserGroup`,
 `ListLibrariesForAdministration` (shared with Policy Managers), `AddRemoveLibraryMembers`,
-`AddRemoveLibraryManagers` and `TransferUserOwnershipsAndTasks`.
+`AddRemoveLibraryManagers` and `TransferUserOwnershipsAndTasks` (which, since the transfers are administrators only, now admits only [RemoveAllSubscriptions](RemoveAllSubscriptions.md)).
 
 `IRSecurity.AccessAllowedforAdminFunctionsAsync` decides, in this order:
 
@@ -26,7 +26,7 @@ values: `ListingGroupMembershipOfUser`, `CreateUser`, `ListUsers`, `UpdateUserPr
    `RerouteUserTaskRedirection`, `ApplyRemoveCustomMetaData`; method `ChangesTheAccount`), a non-administrator
    acting on the `sysadmin` account or on a member of `[Administrators]` is refused before the matrix is asked:
    `4030`, "Access denied. Only administrators can change an administrator's account." Reads and transfers are
-   not in that list (transfers have their own guard, see the Transfers table). Rerouting joined it in 9.0.200;
+   not in that list (transfers are administrators only, see Transfers). Rerouting joined it in 9.0.200;
    the user an administrator's tasks are redirected to may still pass them on (step 4 is asked first).
    The same actions on a user who holds another administrative role (a member of a group with an id up to 1000)
    are refused unless the caller holds every role that user holds, or is that user: `4030`, "Access denied. The
@@ -111,15 +111,9 @@ that guard applies.
 
 ### Transfers
 
-All thirteen calls go through `UserExtensions.TakeOverAsync` and `UserTakeOverOperations.RunAsync`, with
-`TransferUserOwnershipsAndTasks` checked on the from-user and then on the to-user, each with that user's own
-home library.
-
-| Action | Web service calls | Who else may do it | Conditions |
-|---|---|---|---|
-| Move one user's work to another | TransferUserTasks, TransferUserCheckedOutDocuments, TransferUserDocumentOwnerships, TransferUserFolderOwnerships, TransferUserDocumentSubscriptions, TransferUserFolderSubscriptions, TransferUserExpirationNotices, TransferUserISOTasks, TransferUserWorkflowDefinitions, TransferUserSecurityPermissions, TransferUserDomainMemberships | lib managers, only when both users are local to libraries they manage | Not self. Both users must be visible to the caller (lookup with the check). The same user as source and target is `4000`. A from-user who is an administrator is refused for non-administrators: `4030`, "Only administrators can change an administrator's account."; giving work to an administrator is not guarded. Library memberships are not moved to a local to-user. |
-| Move a user's group memberships | TransferUserGroupMemberships | as above | As above, and the role groups (ids up to 1000) are skipped for a non-administrator: they stay with the from-user and the answer carries `warnings="Administrative role memberships were not transferred: only administrators can transfer them."` (`UserTakeOverOperations.cs`, TransferUsergroupMembershipsAsync). |
-| Move a user's library manager roles | TransferUserDomainManagerRoles | as above, but not library managers | `AddRemoveLibraryManagers` is asked as well, before anything moves: moving manager roles appoints a manager, which library managers may not do. As above, and a non-administrator naming themselves as the to-user is refused before anything moves: `4030`, "Only administrators can make themselves a library manager." |
+None. The thirteen calls (TransferUserTasks, TransferUserDomainMemberships, TransferUserGroupMemberships, TransferUserDomainManagerRoles, TransferUserSecurityPermissions, TransferUserWorkflowDefinitions, TransferUserISOTasks, TransferUserCheckedOutDocuments, TransferUserFolderOwnerships, TransferUserDocumentOwnerships, TransferUserDocumentSubscriptions, TransferUserFolderSubscriptions, TransferUserExpirationNotices) are for administrators only since 9.0.322
+(security review S13): a User Manager could hand another user's work, and with it their access, to themselves.
+They are refused with `4030` "Access denied. Only administrators can transfer a user's work to another user." before anything moves (`UserTakeOverOperations.cs`, CheckTransferAsync).
 
 ### Libraries list
 
@@ -132,12 +126,13 @@ home library.
 
 | Action | Web service calls | Who can | Error returned |
 |---|---|---|---|
-| Change an administrator's account: name, status, type, password, e-mail, preferences, task redirection, property set rows; delete it; take its work | the calls marked with the administrator's-account guard above, and the Transfer calls with an administrator as from-user | Administrators | `4030` "Access denied. Only administrators can change an administrator's account." |
+| Change an administrator's account: name, status, type, password, e-mail, preferences, task redirection, property set rows; delete it | the calls marked with the administrator's-account guard above | Administrators | `4030` "Access denied. Only administrators can change an administrator's account." |
 | Change the account of a user who holds a role they do not hold themselves (an Audit, Policy, R&D or Search Manager): name, status, type, password, e-mail, preferences, task redirection, property set rows; delete it | the calls marked with the administrator's-account guard above | Administrators; a user who holds the same roles | `4030` "Access denied. The account of a user who holds an administrative role can be changed only by administrators or by users who hold the same roles." |
 | Change their own name or authentication source | [UpdateUserProfile](UpdateUserProfile.md) on their own account | Administrators; another User Manager; the managers of their home library | `4030`, the role list |
 | Add or remove members of the six role groups (ids 100 to 105), or of any group with an id up to 1000 | [AddUsergroupMember](AddUsergroupMember.md), [RemoveUsergroupMember](RemoveUsergroupMember.md) | Administrators | `4030` "Access denied. This action is restricted to the following roles: The system administrator" |
 | Rename or delete a role group | [UpdateUserGroupName](UpdateUserGroupName.md), [DeleteUsergroup](DeleteUsergroup.md) | nobody | `4000` "System user groups cannot be renamed." / "System user groups cannot be deleted." |
-| Appoint themselves a library manager | [AddManagerToDomain](AddManagerToDomain.md), TransferUserDomainManagerRoles to themselves | Administrators | `4030` "Access denied. Only administrators can make themselves a library manager." |
+| Appoint themselves a library manager | [AddManagerToDomain](AddManagerToDomain.md) | Administrators | `4030` "Access denied. Only administrators can make themselves a library manager." |
+| Transfer a user's work to another user | the thirteen Transfer calls | Administrators | `4030` "Access denied. Only administrators can transfer a user's work to another user." |
 | Create, rename, delete, archive or unarchive a library | [CreateDomain](CreateDomain.md), [UpdateDomain](UpdateDomain.md), [DeleteDomain](DeleteDomain.md), [ArchiveDomain](ArchiveDomain.md), [UnarchiveDomain](UnarchiveDomain.md) | Administrators (`IsAdministrator()` in `DomainOperations.cs` and `DomainExtensions.cs`) | `4030` "Only the system administrator can perform this operation" |
 | Read or change library policies | [GetDomainPolicies](GetDomainPolicies.md), SetDomainPolicies | Policy Managers; the library's managers (reading always, changing only when *Allow library managers to edit policies* is on) | `4030`, the role list naming Policy Managers |
 | List a library's members below a given right | GetMembersWithoutAccess | Administrators for any library; the library's managers for it | `4030` "Access denied. Only library managers can perform this operation." |

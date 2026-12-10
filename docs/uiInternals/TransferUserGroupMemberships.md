@@ -48,12 +48,6 @@ Transfers user group memberships from one user to another. The target user is ad
 <root success="true" />
 ```
 
-### Success Response (with warnings)
-
-```xml
-<root success="true" warnings="Administrative role memberships were not transferred: only administrators can transfer them." />
-```
-
 ### Error Response
 
 ```xml
@@ -64,11 +58,7 @@ Transfers user group memberships from one user to another. The target user is ad
 
 ## Required Permissions
 
-**An administrator's work** (the `sysadmin` account or a member of `[Administrators]` as `fromUserName`) can be transferred by administrators only; anyone else is refused with `4030`. Transferring work *to* an administrator is not restricted. See [AdministrativeRoles](../AdministrativeRoles.md).
-
-**User Managers**, and library managers when **both** users are local to libraries they manage.
-
-**The role groups** (`[User Managers]`, `[Audit Managers]`, `[Policy Managers]`, `[R&D Managers]`, `[Administrators]`, `[Search & Category Administrators]`) are moved by administrators only, as only administrators add or remove their members. For anyone else they stay with `fromUserName`, the other memberships still move, and the answer carries the `warnings` attribute above. Otherwise a User Manager could take a role - a Policy Manager's, say - by transferring its holder's memberships to themselves.
+**Administrators only:** the `sysadmin` account and members of `[Administrators]`, for any user, to anyone, themselves included. Anyone else, User Managers and library managers included, is refused with `4030` ("Access denied. Only administrators can transfer a user's work to another user.") before anything moves. Until 9.0.322 User Managers, and library managers for the local users of their library, could transfer too, and so hand another user's work and access to themselves. See [AdministrativeRoles](../AdministrativeRoles.md).
 
 ---
 
@@ -127,8 +117,8 @@ const root = await call('TransferUserGroupMemberships', {
 const warnings = root.getAttribute('warnings');
 ```
 
-An answer carries a `warnings` attribute when role-group memberships were left behind because the caller is not
-an administrator. It is absent when everything moved.
+The role groups (`[User Managers]`, `[Policy Managers]` and the others) move with the rest: only administrators
+transfer, as only administrators give those roles.
 
 This is one of the calls to make before [DeleteUser](../DeleteUser.md): what the account holds does
 not go with it.
@@ -137,7 +127,7 @@ not go with it.
 
 - The `toUserName` is added as a member of each user group where `fromUserName` is a member.
 - Groups where `toUserName` is already a member are skipped without error.
-- Role groups (ids up to 1000) move only when the caller is an administrator; see Required Permissions.
+- Role groups (ids up to 1000) move too; the caller is always an administrator.
 - The response root element is `<root>`, not `<response>`.
 - Typically used as part of a user offboarding process before deleting the source user.
 
@@ -158,7 +148,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
-| `4030` | there is no ticket at all |
+| `4030` | there is no ticket at all, or the caller is not an administrator |
 | `4041` | no user by either name |
 | `4000` | `fromUserName` and `toUserName` name the same account |
 | `HTTP 400` | `fromUserName` or `toUserName` was empty; refused by model binding, so there is no error document |

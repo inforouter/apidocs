@@ -12,7 +12,7 @@ The roles are the values of `enum_IR.AdmistrativeRoles` (`IRBase\IRBaseEnum.cs`)
 | Group id | Group name | Page | In short |
 |---:|---|---|---|
 | `104` | `[Administrators]` | [Administrators](AdministratorsRole.md) | Everything. Passes every role check, plus the actions that are administrators only. |
-| `100` | `[User Managers]` | [User Managers](UserManagersRole.md) | Users, user groups, library membership and managers, user transfers. Sees every library. |
+| `100` | `[User Managers]` | [User Managers](UserManagersRole.md) | Users, user groups, library membership and managers. Sees every library. |
 | `101` | `[Audit Managers]` | [Audit Managers](AuditManagersRole.md) | Audit logs, licence, server, warehouse and server-log status. |
 | `102` | `[Policy Managers]` | [Policy Managers](PolicyManagersRole.md) | Application settings and library policies. Sees every library. |
 | `103` | `[R&D Managers]` | [R&D Managers](RDManagersRole.md) | Retention and disposition schedules, disposition, freezing. |
@@ -22,7 +22,9 @@ The roles are the values of `enum_IR.AdmistrativeRoles` (`IRBase\IRBaseEnum.cs`)
 - The six groups are system groups: they belong to no library and their ids are fixed. Group ids up to
   `IRConstants.LastSystemUserGroupId` (1000) are system groups.
 - **Only Administrators can add or remove members of these groups.** A User Manager cannot make someone a
-  User Manager, and a transfer of group memberships leaves these groups behind unless an administrator runs it.
+  User Manager.
+- **Only Administrators transfer a user's work** (the thirteen `TransferUser...` calls), to anyone, themselves
+  included. User Managers and library managers could until 9.0.322 (security review S13).
 - The `sysadmin` account always counts as an administrator and cannot be removed from `[Administrators]`.
 - Holding several roles combines what they allow.
 
