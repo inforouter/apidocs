@@ -214,6 +214,8 @@ Ask once. While the aggregate `status` is `Queued` or `Processing`, ask again ev
 
 Rows that are `Ready`, `Failed` or `Disabled` are final: asking again with `ForceRefresh=false` returns the same answer. `ForceRefresh=true` produces a `Ready` item again and restarts a `Failed` one.
 
+Once a job has finished, a poll with `ForceRefresh=false` never queues it again. An item the job could not store answers `Ready` with no `<Content>`. That covers a document Connect found no text in, an item about a version older than the published one, a type that matches no infoRouter document type, keywords that were all noise words, a property set that no longer exists, and OCR text the settings say not to keep. Before 9.0.322 such an item read as never asked: each poll queued the same Connect call again, as long as the client kept polling.
+
 ## Required Permissions
 
 The calling user must be able to change the document's properties.

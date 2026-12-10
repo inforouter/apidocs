@@ -232,7 +232,7 @@ each holds what came back.
       <Status>Success</Status>
       <Model>claude-sonnet-4-5</Model>
       <Provider>anthropic</Provider>
-      <Usage PromptTokens="1638" CompletionTokens="300" />
+      <Usage PromptTokens="1638" CompletionTokens="300" ProviderCalls="1" />
       <ReturnedContent>
         <Summary length="655" />
         <Description length="141" />
@@ -254,7 +254,8 @@ each holds what came back.
 | `RequestedBy` / `Priority` | Who the work was queued for, and whether anyone was waiting: `UserRequested` or `Automatic` |
 | `Timing` | Seconds the job waited in the queue, and seconds the call itself took |
 | `Status` | `Success`, `NoText` (Connect read the document and found nothing to work with) or `Failed`, which adds an `<Error>` element |
-| `Usage` | The tokens the call was charged. Absent on `ocr`, `status` and `document-types`, which call no model |
+| `Model` / `Provider` | The AI model and provider that answered. On an `analyze` call that only filled in a named property set, the model of that extraction (since 9.0.322; it was empty before). Empty when no model was called |
+| `Usage` | The tokens the call was charged, and `ProviderCalls`: how many AI model calls Connect made for it (since 9.0.322). `ProviderCalls="0"` is a request that needed none, such as markdown, redacted text or OCR text only, which is why it has no model. Tokens are absent on `ocr`, `status` and `document-types`, which call no model, and on an extraction-only call, whose tokens Connect does not report |
 | `ReturnedContent` | One element per thing produced; absent entirely for a call that produced nothing |
 | `SentText` | At `Full` only: the text Connect was given, or a note that the document file itself was uploaded |
 
