@@ -109,7 +109,7 @@ The `errorCode` values this operation returns, checked against a running server:
 
 | `errorCode` | When |
 |---:|---|
-| `4010` | the ticket is expired or unknown, or there is no ticket at all |
+| `4010` | the ticket is expired or unknown, there is no ticket at all, or the ticket is a guest's (anonymous access): a guest imports nothing, whatever the folder grants (since 9.0.325) |
 | `4041` | no folder at `folderPath` |
 | `4000` | the ZIP is larger than the zip upload size (`ZipUploadMaxSize`); nothing is written or unpacked |
 | `4030` | the caller may add neither documents nor folders there (nothing is unpacked), or a file was refused by the folder rules |
