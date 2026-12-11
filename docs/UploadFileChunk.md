@@ -173,8 +173,11 @@ await call('UploadDocumentWithHandler', {
 [DeleteUploadHandler](DeleteUploadHandler.md).
 
 The answer carries `tryagain`, and on the last chunk `filehexcrc` - the checksum of the whole staged
-file, for a client that wants to check it before committing. `ChunkHEXCRC` is CRC-32 as uppercase hex
-with no padding, computed over the chunk's raw bytes rather than over its base64.
+file, for a client that wants to check it before committing. `ChunkHEXCRC` is CRC-32 in hex, computed
+over the chunk's raw bytes rather than over its base64. The server compares it as a number: upper or lower
+case, with or without leading zeros (`A1B2C3` and `00a1b2c3` are the same). Before 9.0.325 it compared the
+text, so eight padded digits were refused with `tryagain` whenever the CRC began with a zero. `filehexcrc`
+is written in uppercase with no padding.
 
 ## Notes
 

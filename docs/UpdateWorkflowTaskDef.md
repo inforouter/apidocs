@@ -42,10 +42,10 @@ The `taskDefXML` parameter uses the same XML format as `AddFlowTaskDef`. The roo
 | `RequiredAssigneeCount` | integer | No | Controls how the system selects and completes tasks among multiple assignees. Valid values: `0` = All assignees must complete (default), `1` = System picks one assignee automatically, `2` = All are assigned but only one needs to complete. This is a mode, not a count. Any other value (including values above 2) is accepted without error and behaves as `0`. `1` picks the assignee with the fewest open tasks when the step starts; `2` drops the other assignees' unfinished tasks for this task definition as soon as one completes. |
 | `SuperVisorId` | integer | No | User ID of the task supervisor. `0` = no supervisor. |
 | `SupervisorNotificationOnDue` | integer | No | Days relative to the task due date when the task supervisor (`SuperVisorId`) is notified: negative = before due (`-1` = one day before), `0` = at the due date, positive = after. Only sent if `SuperVisorId` > 0. The same notice also goes to the workflow's supervisors (users and group members). A task without its own supervisor sends none. |
-| `Priority` | integer | No | Task priority. Valid values: `0` = No priority (default), `1` = Low, `5` = Normal, `10` = High, `11` = Urgent. |
+| `Priority` | integer | No | Task priority. Valid values: `0` = No priority (default), `1` = Low, `5` = Normal, `10` = High, `11` = Urgent. Any other value is refused (`4000`). |
 | `AllowedStartTimeSpan` | integer | No | Number of hours after assignment in which the assignee must start the task. `0` = no restriction. |
 | `ReminderTimeSpan` | integer | No | Number of hours before the deadline when a reminder is sent to the assignee. `0` = no reminder. Must not exceed `DeadLine`. |
-| `righttype` | integer | No | Document access right level for the assignee. Evaluated at access time and never written to the document's permissions: it raises the assignee's right on the document (not the folder) while their task is started and open, and ends when the task is completed, dropped or reassigned. It does not override an explicit No Access, and Read-only users stay at Read. Valid values: `0` = No access, `1` = List, `2` = Read, `3` = Add, `4` = Add + Read, `5` = Change, `6` = Full control. |
+| `righttype` | integer | No | Document access right level for the assignee. Evaluated at access time and never written to the document's permissions: it raises the assignee's right on the document (not the folder) while their task is started and open, and ends when the task is completed, dropped or reassigned. It does not override an explicit No Access, and Read-only users stay at Read. Valid values: `0` = No access, `1` = List, `2` = Read, `3` = Add, `4` = Add + Read, `5` = Change, `6` = Full control. Any other value is refused (`4000`). |
 | `OnCompleteNotice` | string | No | When true, sends ON_TASKCOMPLETED to the task's assigner (for workflow tasks, the user who submitted the document) and the workflow submitter, and adds the assigner to the workflow's approved/rejected/finished notices. Case-insensitive `true`/`false` (default `false`). |
 
 ### Child elements
@@ -276,6 +276,6 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown |
-| `4000` | no definition by that name, no task definition by that id, `DeadLine` is 0, or `taskDefXML` is not well formed |
+| `4000` | no definition by that name, no task definition by that id, `DeadLine` is 0 or negative, `Priority` or `righttype` is not one of the listed values, or `taskDefXML` is not well formed |
 | `4030` | the caller may not manage workflows in that library |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

@@ -136,6 +136,8 @@ settingsXml=%3CAuthenticationAndPasswordPolicy%3E...%3C%2FAuthenticationAndPassw
 | `OnClassifySeconds` | int | Seconds within which the password must have been presented for classifying. Default 180; kept between 15 and 900 |
 | `OnReviewTaskSeconds` | int | Seconds within which the password must have been presented for a task approval decision. Default 60; kept between 15 and 900 |
 
+A `...Seconds` element left out keeps the time stored for it (before 9.0.325 it was reset to the default).
+
 The switches are enforced by the server: an action that is switched on is refused with error code `4031` unless the caller presented their password within its seconds. See [Actions that ask for the password again](../rules/password-re-prompt.md). A seconds element that is left out is set to its default.
 
 ## Usage Guidelines
