@@ -50,10 +50,10 @@ already open elsewhere.
 A WebDAV session and an Office edit session are made from another session without a password. They never count
 as having presented one, so the actions above are refused for them while the policy is on.
 
-**WebDAV follows the same rule for deleting.** With `OnDelete` on, a WebDAV `DELETE`, and a `COPY` or `MOVE`
-that removes a folder (or a document replaced by a folder) at the destination, answers `403` unless the session
-presented its password within the seconds. A document saved over another through WebDAV becomes a new version
-and is not a delete.
+**WebDAV does not ask the policy for deleting**, as in 8.7. A WebDAV `DELETE`, and a `COPY` or `MOVE` that
+removes what is at the destination, are carried out whatever `OnDelete` says: a mapped drive or an editor has no
+way to ask for the password, so with the policy on every WebDAV delete was refused (9.0.316 to 9.0.324). The web
+services still ask it.
 
 ## What a client does
 
