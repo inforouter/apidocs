@@ -440,7 +440,7 @@ attribute table and suggested captions.
 
 Any authenticated user may call this API. Read-only users may also use it.
 
-Results are always limited to libraries the user can view. Whether each hit is also checked against the item's own permissions depends on the server setting `Search:CheckSecurityOnSearch`, which is **off** by default. With it off, a hit in a library the user belongs to is returned even when the item's permissions would deny reading it; opening the item still fails. With it on, every hit is checked for **Read** (documents) or **List** (folders) permission before it is returned.
+Results are always limited to libraries the user can view. Whether each hit is also checked against the item's own permissions depends on the server setting `Search:CheckSecurityOnSearch`, which is **off** by default. With it off, a hit in a library the user belongs to is returned even when the item's permissions would deny reading it; opening the item still fails. With it on, every hit is checked for **Read** (documents) or **List** (folders) permission before it is returned. Up to 1000 hits they are all checked when the search runs, and `count` is the number of rows the pages hold. Above 1000 they are checked page by page, `count` is the most the pages can hold, and the `to` of the last page is the exact number (9.0).
 
 ---
 

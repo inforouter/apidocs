@@ -47,7 +47,7 @@ The initial response returns a result count and session information, **not** the
 | Attribute | Description |
 |-----------|-------------|
 | `success` | `"true"` if the search executed successfully. |
-| `count` | Total number of matching items found. |
+| `count` | Total number of matching items found. With `Search:CheckSecurityOnSearch` on, the items the caller may see, up to 1000 hits; above that, the most the pages can hold (see [Search](Search.md)). |
 | `ranksorted` | `"true"` if results are sorted by relevance rank (full-text search); `"false"` for field-sorted results. |
 | `searchId` | The id of the listing just prepared. Pass it to [GetNextSearchPage2](GetNextSearchPage2.md) and [GetPreviousSearchPage2](GetPreviousSearchPage2.md) to page this listing even after other searches have been started on the same ticket. |
 

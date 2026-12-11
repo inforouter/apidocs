@@ -135,6 +135,7 @@ it is regenerated on next use.
 - Thumbnails created before 9.0 were 50 pixel GIF images. They were deleted by the 9.0 upgrade and are regenerated as JPEG on the first request, so the first call for a given document may be slower than usual.
 - There is no flag on `GetDocument` that says whether a thumbnail exists; call this API and treat an empty body as "none".
 - No thumbnail is made of an image over 150 million pixels, or of a PNG, GIF or BMP over 50 million pixels; the call answers as it does for any other failure (9.0).
+- A thumbnail that cannot be made (the content is not an image that can be read) is not tried again at every call: the document answers as one with no thumbnail until a new version is published or a thumbnail is uploaded (9.0).
 - To upload or replace a thumbnail, use `UpdateDocumentThumbnail`.
 - To delete a thumbnail, use `DeleteDocumentThumbnail`.
 
