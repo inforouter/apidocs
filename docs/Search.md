@@ -231,6 +231,10 @@ property set name, with one child element per field to filter on:
 A document matches only if it meets **every** field condition (they are combined with AND). Field names
 are not case sensitive. A field of the set that has no child element puts no condition on the search.
 
+When an item has several rows of the set, one row must meet all the conditions. The item is returned and
+counted once, however many of its rows match. In a sort by a field of the set it takes the place of its
+lowest matching value in ascending order, of its highest in descending order.
+
 #### Operators by field type
 
 | Field type | `OPERATOR` | `VALUE` | Matches |
