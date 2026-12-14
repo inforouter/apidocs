@@ -73,6 +73,7 @@ Each operation keeps its own permission check. The public web API is documented 
 - [GetFolderAccessListCatalog](GetFolderAccessListCatalog.md) - Lists the subfolders and documents under a folder that hold an access list of their own, each with counts of what inherits from it
 - [GetLibrariesForAdministration](GetLibrariesForAdministration.md) - Returns the domains/libraries the calling user may administer, whether or not they belong to them
 - [GetMembersWithoutAccess](GetMembersWithoutAccess.md) - Returns the members of a domain/library whose right on the library is below a minimum
+- [GetPropertySetUsage](GetPropertySetUsage.md) - Counts the documents, folders and users with a property set, or with a value in one of its fields, before it is deleted
 
 ## WebDAV sessions
 
