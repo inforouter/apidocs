@@ -92,7 +92,8 @@ its owner, the managers of its library, and users with CHANGE or Full Control on
 |---|---|---|---|
 | List and read schedules | [GetRandDSchedules](GetRandDSchedules.md), [GetRandDScheduleInfo](GetRandDScheduleInfo.md) | anyone signed in | Only `IsAuthenticatedUser()` (`RetentionServices`); anonymous is `4010`. No role. |
 | List source authorities | [GetRetentionSourceAuthorities](GetRetentionSourceAuthorities.md) | anyone signed in | Same. |
-| Read an item's schedule, freeze log, applied-schedule log | [GetDocumentRandDSchedule](GetDocumentRandDSchedule.md), [GetFolderRandDSchedule](GetFolderRandDSchedule.md), [GetRdFreezeLogs](GetRdFreezeLogs.md), [GetAppliedRDScheduleLogs](GetAppliedRDScheduleLogs.md) | anyone who can reach the item | Only the path lookup (library membership or anonymous library); no right on the item is asked. |
+| Read an item's schedule | [GetDocumentRandDSchedule](GetDocumentRandDSchedule.md), [GetFolderRandDSchedule](GetFolderRandDSchedule.md) | anyone who can reach the item | Only the path lookup (library membership or anonymous library); no right on the item is asked. |
+| Read an item's freeze log, applied-schedule log | [GetRdFreezeLogs](GetRdFreezeLogs.md), [GetAppliedRDScheduleLogs](GetAppliedRDScheduleLogs.md) | anyone with the Read right on the item, Audit Managers, managers of its library | The item must be in a library the caller can reach. The role stands in for the Read right. |
 
 ## What the role cannot do
 

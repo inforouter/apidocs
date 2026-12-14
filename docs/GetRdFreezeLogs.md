@@ -54,7 +54,13 @@ Returns an empty `<root success="true" />` if no log entries exist.
 
 ## Required Permissions
 
-The caller must have read access to the document or folder.
+One of these:
+
+- the **Read** right on the document or folder;
+- membership of **[Audit Managers]**, or being a manager of the item's library;
+- membership of **[R&D Managers]**.
+
+The item must be in a library the caller can reach; otherwise the answer is `4041`. A caller who reaches it but has none of the above gets `4030`. Up to 9.0.325 reaching the library was enough.
 
 ## Example
 
