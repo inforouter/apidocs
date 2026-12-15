@@ -133,6 +133,7 @@ An empty `DomainName` deletes a global group. Deleting a group that is not there
 - Pass empty `DomainName` or null for global groups.
 - `DomainName` is required to delete a *local* group. Group names are only unique within a library, so a name passed without a library name is resolved as a global group; if no global group has that name the call returns "User group not found" even when a local group of that name exists.
 - Members of the group are not deleted -" only the group itself is removed.
+- The built-in groups (ids up to 1000) and the global group **AuthenticatedUsers** cannot be deleted: `4000`. See [AuthenticatedUsers](rules/authenticated-users.md).
 
 ---
 
@@ -153,4 +154,5 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4030` | the caller may not manage groups - including a caller with no ticket at all |
 | `4041` | no group by that name in that library |
+| `4000` | the group is a built-in group or AuthenticatedUsers (AuthenticatedUsers since 9.0.327) |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

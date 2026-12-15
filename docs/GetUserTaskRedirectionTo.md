@@ -71,7 +71,8 @@ The `<TaskRedirection>` element describes the **destination** user (the person t
 
 The caller must be allowed to see the user, as for [GetUser](GetUser.md): the user themselves, administrators,
 User Managers, the managers of the user's library, and co-workers (members of a library the caller is also a
-member of). Anyone else is refused with `4030`.
+member of, not counting membership through the [AuthenticatedUsers](rules/authenticated-users.md) group). Anyone
+else is refused with `4030`.
 
 ## Example
 

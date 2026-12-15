@@ -76,7 +76,7 @@ When the user manages no domains the `<domains>` element is empty:
 ## Required Permissions
 
 - Any authenticated user may retrieve their **own** managed domains (omit `userName` or pass their own username).
-- Retrieving **another user's** managed domains is allowed to whoever may look that user up (see [AdministrativeRoles](AdministrativeRoles.md)): administrators, members of `[User Managers]`, the managers of the user's library, and the user's co-workers - members of a library the caller also belongs to. Anyone else receives `4030`. Up to 9.0 only an administrator could ask about another user, so a User Manager could not see who manages what.
+- Retrieving **another user's** managed domains is allowed to whoever may look that user up (see [AdministrativeRoles](AdministrativeRoles.md)): administrators, members of `[User Managers]`, the managers of the user's library, and the user's co-workers - members of a library the caller also belongs to, not counting membership through the [AuthenticatedUsers](rules/authenticated-users.md) group. Anyone else receives `4030`. Up to 9.0 only an administrator could ask about another user, so a User Manager could not see who manages what.
 
 ## Example Requests
 

@@ -49,7 +49,8 @@ administrator's-account message above.
 Every call that takes a user name first looks the user up. With the security check on
 (`UserOperations.GetUserObjectAsync`, `checkSecurity` true), the caller may see the user when they are the user,
 an administrator, a User Manager, a manager of the user's home library (local users only), or a co-worker
-(`IsCoWorkerAsync`: a member of a library the caller is also a member of); otherwise `4030`, "Access denied. You
+(`IsCoWorkerAsync`: a member of a library the caller is also a member of, membership through the
+[AuthenticatedUsers](rules/authenticated-users.md) group not counted); otherwise `4030`, "Access denied. You
 need to be a coworker, administrator, library manager, or user manager to access this information." An unknown
 name answers `4041` to a caller who may list users (`ListUsers` with no library: administrators and User
 Managers) and `4030` to anyone else. Calls that look the user up without the check (`checkSecurity` false)

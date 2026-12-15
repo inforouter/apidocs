@@ -78,6 +78,7 @@ authenticationTicket=abc123&startingRowNumber=1&numberOfRow=25&userStatusFilter=
 ## Notes
 
 - **What "belongs to a library" means.** The user is a member of a library, or is in a user group that is a member of one. This is the rule the server uses to decide whether a user is a library member.
+- **AuthenticatedUsers does not count.** A library opened to the AuthenticatedUsers group, which holds every global user, is not one the user belongs to for this filter. Since 9.0.327; see [AuthenticatedUsers](rules/authenticated-users.md).
 - **The built-in roles do not count.** Being in `[Administrators]` or another bracketed role group is not library membership; the system administrator account is listed if it is a member of no library.
 - **Being a local user does not count by itself.** A user created in a library is listed if that library has not also been given the user as a member.
 - **The other filters apply too.** `userStatusFilter=1` with `onlyUsersInNoLibrary=true` returns the enabled users who belong to nothing.

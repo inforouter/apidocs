@@ -146,6 +146,7 @@ library. A new library has no local users while already having its creator as a 
 - Always returns results in default sort order with full user detail mode.
 - For sort and detail-mode control, use `GetDomainUsers1`.
 - `GetDomainMembers` returns users and groups separately; `GetDomainUsers` flattens groups and returns only individual users.
+- **AuthenticatedUsers is not flattened.** A user who is a member only through the AuthenticatedUsers group is not listed: the group holds every global user, so a library opened to it would list everyone. `GetDomainMembers` shows the group itself. Since 9.0.327; see [AuthenticatedUsers](rules/authenticated-users.md).
 - Large domains may return a significant number of users -" consider using `GetDomainUsers1` with `detailMode=false` for performance-sensitive scenarios.
 
 ---

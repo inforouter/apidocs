@@ -15,7 +15,7 @@ its page changes in the same commit, and the page says since which version.
 | **Tasks and workflows** | [Who may change a task's due date](tasks-due-date.md). To come: completing tasks, supervisors, task redirections, disposition tasks. |
 | **Documents** | [Documents made from forms and templates](documents-from-forms.md). [What happens to a deleted document or folder](recycle-bin.md): the recycle bins, emptying, searching the system recycle bin, restoring, the purge queue and disposal. To come: versions and publishing requirements, checkout and check-in, what Copy and Move carry, classification. |
 | **WebDAV** | [How WebDAV maps onto documents](webdav.md): locks are checkouts, a MOVE onto a document is a new version, ETags, how Office saves. |
-| **Libraries** | [Which libraries a caller can reach](libraries-reach.md), membership and deletion. [A library made from a model library](library-from-template.md). |
+| **Libraries** | [Which libraries a caller can reach](libraries-reach.md), membership and deletion. [A library made from a model library](library-from-template.md). [The AuthenticatedUsers group](authenticated-users.md): every signed-in user, Form Templates. |
 | **Retention and disposition** | [Who may change retention and disposition](retention-who-may.md): schedules, freeze, cut-off dates, the role's reach, transfer to an agency. |
 | **Audit logs** | [Which logs exist, and who reads each](audit-logs-who-reads.md). |
 | **Connect** | [Values Connect extracted, and whether somebody reviewed them](connect-review-state.md). |

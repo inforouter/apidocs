@@ -137,6 +137,7 @@ own library memberships.
 ## Notes
 
 - Returns users from all domains/libraries where the calling user is a member.
+- **Membership through AuthenticatedUsers does not count**, for the caller or for the other user: that group holds every global user, so a library opened to it would make everyone a co-worker of everyone. Since 9.0.327; see [AuthenticatedUsers](rules/authenticated-users.md).
 - Results are sorted by first name then last name, ascending.
 - Each `<User>` element includes a child `<Preferences>` element with notification and display settings.
 - For a version with configurable sort order and detail mode, use `GetCoWorkers1`.

@@ -128,6 +128,7 @@ not go with it.
 - The `toUserName` is added as a member of each user group where `fromUserName` is a member.
 - Groups where `toUserName` is already a member are skipped without error.
 - Role groups (ids up to 1000) move too; the caller is always an administrator.
+- The **AuthenticatedUsers** group does not move: infoRouter keeps its members, every global user, so `fromUserName` stays in it and `toUserName` is in it already if a global user. Since 9.0.327; see [AuthenticatedUsers](../rules/authenticated-users.md).
 - The response root element is `<root>`, not `<response>`.
 - Typically used as part of a user offboarding process before deleting the source user.
 

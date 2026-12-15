@@ -139,6 +139,7 @@ await call('AddUsergroupMember', {
 - For global groups, pass an empty string for `DomainName`.
 - The `UserName` parameter also accepts a short ID reference in the format `ID:userid` (e.g., `ID:123`).
 - If the user is already a member of the group, an error is returned.
+- The members of **AuthenticatedUsers** are kept by infoRouter: every global user, and nobody else. Adding one by hand is refused with `4000`. See [AuthenticatedUsers](rules/authenticated-users.md).
 
 ---
 
@@ -159,4 +160,5 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4030` | the caller may not manage groups - including a caller with no ticket at all |
 | `4041` | no group by that name in that library, or no user by that name |
+| `4000` | the group is AuthenticatedUsers, whose members infoRouter keeps (since 9.0.327) |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

@@ -61,6 +61,10 @@ be a member of any library; a **local group** belongs to one library, is managed
 dropped from access lists when they are copied into another library. `ShowMembers` false hides a group's
 membership from everyone who may not administer the group. Groups with ids up to 1000 are built in.
 
+**AuthenticatedUsers.** The global group the server keeps with every global user in it (since 9.0.327): a right
+given to it is given to everyone who signs in, and not to guests. Its members are not changed by hand, and member
+lists and co-workers do not expand it. See [the AuthenticatedUsers group](authenticated-users.md).
+
 **Member.** A user, or a global group, on a library's member list. Membership is what makes a library reachable;
 a library must always keep at least one member.
 

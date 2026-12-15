@@ -53,6 +53,11 @@ Add a question here whenever one is asked and answered; a question with no page 
 - What does a library made from a template copy, and what not? → [A library made from a model library](library-from-template.md#what-comes-across)
 - Why are the access lists of a copied library rewritten? → [A library made from a model library, access lists](library-from-template.md#access-lists)
 - Why does DeleteDomain say the library contains documents? → [Which libraries a caller can reach, deleting](libraries-reach.md#deleting-a-library)
+- How do I open a library to every signed-in user but not to guests? → [The AuthenticatedUsers group](authenticated-users.md)
+- Why can no member be added to or removed from AuthenticatedUsers? → [The AuthenticatedUsers group](authenticated-users.md#what-can-and-cannot-be-done-with-it)
+- Is a library's local user in AuthenticatedUsers? → [The AuthenticatedUsers group, who is a member](authenticated-users.md#who-is-a-member)
+- Can users read Form Templates when anonymous access is off? → [The AuthenticatedUsers group, Form Templates](authenticated-users.md#form-templates)
+- Why does GetDomainUsers not list everyone in a library opened to AuthenticatedUsers? → [The AuthenticatedUsers group, member lists](authenticated-users.md#member-lists-show-the-group-not-its-users)
 
 ## Retention and disposition
 

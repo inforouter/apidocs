@@ -101,6 +101,7 @@ nav:
       - How WebDAV maps onto documents: rules/webdav.md
     - Libraries:
       - A library made from a model library: rules/library-from-template.md
+      - "The AuthenticatedUsers group: every signed-in user": rules/authenticated-users.md
     - Retention and disposition:
       - Who may change retention and disposition: rules/retention-who-may.md
     - Audit logs:

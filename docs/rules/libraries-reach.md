@@ -36,6 +36,8 @@ open it by name.
   themselves.
 - A **local user** belongs to one library and is managed by its managers; a global user belongs to none and is
   managed by User Managers.
+- To make a library reachable by **every global user**, make the [AuthenticatedUsers](authenticated-users.md)
+  group a member: the server keeps every global user in it. Form Templates has it from 9.0.327.
 - Adding and removing members and managers: administrators, User Managers, and the library's managers for the
   users local to it. Members of the administrative role groups are changed by administrators only.
 

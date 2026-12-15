@@ -165,6 +165,7 @@ const root = await call('GetDomainUsers1', {
 ## Notes
 
 - Includes both directly-added users and users who are domain members through group memberships (local or global).
+- **AuthenticatedUsers is not flattened.** A user who is a member only through the AuthenticatedUsers group is not listed: the group holds every global user, so a library opened to it would list everyone. `GetDomainMembers` shows the group itself. Since 9.0.327; see [AuthenticatedUsers](rules/authenticated-users.md).
 - Use `detailMode=false` for faster response when only names or IDs are needed.
 - `sortBy=0` uses the system default sort (typically by name).
 - This is the enhanced version of `GetDomainUsers`, which always uses default sort and full detail mode.

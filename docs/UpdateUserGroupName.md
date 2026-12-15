@@ -127,6 +127,7 @@ await call('UpdateUserGroupName', {
 - This method only renames the group. The member visibility (`public`/`showMembers`) setting is not changed.
 - To rename the group and also update the member visibility setting, use `UpdateUserGroupName1`.
 - Pass empty `DomainName` or null for global groups.
+- The built-in groups (ids up to 1000) and the global group **AuthenticatedUsers** cannot be renamed: `4000`. See [AuthenticatedUsers](rules/authenticated-users.md).
 
 ---
 
@@ -147,4 +148,5 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4030` | the caller may not manage groups - including a caller with no ticket at all |
 | `4041` | no group by that name in that library |
 | `4090` | the new name is already another group's |
+| `4000` | the group is a built-in group or AuthenticatedUsers (AuthenticatedUsers since 9.0.327) |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

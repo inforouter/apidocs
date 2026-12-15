@@ -180,6 +180,7 @@ const root = await call('GetCoWorkers1', {
 ## Notes
 
 - Returns users from all domains/libraries where the calling user is a member.
+- **Membership through AuthenticatedUsers does not count**, for the caller or for the other user: that group holds every global user, so a library opened to it would make everyone a co-worker of everyone. Since 9.0.327; see [AuthenticatedUsers](rules/authenticated-users.md).
 - When `detailMode=false`, the response excludes Domain, LastLogonDate, LastPasswordChangeDate, AuthenticationAuthority, ReadOnlyUser, and the `<Preferences>` child element.
 - For the simple version with no configuration, use `GetCoWorkers` (which always returns full detail sorted by first name + last name ascending).
 

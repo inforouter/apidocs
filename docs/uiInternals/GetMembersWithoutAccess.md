@@ -101,6 +101,7 @@ authenticationTicket=abc123&domainName=Finance&minimumRight=2
 - **How the right is worked out.** It is the rule every permission check uses: the member's own entry if there is one; otherwise the entries of the groups the member is in, where one group with No Access means no access and otherwise the highest wins; otherwise the Library Members entry. A group counts when it belongs to the library or is a member of it.
 - **The library's own access list only.** The right is read from the access list of the library's root folder. A folder further down can have a list of its own that gives a member more, or less; those are not looked at.
 - **Not the whole of what a user may do.** The owner of a folder or document, and the library's managers, are let in by library policy; `IsManager` marks the managers. Read-only users never get more than Read whatever the list gives them.
+- **Not every user through AuthenticatedUsers.** The members are the library's users as [GetDomainUsers](../GetDomainUsers.md) lists them, so the users who are members only through the AuthenticatedUsers group are not listed one by one. Since 9.0.327; see [AuthenticatedUsers](../rules/authenticated-users.md).
 - **Cost.** The access list, the groups in it and their members are read once per library, not once per member.
 
 ## Related APIs

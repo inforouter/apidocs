@@ -172,6 +172,7 @@ The new user starts enabled. `GetUser` reports `Enabled="TRUE"` and `ReadOnlyUse
 - The response includes the new user's numeric `id` attribute, which can be used to reference the user in subsequent API calls.
 - Do not provide a `Password` for users authenticated by external systems (LDAP, OAuth, Windows domain). Their password is managed by the external authority.
 - If `DomainName` is specified, the user is automatically added as a member of that domain upon creation.
+- A global user (no `DomainName`) is put in the **AuthenticatedUsers** group when created, in the same transaction; a local user is not. Since 9.0.327; see [AuthenticatedUsers](rules/authenticated-users.md).
 - Use `ChangeUserType` to change a user's type (author/read-only) after creation.
 - Use `ChangeUserStatus` to disable or re-enable a user after creation.
 

@@ -150,6 +150,7 @@ await call('UpdateUserGroupName1', {
 - The `showMembers` parameter corresponds to the `public` attribute in user group responses: `true` maps to `public="True"`.
 - To rename the group without changing the member visibility setting, use `UpdateUserGroupName`.
 - Pass empty `DomainName` or null for global groups.
+- The built-in groups (ids up to 1000) cannot be changed here: `4000`. The global group **AuthenticatedUsers** keeps its name (a new name is refused with `4000`), but whether its members are shown can change: pass its own name as `NewGroupName`. See [AuthenticatedUsers](rules/authenticated-users.md).
 
 ---
 
@@ -170,4 +171,5 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4030` | the caller may not manage groups - including a caller with no ticket at all |
 | `4041` | no group by that name in that library |
 | `4090` | the new name is already another group's |
+| `4000` | the group is a built-in group, or it is AuthenticatedUsers and `NewGroupName` is a different name (since 9.0.327) |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
