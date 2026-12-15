@@ -107,6 +107,8 @@ Send `true` on the call that starts the work, and poll with `false`. Every call 
 
 It does **not** override the rule that a summary or description **a person wrote** is never replaced by generated content. That rule is enforced where the answer is written, so a request with `ForceRefresh=true` on a document whose summary was written by hand will spend the AI call and then decline to overwrite. If you want the generated content back, remove the hand-written content first.
 
+An abstract is stored only when Connect wrote it. The one the content index or the e-mail parser writes, the first 512 characters of the document, does not count as stored: `IncludeAbstract` asks Connect for its own and replaces it, also on an abstract written before 9.0. Without Connect that abstract stays as it is.
+
 `IncludeExtractData` reads what the named property set already holds on the document first, and answers `Ready` with it when there is anything there — so a client polling for the result of an extraction is answered from the document rather than charged for another call. `ForceRefresh=true` reads the document again; the write rules above still apply, so a field somebody answered keeps their answer.
 
 ## Response
@@ -198,7 +200,7 @@ The server works out the cheapest set of calls that answers what you asked for. 
 4. **Offline documents** - an error; the content is temporarily inaccessible.
 5. **Permission** - the caller must be able to change the document's properties. The answers are written onto the document, so this is a write however it looks from the caller's side.
 6. **Connect not configured, or not licensed** (the licence does not include it, or the maintenance contract has ended) - every requested row comes back `Disabled`, and `error` says which.
-7. **Already stored** - anything present is returned as `Ready` and is not produced again, unless `ForceRefresh=true`.
+7. **Already stored** - anything present is returned as `Ready` and is not produced again, unless `ForceRefresh=true`. An abstract counts only when Connect wrote it: the one the content index or the e-mail parser wrote (the first 512 characters of the document) is replaced by Connect's.
 8. **Plan** - what is left is turned into the fewest AI calls that answer it, dropping anything switched off, unimplemented, or asking to read a file type Connect cannot read. Those come back `Disabled`.
 9. **Queue** - the planned work is queued at user priority, carrying `ScrubPii`, `MaxKeywordCount` and the property set name so the worker makes the call you asked for. A job already there has its state reported instead, and a job queued automatically is moved to the front because somebody is now waiting for it. A later request replaces the options of a job that has not started; one already running keeps the options it started with.
 

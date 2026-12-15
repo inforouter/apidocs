@@ -74,8 +74,10 @@ The element carries the author, in the same three attributes
 | `AppliedBy` | Their display name. |
 | `DateApplied` | When the abstract was written, in universal format. |
 
-An abstract is always produced by the server - from the email parser or the content index, never
-typed - so in practice this is the system account. It is read from the stored row rather than
+An abstract is always produced by the server, never typed: by the e-mail parser or the content index (the
+first 512 characters of the document), or by infoRouter Connect, which replaces theirs when it is asked for one
+(for instance by the folder's AI preferences, see [SetFolderAIPreferences](SetFolderAIPreferences.md)). `AppliedById` is the system
+account (3) either way; `AppliedBy` says which: Connect's abstract carries Connect's name. It is read from the stored row rather than
 assumed, which is why **all three are absent** on an abstract written before the author was
 recorded, and on a `-` where there is none.
 
