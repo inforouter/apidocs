@@ -97,7 +97,6 @@ A document saved from a form template stays bound to it: submitting the form aga
 - [EditFilledForm](EditFilledForm.md) no longer applies to it (`4000`, not a filled form).
 - A document with dynamic content is no longer rendered on every download; it keeps the content it was saved with.
 - It cannot be re-attached. Detaching needs no right beyond the save itself.
-- As an ordinary document, it is subject to the library's maximum document size on later versions, from which form documents are exempt.
 
 ### Filling a PDF or Word template directly
 
