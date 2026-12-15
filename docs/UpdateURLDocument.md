@@ -106,17 +106,16 @@ await call('UpdateURLDocument', {
 });
 ```
 
-Pointing this at an HTML document is refused `4000`, with a message about parsing XML content - the
-document is read as a link file and is not one. Use [UpdateHtmlDocument](UpdateHtmlDocument.md) for
-those. The two disagree about how to report the mismatch: this one refuses properly, the other lets an
-exception out.
+Pointing this at any document that is not a link (`.url`) is refused `4000` ("Only URL documents have
+a target URL attribute") before it is checked out. Use [UpdateHtmlDocument](UpdateHtmlDocument.md) for
+HTML documents.
 
 As with [CreateURL](CreateURL.md), the address is not checked - anything non-empty is stored as
 written.
 
 ## Notes
 
-- The document at `documentPath` must be a URL shortcut (`.url` extension). Passing a regular document path will result in an error from `PublishAsync` since the document has no binary content to update.
+- The document at `documentPath` must be a URL shortcut (`.url` extension). Any other document is refused `4000` and left as it was.
 - To create a new URL shortcut document use `CreateURL`.
 - The `address` field is stored in the document's MetaTag and is not validated as a URL — any non-empty string is accepted.
 

@@ -427,6 +427,9 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4030` | the caller may not create documents there, or (a new document) cannot read the template at `templatePath` or the document that form renders with |
 | `5000` | a new document: the form's PDF or Word template could not be filled |
 | `4000` | a new version: the form's PDF or Word template could not be filled |
+| `4000` | a new version: the document at `path` is not a filled form - an ordinary document, or one detached from its template. Nothing is checked out or saved |
+| `4041` | a new version: the document's form template, or the document that form renders with, is gone. Nothing is saved; a checkout this call made is undone |
+| `4230` | a new version: the document's form template is offline |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
 
 | Error | Description |
