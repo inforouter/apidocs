@@ -707,7 +707,7 @@ the parser does not recognise.
 - The `SUBSCRIPTIONSOF`, `FAVORITESOF`, and `DOWNLOADQUEOF` criteria require the `VALUE` attribute to be a valid infoRouter username; an error is returned if the user is not found.
 - `SUBSCRIPTIONSOF`, `FAVORITESOF`, `DOWNLOADQUEOF` and `VIEWCRITERIA` with `USERNAME` read another user's activity, so for a user other than the caller they need the right the dedicated calls need (GetSubscribedDocumentsByUser, GetFavoriteDocumentsOfUser, GetUserViewLog): an administrator, a User Manager, or a manager of that user's library. A co-worker is refused with `4030`. Naming yourself always works.
 
-- The `RECENTDOCUMENTS` criterion returns recent documents for the currently authenticated user only; no `VALUE` attribute is required.
+- The `RECENTDOCUMENTS` criterion returns recent documents for the currently authenticated user only; no `VALUE` attribute is required. With no `SortBy` they are sorted by view date, latest first. That sort, and `SortBy=VIEW`, use the caller's own last view of each document, so another user's views do not change the order.
 
 - Property set field names are case-insensitive. A property set name that does not exist is refused with `4041`.
 
