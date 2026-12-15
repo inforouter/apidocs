@@ -53,9 +53,9 @@ All `NAME` values are case-insensitive. If `VALUE` is omitted the element's inne
 
 | Key | Type | Description |
 |-----|------|-------------|
-| `TEXTONLYCONTENT` | string | Plain-text content for full-text indexing (useful for image-only documents). |
+| `TEXTONLYCONTENT` | string | Plain-text content for full-text indexing (useful for image-only documents). Stored for the version this upload creates, the first or a new one; a new version uploaded without it has no text of its own. |
 | `DESCRIPTION` | string | Document description. Maximum 4000 characters; a longer value is refused with `4000`. |
-| `KEYWORDS` | string | Comma-separated keywords. A keyword may be a phrase ("acceptance letter"); spaces do not separate keywords. Each keyword takes 128 characters; a longer one is refused with `4000`. |
+| `KEYWORDS` | string | Comma-separated keywords. A keyword may be a phrase ("acceptance letter"); spaces do not separate keywords. Each keyword takes 128 characters; a longer one is refused with `4000`. On a new version of an existing document they replace the document's user keywords (generated keywords are kept); left out, the keywords stay as they are. |
 | `VERSIONCOMMENT` | string | Version comment recorded in version history. |
 | `CHECKOUT` | bool (`true`/`false`) | Lock document immediately after upload. |
 | `PUBLISHOPTION` | enum | Publishing behavior: `ServerDefault`, `Publish`, `DontPublish`. |

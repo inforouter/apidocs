@@ -281,6 +281,7 @@ authenticationTicket=3f2504e0-4f89-11d3-9a0c-0305e82c3301
 ## Notes
 
 - In `xmlParameters`, `DESCRIPTION` takes 4000 characters and each keyword in `KEYWORDS` takes 128; a longer value is refused with `4000`.
+- On a new version of an existing document, `TEXTONLYCONTENT` is stored for that version and `KEYWORDS` replaces the document's user keywords (generated keywords are kept). Left out, the new version has no text of its own and the keywords stay as they are.
 - Passing an empty string for `xmlParameters` uses server defaults.
 - This is the recommended approach for large file uploads requiring full metadata control.
 - See `UploadDocument4` for the complete XML parameter reference.
