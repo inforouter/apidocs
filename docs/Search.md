@@ -186,7 +186,7 @@ The `DATECRITERIA` element requires a `SUBTYPE` attribute to specify which date 
 | `REGISTERDATE` | Date the document was registered/added to the system |
 | `CREATED` | Document creation date |
 | `MODIFIED` | Last modification date |
-| `CREATED OR MODIFIED` | Either the creation or modification date |
+| `CREATED OR MODIFIED` | Created or last modified in the range: with both bounds (`BETWEEN`), one of the two dates must fall inside it; with one bound, either date on that side of it |
 | `COMPLETED ON` | Workflow completion date |
 | `DECLASSIFY ON` | Scheduled declassification date |
 | `DOWNGRADE ON` | Scheduled downgrade date |
