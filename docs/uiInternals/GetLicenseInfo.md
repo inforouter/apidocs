@@ -59,7 +59,7 @@ Retrieves the application license information including company details, license
     <Workflow>true</Workflow>
     <ComplianceModule>true</ComplianceModule>
     <IRConnect>true</IRConnect>
-    <LegacyCustomer>false</LegacyCustomer>
+    <Legacy>false</Legacy>
     <TrialCopy>false</TrialCopy>
     <ExpirationDate>2027-12-31T00:00:00</ExpirationDate>
     <SubscriptionStartDate>2025-01-01T00:00:00</SubscriptionStartDate>
@@ -96,10 +96,10 @@ Retrieves the application license information including company details, license
 | `MaxDocumentCount` | integer | Maximum number of documents allowed (0 = unlimited) |
 | `MaxLibraryCount` | integer | Maximum number of libraries allowed (0 = unlimited) |
 | `AnonymousAccess` | boolean | Whether anonymous (guest) access is licensed |
-| `Workflow` | boolean | Whether the license carries the workflow features. This is the license's flag alone: unless `LegacyCustomer` is true, workflow also stops the day after `SubscriptionEndDate` (no grace period). Whether it is usable now is `WorkflowIsOn` in [ServerInfo](../ServerInfo.md). |
-| `ComplianceModule` | boolean | Whether the license carries the Compliance module: its signed `ComplianceModule` option. This is the license's flag alone: unless `LegacyCustomer` is true, the module also stops the day after `SubscriptionEndDate` (no grace period). Whether it is usable now is `ComplianceModuleIsOn` in [ServerInfo](../ServerInfo.md). |
+| `Workflow` | boolean | Whether the license carries the workflow features. This is the license's flag alone: unless `Legacy` is true, workflow also stops the day after `SubscriptionEndDate` (no grace period). Whether it is usable now is `WorkflowIsOn` in [ServerInfo](../ServerInfo.md). |
+| `ComplianceModule` | boolean | Whether the license carries the Compliance module: its signed `ComplianceModule` option. This is the license's flag alone: unless `Legacy` is true, the module also stops the day after `SubscriptionEndDate` (no grace period). Whether it is usable now is `ComplianceModuleIsOn` in [ServerInfo](../ServerInfo.md). |
 | `IRConnect` | boolean | Whether the licence allows infoRouter Connect (AI): its signed `IRConnect` option. This is the licence's flag alone: Connect also stops the day after `SubscriptionEndDate` (no grace period) and needs a configured Connect service. Whether it is usable now is `ConnectIsOn` in [ServerInfo](../ServerInfo.md). |
-| `LegacyCustomer` | boolean | Whether the license marks the customer as a legacy customer. For a legacy customer workflow and the Compliance module do not depend on the support subscription; for any other customer they work only while it is running. |
+| `Legacy` | boolean | Whether the license marks the customer as a legacy customer (its `Legacy` node, which sales set per customer). For a legacy customer workflow and the Compliance module do not depend on the support subscription; for any other customer they work only while it is running. |
 | `TrialCopy` | boolean | Whether this is a trial license |
 | `ExpirationDate` | DateTime | License expiration date (ISO 8601) |
 | `SubscriptionStartDate` | DateTime | Subscription start date (ISO 8601) |
@@ -210,7 +210,7 @@ async function displayLicenseStatus() {
   `UserCount`.
 - **MaxDocumentCount** and **MaxLibraryCount** of 0 means unlimited.
 - **ExpirationDate**, **SubscriptionStartDate**, and **SubscriptionEndDate** are returned in ISO 8601 format.
-- Boolean values (`IsConcurrent`, `AnonymousAccess`, `Workflow`, `ComplianceModule`, `IRConnect`, `LegacyCustomer`, `TrialCopy`) are returned as lowercase strings ("true"/"false").
+- Boolean values (`IsConcurrent`, `AnonymousAccess`, `Workflow`, `ComplianceModule`, `IRConnect`, `Legacy`, `TrialCopy`) are returned as lowercase strings ("true"/"false").
 - `AnonymousAccess` is also reported by [ServerInfo](../ServerInfo.md), which needs no ticket - use that one when the answer is needed before anybody has signed in. For workflow and the Compliance module ServerInfo reports whether they can be used today (`WorkflowIsOn`, `ComplianceModuleIsOn`), not only whether the license carries them.
 - License data is read from a `license.lic` file in the application configuration path.
 
