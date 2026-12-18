@@ -72,7 +72,7 @@ No alerts is `<response success="true" error="" />`. The most serious alerts com
 | Type | Subject | Raised when | Severity |
 |------|---------|-------------|----------|
 | `WarehouseDiskSpaceLow` | the disk | A disk that holds a warehouse path has less than 10 % free space. | Warning; Critical under 2 % |
-| `CustomerServicesUnreachable` | empty | The license requires the server to be online and infoRouter customer services cannot be reached. The description names the day the application will stop: 30 days after the first failure. | Warning; Critical in the last 7 days; Fatal once the application has stopped |
+| `CustomerServicesUnreachable` | empty | The license requires the server to be online and infoRouter customer services cannot be reached. Raised once they have failed 3 times in a row over 2 hours; a shorter outage is only logged. The description names the day the application will stop: 30 days after the alert was raised. | Warning; Critical in the last 7 days; Fatal once the application has stopped |
 | `RepeatedWrongPasswords` | the user name | Wrong passwords were typed for one account 10 times in a row, and again at every further 10. `Detail` gives the count, the address the last one came from and the time. The account is not locked: its sign-in is only slowed (see [AuthenticateUser](../AuthenticateUser.md)). The server does not remove this alert; an administrator dismisses it. | Warning |
 
 ### Error Response
