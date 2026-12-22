@@ -212,7 +212,9 @@ which a real lock would not allow; [IsLockPossible](IsLockPossible.md) on the sa
 time.
 
 A successful lock carries no `errorCode` at all, where most operations report `errorCode="0"`.
-Unlocking something that is not locked is refused with `4000` rather than ignored.
+Unlocking something that is not locked is refused with `4092` rather than ignored.
+Locking a document the caller has already checked out is refused with `4091`: the document is in the state
+the caller asked for, and a client can carry on. Both were `4000` up to 9.0.329.
 
 ## Notes
 
@@ -251,7 +253,8 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
-| `4000` | the document is already checked out, by the caller or by somebody else |
+| `4091` | the document is already checked out by the caller. `4000` up to 9.0.329 |
+| `4000` | the document is checked out by somebody else, or is one that cannot be checked out (completed, archived, an e-mail, past its cut-off date, a folder that forbids check-outs) |
 | `4041` | nothing at that path |
 | `4030` | the caller may not check documents out here |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

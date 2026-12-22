@@ -190,6 +190,6 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
-| `4041` | no document at that path - including a folder path |
+| `4041` | no document at that path (including a folder path), or the document has no ISO review definition |
 | `4030` | the caller may not see that document |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

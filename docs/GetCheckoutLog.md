@@ -2,7 +2,7 @@
 
 **Available in:** infoRouter 9.0 and later
 
-Returns the checkout log for documents matching the specified date range and path filter.
+Returns the check-out history: one entry for every check-out made in the date range under the path filter, whether or not the document has been checked in since. For the documents that are checked out right now, use [GetCheckedoutDocuments](GetCheckedoutDocuments.md) or [GetCheckedoutDocumentsByUser](GetCheckedoutDocumentsByUser.md).
 
 ## Endpoint
 

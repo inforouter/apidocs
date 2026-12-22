@@ -307,7 +307,7 @@ The `errorCode` values this operation returns, checked against a running server:
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4000` | the upload handler is unknown, expired, or has already been committed |
-| `4000` | a document is already at that path and is not checked out by the caller |
+| `4092` | a document is already at that path and is not checked out. `4000` up to 9.0.329 |
 | `4041` | no folder at the parent of the path |
 | `4030` | the caller may not add documents there, or the folder rules forbid the file type |
 | `HTTP 400` | `xmlParameters` was empty; it is required, so send `<parameters />` |

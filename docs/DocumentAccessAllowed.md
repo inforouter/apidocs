@@ -196,12 +196,4 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4041` | no document at that path - including a folder path |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
 
-| Error | Description |
-|-------|-------------|
-| `[900] Authentication failed` | Invalid or missing authentication ticket. |
-| `[901] Session expired or Invalid ticket` | The ticket has expired or does not exist. |
-| Invalid ActionId | The provided `ActionId` is not valid for documents. Response includes the list of valid values. |
-| Document not found | The specified document path does not exist. |
-| `SystemError:...` | An unexpected server-side error occurred. |
-
 ---

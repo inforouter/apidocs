@@ -120,7 +120,7 @@ try {
 ```
 
 **`force` decides whose lock may be broken, not whether a missing one is ignored.** Unlocking a
-document that is not checked out is refused `4000` whichever way `force` is set - so this is not safe
+document that is not checked out is refused `4092` whichever way `force` is set - so this is not safe
 to call blindly the way the other "remove" operations are. `force=true` is what breaks a checkout
 somebody else holds, and needs the rights to do so.
 
@@ -150,7 +150,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
-| `4000` | the document is not checked out, whatever `force` is set to - and what an unticketed caller is told when that is the case |
+| `4092` | the document is not checked out, whatever `force` is set to. `4000` up to 9.0.329 |
 | `4041` | nothing at that path |
 | `4030` | the document is checked out by somebody else and the caller may not break it |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |

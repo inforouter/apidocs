@@ -13,13 +13,15 @@ HTTP knows the bands. The text is for people and changes with the language; bran
 
 | `errorCode` | Meaning | Typical cause |
 |---:|---|---|
-| `4000` | Bad request | A parameter the server could not accept: a name with a character it does not allow, a value out of range, a state the action does not fit (not checked out, not active, frozen) |
+| `4000` | Bad request | A parameter the server could not accept: a name with a character it does not allow, a value out of range, a state the action does not fit (not active, frozen) |
 | `4010` | Not authenticated | The ticket is expired or unknown |
 | `4030` | Access denied | The caller lacks the right, the role or the ownership the action needs |
 | `4031` | Password confirmation required | The action is under the password re-prompt policy and the session has not presented its password recently enough. See [Actions that ask for the password again](password-re-prompt.md) |
 | `4041` | Not found | No document, folder, library, user or group of that name or id reachable by the caller |
 | `4080` | Request timeout | An upload past the allowed time |
 | `4090` | Already exists | A name already taken where names must be unique |
+| `4091` | Already checked out by you | A check-out of a document the caller has already checked out ([Lock](../Lock.md), [IsLockPossible](../IsLockPossible.md)). The document is in the state asked for. Since 9.0.330; `4000` before |
+| `4092` | Not checked out | An undo check-out or a new version of a document nobody has checked out ([UnLock](../UnLock.md), the uploads). Since 9.0.330; `4000` before |
 | `4170` | Expectation failed | A value of the wrong shape, such as `~L` followed by something that is not an id |
 | `4200` | Unclassified | A refusal the server could not place in a band; rare, and each site is being classified |
 | `4230` | Locked | Checked out by somebody else, frozen, offline, in a workflow: the caller may get it later |

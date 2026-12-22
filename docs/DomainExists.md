@@ -2,7 +2,7 @@
 
 **Available in:** infoRouter 8.7 and 9.x
 
-Determines whether a domain/library with the given name exists in the infoRouter system. Returns success if the domain exists, or an error if it does not.
+Determines whether a domain/library with the given name exists and the caller can see it. Returns success if it does, or an error if it does not.
 
 ## Endpoint
 
@@ -36,7 +36,7 @@ Determines whether a domain/library with the given name exists in the infoRouter
 ### Error Response (domain does not exist)
 
 ```xml
-<response success="false" error="[115] Domain not found" />
+<response success="false" error="Library not found" errorCode="4041" />
 ```
 
 ---
@@ -113,15 +113,14 @@ async function libraryExists(name) {
   const root = new DOMParser().parseFromString(await response.text(), 'text/xml').documentElement;
 
   if (root.getAttribute('success') === 'true') return true;
-  if (root.getAttribute('errorCode') === '4000') return false;   // note: 4000, not 4041
+  if (root.getAttribute('errorCode') === '4041') return false;
 
   throw new Error(root.getAttribute('error'));
 }
 ```
 
-It answers by succeeding or failing rather than with a boolean. **The code for "no such library" is
-`4000` here and `4041` from [GetDomain](GetDomain.md)**, although both carry the same message - so a
-client checking both has to accept either.
+It answers by succeeding or failing rather than with a boolean. "No such library" is `4041`, the same
+code and message [GetDomain](GetDomain.md) gives. Early 9.0 builds answered `4000` here.
 
 A library the caller cannot see is reported the same way as one that does not exist.
 
@@ -131,9 +130,9 @@ than `true`/`false`.
 
 ## Notes
 
-- The check is **case-insensitive** -" `Finance` and `finance` are treated as the same domain name.
-- This API does not check whether the calling user has access to the domain -" it only checks for existence.
-- Archived and hidden domains are found by this check -" `success="true"` is returned for them as well.
+- The check is **case-insensitive**: `Finance` and `finance` are treated as the same domain name.
+- A library the caller cannot see is answered `4041`, the same as one that does not exist.
+- Archived and hidden domains are found by this check when the caller can see them: `success="true"` is returned for them as well.
 - To get the full properties of the domain, use `GetDomain`.
 
 ---
@@ -153,14 +152,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
-| `4000` | no library by that name - note this is `4000`, where `GetDomain` answers `4041` |
+| `4041` | no library by that name, or one the caller cannot see |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
-
-| Error | Description |
-|-------|-------------|
-| `[900] Authentication failed` | Invalid or missing authentication ticket. |
-| `[901] Session expired or Invalid ticket` | The ticket has expired or does not exist. |
-| `[115] Domain not found` | The specified DomainName does not exist. |
-| `SystemError:...` | An unexpected server-side error occurred. |
 
 ---

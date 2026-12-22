@@ -148,9 +148,9 @@ const canLock = root.getAttribute('success') === 'true';
 if (!canLock) console.log(root.getAttribute('error'));   // says who has it, when that is the reason
 ```
 
-It answers by succeeding or failing rather than returning a boolean, and the failure is `4000`
-whatever the reason - already locked by you, locked by somebody else, or folder rules forbidding
-checkouts. The message distinguishes them; the code does not.
+It answers by succeeding or failing rather than returning a boolean. Already locked by you is `4091`
+(`4000` up to 9.0.329); locked by somebody else, or folder rules forbidding checkouts, is `4000`, and
+the message distinguishes those.
 
 Unlike [Lock](Lock.md), a folder path is answered `4041` here.
 
@@ -203,7 +203,8 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
-| `4000` | the document cannot be locked - already checked out, or the folder rules forbid it |
+| `4091` | the document is already checked out by the caller. `4000` up to 9.0.329 |
+| `4000` | the document cannot be locked - checked out by somebody else, or the folder rules forbid it |
 | `4041` | nothing at that path, or the path names a folder |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
 

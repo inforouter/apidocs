@@ -168,7 +168,7 @@ handler that holds them.
 | | [UploadNewDocumentWidthHandler](UploadNewDocumentWidthHandler.md) | a folder and a name instead of one path |
 
 **Uploading over a document that already exists is a new version, and only whoever holds the checkout
-may make one.** Without a checkout the answer is `4000` "this document is not checked out". The
+may make one.** Without a checkout the answer is `4092` "this document is not checked out" (`4000` up to 9.0.329). The
 `Checkout` flag means *check it out for me if it is not already*: the operation then checks out,
 uploads and checks back in, leaving the document free. It does not mean "leave it checked out".
 
@@ -201,7 +201,7 @@ The `errorCode` values this operation returns, checked against a running server:
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4000` | the upload handler is unknown, expired, or has already been committed |
-| `4000` | a document is already at that path and is not checked out by the caller |
+| `4092` | a document is already at that path and is not checked out. `4000` up to 9.0.329 |
 | `4041` | no folder at the parent of the path |
 | `4030` | the caller may not add documents there, or the folder rules forbid the file type |
 | `HTTP 400` | a required parameter was empty; refused by model binding, so there is no error document |

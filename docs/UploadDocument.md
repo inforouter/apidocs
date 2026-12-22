@@ -143,7 +143,7 @@ async function upload(path, bytes) {
 
 **Uploading over a document that already exists needs it checked out first.** The second upload to a
 path is a new version, and only whoever holds the checkout may create one - so without
-[Lock](Lock.md) the answer is `4000` "this document is not checked out", which is not the
+[Lock](Lock.md) the answer is `4092` "this document is not checked out" (`4000` up to 9.0.329), which is not the
 duplicate-name error a caller might expect:
 
 ```javascript
@@ -188,7 +188,7 @@ The `errorCode` values this operation returns, checked against a running server:
 | `errorCode` | When |
 |---:|---|
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
-| `4000` | the document already exists and is not checked out by the caller |
+| `4092` | the document already exists and is not checked out. `4000` up to 9.0.329 |
 | `4041` | no folder at the parent of `Path` |
 | `4030` | the caller may not add documents there, or the folder rules forbid the file type |
 | `HTTP 415` | the call was a GET; `FileContent` can only be posted |
