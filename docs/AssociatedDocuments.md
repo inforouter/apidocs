@@ -79,6 +79,7 @@ The response contains a `<response success="true">` root element with an `<Assoc
 | `2` | Copy | Target is a copy of the source. |
 | `3` | ParentChild | Source is the parent of the target. |
 | `4` | Derivation | Target is derived from the source. |
+| `5` | EmailThread | The two are e-mails of the same conversation. Since 9.0.330. |
 
 ### Empty Result
 

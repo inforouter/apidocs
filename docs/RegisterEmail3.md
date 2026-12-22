@@ -73,7 +73,7 @@ The value is a well-formed XML document. The root element name is arbitrary. Eac
 | `BCCAddress` | No | BCC address(es). Multiple addresses separated by semicolon. |
 | `SentDate` | Yes | Date and time the email was sent. Must be parseable as a DateTime (e.g. `2024-03-15T14:30:00`). |
 | `Subject` | No | Email subject line. |
-| `Header` | No | Raw email header block. |
+| `Header` | No | Raw email header block. Its `References` and `In-Reply-To` headers give the e-mail its thread id (see Notes). |
 | `HtmlBody` | No | HTML body content of the email. Use a CDATA section if the HTML contains characters that would otherwise need escaping. |
 | `TextBody` | No | Plain text body content of the email. |
 | `Keywords` | No | Comma-separated list of user-defined keywords to assign to the document (e.g. `invoice,Q1,finance`). |
@@ -288,6 +288,8 @@ wrong that way.
 - If `EmailName` is exactly `.EMAIL`, the system auto-prefixes the generated document ID to create a unique name.
 
 - XML element names inside `parametersXml` are **case-insensitive** (`<sentdate>` and `<SentDate>` are equivalent).
+
+- **Thread id.** Since 9.0.330 every registered e-mail gets `THREADID` in the `SYSTBL_EMAIL` property set: the first id of the `References` header in `Header`, else the id of its `In-Reply-To` header, else `MessageId`, without angle brackets. Every message of a conversation carries the same value, so a [Search](Search.md) on `SYSTBL_EMAIL` with `THREADID` `EQ` that value returns the whole conversation. Empty when the request has neither the headers nor a `MessageId`. E-mails stored before 9.0.330 have no thread id. When the e-mail is saved it is also associated, as **Email thread** (type 5), with the e-mails already stored that carry the same thread id (the newest 100 of them), wherever they are and whoever saved them; see [AssociatedDocuments](AssociatedDocuments.md).
 
 - The `MessageId` element enables explicit **duplicate detection**: if a document with the same `EmailName` and `MessageId` already exists in the folder, the registration is rejected. This is only supported in `RegisterEmail3`; the other variants do not accept a `MessageId` input.
 

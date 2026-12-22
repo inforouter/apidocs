@@ -53,6 +53,10 @@ The response contains a `<response success="true">` root element with an `<Assoc
         AssociationTypeID="4"
         AssociationTypeName="Derivation"
         ReverseNameTypeName="Derived From" />
+    <AssociationType
+        AssociationTypeID="5"
+        AssociationTypeName="Email thread"
+        ReverseNameTypeName="Email thread" />
   </AssociationTypes>
 </response>
 ```
@@ -74,6 +78,7 @@ The response contains a `<response success="true">` root element with an `<Assoc
 | `2` | Copy | Copy Of | Target is a copy of the source. |
 | `3` | Parent | Child | Source is the parent; target is the child. |
 | `4` | Derivation | Derived From | Target is derived from the source. |
+| `5` | Email thread | Email thread | Two e-mails of the same conversation. Since 9.0.330. |
 
 > **Note:** The exact localised display names depend on the language configured for the authenticated user's session and may differ from the examples above.
 
@@ -144,8 +149,9 @@ async function call(action, params) {
 }
 ```
 
-Lists the kinds of link an association can be. There are five and there is no operation that adds
-one.
+Lists the kinds of link an association can be. There are six and there is no operation that adds
+one. The sixth, `5` Email thread, came with 9.0.330: the server makes these links itself when an e-mail is saved,
+between the e-mails that carry the same thread id, and a caller may make one with [AssociateDocument](AssociateDocument.md).
 
 ```javascript
 const root = await call('AssociationTypes', { authenticationTicket: ticket });
@@ -164,6 +170,7 @@ for (const type of root.querySelectorAll('AssociationType')) {
 | `2` | Copy of | Original copy |
 | `3` | Parent document | Child document |
 | `4` | Derived from | Derivation of this document |
+| `5` | Email thread | Email thread |
 
 The two names are why an association has a direction: the same link reads one way from the item it
 was made on and the other way from the item it points at.
@@ -173,7 +180,7 @@ was made on and the other way from the item it points at.
 - **Localised names**: `AssociationTypeName` and `ReverseNameTypeName` are looked up from resource strings using the IDs stored in the `ASSOCIATIONTYPES` database table. The actual text returned depends on the language of the authenticated session.
 - **Forward vs. reverse names**: Use `AssociationTypeName` to label an association when the queried item is the source (e.g. "This document is a **Rendition** of another"). Use `ReverseNameTypeName` when the queried item is the target -" i.e. when `IsReverseAssociation="TRUE"` in `AssociatedDocuments` or `AssociatedFoldersAndDocuments` results (e.g. "This document is a **Rendition Of** another").
 - **Fixed type IDs**: The `AssociationTypeID` values (0-"4) correspond to the `enum_IR.AssociationTypes` enumeration and are fixed in the system. Only the display names are configurable via localisation.
-- **Folder associations**: Folder associations always use type `0` (Related) regardless of `AssociationTypeID` supplied. Only document-to-document associations support all five types.
+- **Folder associations**: Folder associations always use type `0` (Related) regardless of `AssociationTypeID` supplied. Only document-to-document associations support all six types.
 - **Ordered result**: Types are returned ordered by `AssociationTypeID` ascending.
 
 ---

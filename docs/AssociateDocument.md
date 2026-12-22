@@ -34,6 +34,7 @@ Creates an association between the specified source document and a target item (
 | `2` | Copy | The target is a copy of the source document. |
 | `3` | ParentChild | The source is a parent of the target document. |
 | `4` | Derivation | The target is derived from the source document. |
+| `5` | EmailThread | The two are e-mails of the same conversation. Reads the same from both ends, as Related. Since 9.0.330. |
 
 ---
 
@@ -137,7 +138,9 @@ await call('AssociateDocument', {
 Making the same link twice does not create a second one. A document cannot be associated with
 itself - that is refused `4000`.
 
-**`AssociationTypeID` is checked against the five** and anything else is refused `4000`. Until 9.0
+**An Email thread link takes the place of a Related link between the same two documents** (since 9.0.330), whichever of the two it was made from. While two documents have a thread link, a request to make them Related is answered with success and changes nothing: the thread link stays. The server makes thread links itself when an e-mail is saved, so a client that still links the e-mails of a conversation as Related does no harm.
+
+**`AssociationTypeID` is checked against the six** and anything else is refused `4000`. Until 9.0
 any number was accepted and stored, and the readers then gave it the name belonging to type 0 - so an
 association came back labelled "Related" while carrying a type id that means nothing.
 
