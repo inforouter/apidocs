@@ -103,6 +103,10 @@ Anything else is an argument error. It is not read as the default on purpose: th
 
 `true` is also how an item that came back `Failed` is tried again: the job starts over with its attempts reset. With `false` it keeps answering `Failed`, so work Connect keeps refusing is not paid for again on every poll.
 
+With `IncludeOcrText`, `true` reads the file again: the document itself goes to Connect, not the text stored from the last reading, and the new text replaces the stored one. The Markdown and the redacted text already stored for the version were made from the old reading, so they are produced again in the same call, whether or not the request names them. A file type Connect cannot open is the exception: its stored text is sent, as before. Before 9.0.334 the stored text was sent back whenever there was one and `IncludeMarkdown` was off, so the text of a scan never changed.
+
+While a job started with `true` is `Queued` or `Processing`, a poll with `false` answers that state for the items being produced again, not `Ready`: what is stored is about to be replaced. When the job has finished they are `Ready` with the new content. If it fails, they answer `Ready` with what was stored before. Before 9.0.334 such a poll answered `Ready` at once from the stored content, and a client read the old text seconds before the new one was written.
+
 Send `true` on the call that starts the work, and poll with `false`. Every call with `true` asks for the items again, so a client that keeps polling with `true` pays for them again each time an answer arrives, and restarts a failed job every time it fails.
 
 It does **not** override the rule that a summary or description **a person wrote** is never replaced by generated content. That rule is enforced where the answer is written, so a request with `ForceRefresh=true` on a document whose summary was written by hand will spend the AI call and then decline to overwrite. If you want the generated content back, remove the hand-written content first.
@@ -206,7 +210,9 @@ The server works out the cheapest set of calls that answers what you asked for. 
 
 ### Supported file types
 
-`pdf`, `docx`, `xlsx`, `pptx`, `html`, `htm`, `txt`, `md`, `csv` (configurable via `IRConnect.SupportedExtensions`).
+The file types infoRouter Connect reports in its status answer (`supported_extensions`, Connect 1.39.0 and later). [GetConnectSettings](GetConnectSettings.md) returns the list in `<SupportedExtensions>`. Connect 1.45.0 reports `csv`, `docx`, `email`, `eml`, `htm`, `html`, `jpeg`, `jpg`, `markdown`, `md`, `msg`, `pdf`, `png`, `pptx`, `tif`, `tiff`, `txt`, `xlsx`, and that list is used until Connect has answered, and for a Connect that sends none.
+
+Before 9.0.334 the list was infoRouter's own, set with `SupportedExtensions` in `irconnect-setting.json`. That setting is now ignored.
 
 `IncludeOcrText` is deliberately exempt: a scanned TIFF is exactly what that list leaves out and exactly what OCR is for.
 
@@ -214,7 +220,7 @@ The server works out the cheapest set of calls that answers what you asked for. 
 
 Ask once. While the aggregate `status` is `Queued` or `Processing`, ask again every few seconds; the rows that are already `Ready` stay ready. The background worker polls every 5 seconds by default (`IRConnect.QueuePollSeconds`) and runs one job at a time, so a busy server may leave work queued for a while. There is no callback; polling is the only way to learn the work has finished.
 
-Rows that are `Ready`, `Failed` or `Disabled` are final: asking again with `ForceRefresh=false` returns the same answer. `ForceRefresh=true` produces a `Ready` item again and restarts a `Failed` one.
+Rows that are `Ready`, `Failed` or `Disabled` are final: asking again with `ForceRefresh=false` returns the same answer, until a call with `ForceRefresh=true` starts the item again. `ForceRefresh=true` produces a `Ready` item again and restarts a `Failed` one.
 
 Once a job has finished, a poll with `ForceRefresh=false` never queues it again. An item the job could not store answers `Ready` with no `<Content>`. That covers a document Connect found no text in, an item about a version older than the published one, a type that matches no infoRouter document type, keywords that were all noise words, and OCR text the settings say not to keep. Before 9.0.322 such an item read as never asked: each poll queued the same Connect call again, as long as the client kept polling.
 

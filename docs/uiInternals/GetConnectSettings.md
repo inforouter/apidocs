@@ -40,7 +40,7 @@ Written for a caller building a UI — deciding which AI actions to offer, and w
   <ConnectSettings configured="true" reachable="true" provisioned="true" scrubPii="true"
                    maxKeywordCount="10" storeOcrText="true"
 >
-    <SupportedExtensions>pdf,docx,xlsx,pptx,html,htm,txt,md,csv</SupportedExtensions>
+    <SupportedExtensions>csv,docx,email,eml,htm,html,jpeg,jpg,markdown,md,msg,pdf,png,pptx,tif,tiff,txt,xlsx</SupportedExtensions>
     <Service aiReady="true" scrubbingReady="true" ocrAvailable="true"
              documentTypeReady="true" documentTypes="3" typesVersion="393781196">
       <TranslateLanguages>
@@ -81,7 +81,7 @@ Written for a caller building a UI — deciding which AI actions to offer, and w
 > otherwise leave. How sure it was is reported on the property set row it wrote, as `AIConfidence` in
 > [GetPropertySets](../GetPropertySets.md#reviewing-values-connect-extracted).
 
-`<SupportedExtensions>` is the comma separated list of file types the service is expected to be able to read here. A document of any other type is refused before a call is made — except OCR, which exists for exactly the file types this list leaves out.
+`<SupportedExtensions>` is the comma separated list of file types the service reads, as the service itself reports them (`supported_extensions` in its status answer, Connect 1.39.0 and later). A document of any other type is refused before a call is made — except OCR, which exists for exactly the file types this list leaves out. When the service does not answer, or is too old to send the list, the list is the one last reported, or a built-in one (what Connect 1.45.0 reports). Before 9.0.334 it was infoRouter's own list, set with `SupportedExtensions` in `irconnect-setting.json`; that setting is now ignored.
 
 ### `<Service>`
 
