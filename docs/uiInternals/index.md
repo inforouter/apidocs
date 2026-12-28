@@ -105,3 +105,10 @@ Each operation keeps its own permission check. The public web API is documented 
 - [TransferUserDocumentSubscriptions](TransferUserDocumentSubscriptions.md) - Transfers document subscriptions from one user to another
 - [TransferUserFolderSubscriptions](TransferUserFolderSubscriptions.md) - Transfers folder subscriptions from one user to another
 - [TransferUserExpirationNotices](TransferUserExpirationNotices.md) - Transfers document expiration notices from one user to another
+
+## infoRouter for Telegram
+
+- [GetMyTelegram](GetMyTelegram.md) - Returns the caller's own Telegram link and whether the feature can be used
+- [CreateTelegramLinkCode](CreateTelegramLinkCode.md) - Makes a code the caller opens the Telegram bot with, to link their Telegram account
+- [RemoveMyTelegramLink](RemoveMyTelegramLink.md) - Removes the caller's own Telegram link
+- [The calls of the Telegram service](TelegramModule.md) - What the infoRouter for Telegram service asks the server for, with its key
