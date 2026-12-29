@@ -42,9 +42,9 @@ POST only, form data. The key goes in the body as `moduleKey`, never in the addr
 | Call | Sent | Answer |
 |------|------|--------|
 | `LinkTelegramAccount` | `code`, `telegramUserId`, `telegramName` | `Status`: `Linked`, `UnknownCode`, `TelegramAccountTaken` or `UserAlreadyLinked` |
-| `GetTelegramUser` | `telegramUserId` | `UserName` |
+| `GetTelegramUser` | `telegramUserId` | `UserId`, `UserName` |
 | `GetTelegramLinkedUsers` | `botUserName` | one `<TelegramUser TelegramUserId="..." />` for each linked, enabled user |
-| `CreateTelegramUserTicket` | `telegramUserId` | `UserName`, `Ticket`, `ExpiresOn` |
+| `CreateTelegramUserTicket` | `telegramUserId` | `UserId`, `UserName`, `Ticket`, `ExpiresOn` |
 | `GetTelegramTaskDetail` | `telegramUserId`, `taskIds` (numbers separated by commas) | one `<Task TaskId="..." Detail="Normal" />` or `Detail="Minimal"` for each |
 | `EndTelegramLink` | `telegramUserId` | success |
 
@@ -122,7 +122,7 @@ moduleKey=...&telegramUserId=5123456789
 ```
 
 ```xml
-<response success="true" error="" UserName="jdoe" Ticket="0b0f6c1e-5d2a-4a57-9a51-7b9f0d6c2e11" ExpiresOn="2026-12-28 14:10:11" />
+<response success="true" error="" UserId="42" UserName="jdoe" Ticket="0b0f6c1e-5d2a-4a57-9a51-7b9f0d6c2e11" ExpiresOn="2026-12-28 14:10:11" />
 ```
 
 ## Notes
