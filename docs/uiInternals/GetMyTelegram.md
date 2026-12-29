@@ -40,10 +40,10 @@ Returns the caller's own infoRouter for Telegram link, and whether the feature c
 
 | Attribute | Description |
 |-----------|-------------|
-| `Available` | `true` when the feature can be used: the Telegram service's key is set on the server, the support subscription is running (legacy customers always), and the caller is not a guest. When `false`, every other attribute is empty or `false`. |
+| `Available` | `true` when the feature can be used: the Telegram service's key is set on the server, the support subscription is running (legacy customers always). When `false`, every other attribute is empty or `false`. |
 | `BotUserName` | The bot's user name in Telegram, without `@`. Empty until the Telegram service has called the server once. The address a person opens the bot at is `https://t.me/<BotUserName>?start=<Code>`. |
 | `Connected` | `true` when the caller has linked a Telegram account. |
-| `TelegramName` | The name the linked account showed in Telegram when it was linked. |
+| `TelegramName` | The name the linked account showed in Telegram when it was linked. Empty when the Telegram service gave none. |
 | `LinkedOn` | When it was linked. |
 | `CanDecideTasks` | `false` when the password prompt is on for task reviews: an approval or rejection sent from Telegram is then answered with `4031` and has to be finished in infoRouter. |
 
@@ -54,11 +54,11 @@ Returns the caller's own infoRouter for Telegram link, and whether the feature c
 
 | errorCode | When |
 |-----------|------|
-| 4010 | An invalid or expired authentication ticket |
+| 4010 | An invalid or expired authentication ticket, or no ticket: a guest is refused |
 
 ## Required Permissions
 
-Any caller. A guest gets `Available="false"`.
+Any signed-in user. A guest is refused with `4010`.
 
 ## Example
 
