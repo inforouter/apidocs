@@ -40,7 +40,7 @@ Returns the caller's own infoRouter for Telegram link, and whether the feature c
 
 | Attribute | Description |
 |-----------|-------------|
-| `Available` | `true` when the feature can be used: the Telegram service's key is set on the server, the support subscription is running (legacy customers always). When `false`, every other attribute is empty or `false`. |
+| `Available` | `true` when the feature can be used: the Telegram service's key is set on the server, the support subscription is running (for legacy customers too). When `false`, every other attribute is empty or `false`. |
 | `BotUserName` | The bot's user name in Telegram, without `@`. Empty until the Telegram service has called the server once. The address a person opens the bot at is `https://t.me/<BotUserName>?start=<Code>`. |
 | `Connected` | `true` when the caller has linked a Telegram account. |
 | `TelegramName` | The name the linked account showed in Telegram when it was linked. Empty when the Telegram service gave none. |

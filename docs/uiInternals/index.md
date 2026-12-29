@@ -111,4 +111,6 @@ Each operation keeps its own permission check. The public web API is documented 
 - [GetMyTelegram](GetMyTelegram.md) - Returns the caller's own Telegram link and whether the feature can be used
 - [CreateTelegramLinkCode](CreateTelegramLinkCode.md) - Makes a code the caller opens the Telegram bot with, to link their Telegram account
 - [RemoveMyTelegramLink](RemoveMyTelegramLink.md) - Removes the caller's own Telegram link
+- [GetTelegramLinks](GetTelegramLinks.md) - Lists everybody who has a Telegram account linked, for administrators and User Managers
+- [RemoveTelegramLink](RemoveTelegramLink.md) - Removes another user's Telegram link
 - [The calls of the Telegram service](TelegramModule.md) - What the infoRouter for Telegram service asks the server for, with its key

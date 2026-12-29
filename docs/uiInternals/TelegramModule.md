@@ -27,7 +27,7 @@ Put the service's key in `config\telegram-setting.json` in the application folde
 - The server reads the file at start and on `FlushApplicationCache`, and rewrites it with the key encrypted.
 - No file, or no key: the feature is off, every call below is refused, and the Document Library hides its
   Telegram entry.
-- The support subscription must be running (legacy customers always).
+- The support subscription must be running, for legacy customers too.
 
 ## Endpoint
 
