@@ -186,6 +186,27 @@ For a document too large to hold in memory, stage it with
 [DownloadZipWithHandler](DownloadZipWithHandler.md) and read it with
 [DownloadFileChunk](DownloadFileChunk.md) instead.
 
+## The 8.7 answer form over GET and POST
+
+infoRouter 8.7 answered a byte array over GET and POST as an XML element, and a client written for it still gets that:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<base64Binary xmlns="http://tempuri.org/">JVBERi0xLjQK...</base64Binary>
+```
+
+Which form is answered goes by the request's `Accept` header:
+
+| `Accept` header | Answer |
+|---|---|
+| none at all | the `base64Binary` element, `text/xml` |
+| names XML and not JSON (`text/xml`, `application/xml`) | the `base64Binary` element, `text/xml` |
+| anything else, `*/*` included, or one that names JSON | the JSON string, `application/json` |
+
+A browser always sends an `Accept` header (`*/*` from `fetch`), so the JSON string described on this page is what it gets. A proxy generated from the WSDL (the `SrvHttpGet` and `SrvHttpPost` ports) sends none, and gets the element the WSDL describes. A client of another kind that sends no `Accept` header and wants the JSON string sends `Accept: application/json`.
+
+Only the body differs. The HTTP status and the `X-InfoRouter-ErrorCode` / `X-InfoRouter-Error` headers of a failure are the same in both forms; the body of a failure is then the empty element, `<base64Binary xmlns="http://tempuri.org/" />`. SOAP is not affected. Up to 9.0.338 every caller was answered the JSON string.
+
 ## Notes
 
 - This API always downloads the **latest version** of the document. To download a specific version use `DownloadDocumentVersion`.
