@@ -208,7 +208,7 @@ Which form is answered goes by the request's `Accept` header:
 
 A browser always sends an `Accept` header (`*/*` from `fetch`), so the JSON string described on this page is what it gets. A proxy generated from the WSDL (the `SrvHttpGet` and `SrvHttpPost` ports) sends none, and gets the element the WSDL describes. A client of another kind that sends no `Accept` header and wants the JSON string sends `Accept: application/json`.
 
-Only the body differs. The HTTP status and the `X-InfoRouter-ErrorCode` / `X-InfoRouter-Error` headers of a failure are the same in both forms; the body of a failure is then the empty element, `<base64Binary xmlns="http://tempuri.org/" />`. SOAP is not affected. Up to 9.0.338 every caller was answered the JSON string.
+A failure in the 8.7 form is what it was in 8.7: HTTP 200 and the empty element, `<base64Binary xmlns="http://tempuri.org/" />`, which a client reads as an empty array. The `X-InfoRouter-ErrorCode` / `X-InfoRouter-Error` headers still say why. The JSON form keeps the HTTP status described on this page. SOAP is not affected. Up to 9.0.338 every caller was answered the JSON string.
 
 ## Notes
 
