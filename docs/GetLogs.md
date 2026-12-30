@@ -176,7 +176,7 @@ In a `LoginAttempt`, `HostName` repeats the address (no reverse lookup is made) 
 #### Sign-ins an identity provider vouched for
 
 Since 9.0.321 a `Login` or `LoginAttempt` record of a sign-in with Microsoft, Google
-([AuthenticateWithMicrosoft](AuthenticateWithMicrosoft.md), [AuthenticateWithGoogle](AuthenticateWithGoogle.md), [RenewTicket](RenewTicket.md)'s `ReauthToken`)
+([AuthenticateWithMicrosoft](AuthenticateWithMicrosoft.md), [AuthenticateWithGoogle](AuthenticateWithGoogle.md), [RenewTicket1](RenewTicket1.md)'s `ReauthToken`)
 or the OpenID Connect sign-in page carries more. A password sign-in's record is as it was.
 
 | Element | Description |

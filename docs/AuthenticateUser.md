@@ -65,7 +65,7 @@ Authenticates a user against infoRouter using their user name and password, and 
 | `expireOn` | datetime (UTC) | Ticket expiration timestamp (30-day sliding window) |
 | `isAuthenticated` | boolean string | Whether the session is authenticated (`True`/`False`) |
 | `previousLogonDate` | datetime (UTC) | When the user last signed in before this sign-in, for a "last signed in on …" notice. Empty on the user's first sign-in. It is read before this sign-in replaces it, so no other API can return it afterwards: GetUser's `LastLogonDate` already shows this sign-in. |
-| `signInMethod` | string | How the credentials were presented: `Password` (infoRouter's or an external authority's), `Windows`, `OpenIdConnect`, `Microsoft` or `Google`. A password re-prompt asks for the password, or sends the user to Microsoft or Google and renews with [RenewTicket](RenewTicket.md)'s `ReauthToken`. [GetCurrentUser](GetCurrentUser.md) answers it too. Since 9.0.321 |
+| `signInMethod` | string | How the credentials were presented: `Password` (infoRouter's or an external authority's), `Windows`, `OpenIdConnect`, `Microsoft` or `Google`. A password re-prompt asks for the password, or sends the user to Microsoft or Google and renews with [RenewTicket1](RenewTicket1.md)'s `ReauthToken`. [GetCurrentUser](GetCurrentUser.md) answers it too. Since 9.0.321 |
 
 ### Error Response
 

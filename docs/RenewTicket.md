@@ -30,11 +30,10 @@ No prior authentication ticket is required -" this method acts as a combined val
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `UID` | string | With `PWD` | The user's login name. Always validated against the database regardless of ticket status. With `ReauthToken` it may be left out; given, it must be the session's user. |
-| `PWD` | string | Unless `ReauthToken` | The user's password. Always validated regardless of ticket status. |
+| `UID` | string | Yes | The user's login name. Always validated against the database regardless of ticket status. |
+| `PWD` | string | Yes | The user's password. Always validated regardless of ticket status. |
 | `Lang` | string | No | Language code for the session (e.g. `en`, `de`, `fr`, `tr`). If omitted or empty, the user's preferred language from their profile is used. |
 | `OldTicket` | string | No | The existing ticket GUID to renew. If omitted or empty, the server checks the `ticket` HTTP cookie. If no cookie is present either, a completely fresh session is created. Must be a valid GUID string if supplied -" an invalid format returns an error immediately. |
-| `ReauthToken` | string | No | **POST and SOAP only, 9.0.321 and later.** In place of `PWD`, for a user who signs in with Microsoft or Google: a fresh ID token from them. See below. |
 
 ## Response
 
@@ -70,7 +69,7 @@ No prior authentication ticket is required -" this method acts as a combined val
 | `expireOn` | datetime (UTC) | New ticket expiration timestamp (30-day sliding window from this call) |
 | `isAuthenticated` | boolean string | Whether the session is authenticated (`True`/`False`) |
 | `previousLogonDate` | datetime (UTC) | As in [AuthenticateUser](AuthenticateUser.md) |
-| `signInMethod` | string | How the credentials were presented: `Password` (infoRouter's or an external authority's), `Windows`, `OpenIdConnect`, `Microsoft` or `Google`. A password re-prompt asks for the password, or sends the user to Microsoft or Google and renews with [RenewTicket](RenewTicket.md)'s `ReauthToken`. [GetCurrentUser](GetCurrentUser.md) answers it too. Since 9.0.321 |
+| `signInMethod` | string | How the credentials were presented: `Password` (infoRouter's or an external authority's), `Windows`, `OpenIdConnect`, `Microsoft` or `Google`. A password re-prompt asks for the password, or sends the user to Microsoft or Google and renews with [RenewTicket1](RenewTicket1.md)'s `ReauthToken`. [GetCurrentUser](GetCurrentUser.md) answers it too. Since 9.0.321 |
 
 ### Error Response
 
@@ -90,18 +89,9 @@ When `OldTicket` names a session of the user in `UID` and the credentials are re
 
 ## Presenting a Microsoft or Google sign-in again
 
-A user who signs in with Microsoft or Google has no password to present: the session's `signInMethod` says so. For a re-prompt the app gets a fresh ID token from the provider, as at sign-in (MSAL, Google Identity Services), and sends it as `ReauthToken` with the session's ticket (`OldTicket`, or the cookie), by POST or SOAP. `PWD` is left out.
+A user who signs in with Microsoft or Google has no password to present: the session's `signInMethod` says so. The re-prompt for such a user is [RenewTicket1](RenewTicket1.md), which takes a fresh ID token from the provider (`ReauthToken`) in place of `PWD`. RenewTicket itself keeps the parameters it had in infoRouter 8.7.
 
-- The token is checked as [AuthenticateWithMicrosoft](AuthenticateWithMicrosoft.md) and [AuthenticateWithGoogle](AuthenticateWithGoogle.md) check it; the issuer says which provider it is from. It must lead to the session's own user: the account the user is linked to, or, not linked yet, an account with the user's address that would offer this user. Another user's account is refused with `4016`.
-- The session is renewed under its ticket, with `signInMethod` the provider. It starts when the user signed in at the provider (the token's `auth_time`), else when the token was issued, so that a token the app refreshed without the user does not pass for a password just presented. Ask the provider for a fresh sign-in (`prompt=login`, `max_age=0`) to satisfy a re-prompt.
-- A refused token does not end the session, unlike a refused password: a signed token cannot be guessed.
-
-| `errorCode` | When |
-|---:|---|
-| `4000` | neither `PWD` nor `ReauthToken` was sent; the session is kept |
-| `4010` | no session has the ticket, or `UID` is not its user |
-| `4011`-`4014` | the token was refused, as at sign-in |
-| `4016` | the account is not the session user's |
+RenewTicket without `PWD` answers `4000` and keeps the session (unless Windows authentication is on, which takes no password).
 
 ## Required Permissions
 
@@ -199,6 +189,7 @@ An `OldTicket` that is not a guid is refused with "invalid ticket format".
 
 - [AuthenticateUser](AuthenticateUser.md) - Standard login returning a new ticket and full profile info
 - [AuthenticateUser1](AuthenticateUser1.md) - Login with explicit session language
+- [RenewTicket1](RenewTicket1.md) - RenewTicket with a Microsoft or Google ID token in place of the password
 - [isValidTicket](isValidTicket.md) - Check ticket validity without supplying credentials
 - [LogOut](LogOut.md) - Explicitly invalidate a ticket
 
@@ -208,7 +199,7 @@ The `errorCode` values this operation returns, checked against a running server:
 
 | `errorCode` | When |
 |---:|---|
-| `4000` | `OldTicket` is not a guid - the message is `invalid ticket format` |
+| `4000` | `OldTicket` is not a guid - the message is `invalid ticket format`; or `PWD` was not sent, and the session is kept |
 | `4010` | `[900]` the credentials are wrong. When `OldTicket` names a session of the user in `UID`, that session is ended |
 
 

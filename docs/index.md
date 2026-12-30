@@ -42,6 +42,7 @@ The pages describe the API as version 9 answers it. On an 8.7 server the same AP
 - [isValidTicket](isValidTicket.md) - Check whether an authentication ticket is still valid without supplying credentials or extending the expiration
 - [LogOut](LogOut.md) - Invalidate an authentication ticket and clear the server-side session
 - [RenewTicket](RenewTicket.md) - Validate credentials and renew an existing ticket or issue a fresh one
+- [RenewTicket1](RenewTicket1.md) - Renew a ticket with a Microsoft or Google ID token in place of the password
 
 ### Application Settings & Configuration
 - [getApplicationParameters](getApplicationParameters.md) - Get application parameters (role-based response: public, regular user, or full admin view)

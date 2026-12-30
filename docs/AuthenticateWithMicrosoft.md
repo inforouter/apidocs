@@ -52,7 +52,7 @@ A user is never created. An administrator sees a user's links with [GetUserSocia
 
 ### Success Response
 
-The same as [AuthenticateUser](AuthenticateUser.md), with `signInMethod="Microsoft"`. The password re-prompt for this session goes through Microsoft: [RenewTicket](RenewTicket.md) with `ReauthToken`.
+The same as [AuthenticateUser](AuthenticateUser.md), with `signInMethod="Microsoft"`. The password re-prompt for this session goes through Microsoft: [RenewTicket1](RenewTicket1.md) with `ReauthToken`.
 
 ```xml
 <response success="true"

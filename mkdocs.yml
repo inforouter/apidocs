@@ -119,6 +119,7 @@ nav:
     - AuthenticateWithMicrosoft: AuthenticateWithMicrosoft.md
     - isValidTicket: isValidTicket.md
     - RenewTicket: RenewTicket.md
+    - RenewTicket1: RenewTicket1.md
     - LogOut: LogOut.md
     - CreateTicketforUser: CreateTicketforUser.md
     - ForgotPassword: ForgotPassword.md

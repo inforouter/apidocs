@@ -26,7 +26,7 @@ Returns the properties of the currently authenticated user. This is a convenienc
 
 ### Success Response
 
-`signInMethod` (9.0.321 and later) says how this session's user last presented credentials: `Password`, `Windows`, `OpenIdConnect`, `Microsoft` or `Google`. A password re-prompt asks for the password, or goes to Microsoft or Google and renews with [RenewTicket](RenewTicket.md)'s `ReauthToken`.
+`signInMethod` (9.0.321 and later) says how this session's user last presented credentials: `Password`, `Windows`, `OpenIdConnect`, `Microsoft` or `Google`. A password re-prompt asks for the password, or goes to Microsoft or Google and renews with [RenewTicket1](RenewTicket1.md)'s `ReauthToken`.
 
 ```xml
 <response success="true" error="" signInMethod="Microsoft">

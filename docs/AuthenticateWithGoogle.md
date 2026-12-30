@@ -53,7 +53,7 @@ A user is never created. An administrator sees a user's links with [GetUserSocia
 
 ### Success Response
 
-The same as [AuthenticateUser](AuthenticateUser.md), with `signInMethod="Google"`. The password re-prompt for this session goes through Google: [RenewTicket](RenewTicket.md) with `ReauthToken`.
+The same as [AuthenticateUser](AuthenticateUser.md), with `signInMethod="Google"`. The password re-prompt for this session goes through Google: [RenewTicket1](RenewTicket1.md) with `ReauthToken`.
 
 ```xml
 <response success="true"
