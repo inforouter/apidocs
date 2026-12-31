@@ -113,9 +113,8 @@ async function call(action, params) {
 }
 ```
 
-**POST only.** The content is a `byte[]`, which model binding cannot read from a query string: a GET is
-answered **HTTP 415 Unsupported Media Type** before the operation runs. Post it as a form field
-holding base64.
+**Post it.** The content goes in a form field holding base64. A GET takes it in the address as well,
+which holds very little.
 
 ```javascript
 async function upload(path, bytes) {
@@ -179,6 +178,16 @@ file this way.
 - [UploadFileChunk](UploadFileChunk.md) - Upload a single chunk to a handler
 - [UploadDocumentWithHandler](UploadDocumentWithHandler.md) - Finalize a chunked upload
 
+## The 8.7 parameter form over GET and POST
+
+infoRouter 8.7 took a byte array over GET and POST as one value for each byte, a number from `0` to `255`, the name repeated:
+
+```
+FileContent=80&FileContent=75&FileContent=3&FileContent=4...
+```
+
+That is what a proxy generated from the WSDL sends (in the `SrvHttpGet` and `SrvHttpPost` ports a byte array is a string array), and it is still taken, beside the single base64 value described on this page. The two cannot be mistaken for one another: the 8.7 form is every value being one to three digits, and a base64 value is four characters or more. A value above `255` is refused with HTTP 400. Over POST the size of the request is the only limit on the number of values; over GET the address holds a few hundred bytes at most, as it did in 8.7. SOAP is not affected. Up to 9.0.338 only the base64 value was taken, and a GET was answered HTTP 415.
+
 ---
 
 ## Error Codes
@@ -191,7 +200,6 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4092` | the document already exists and is not checked out. `4000` up to 9.0.329 |
 | `4041` | no folder at the parent of `Path` |
 | `4030` | the caller may not add documents there, or the folder rules forbid the file type |
-| `HTTP 415` | the call was a GET; `FileContent` can only be posted |
 | `HTTP 400` | `FileContent` or `Path` was empty |
 | `4080` | (REST) the request was still arriving when the `FileUploadTimeOut` time ran out; see GetGeneralAppSettings |
 

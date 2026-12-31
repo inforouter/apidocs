@@ -71,9 +71,8 @@ async function call(action, params) {
 }
 ```
 
-**POST only.** The content is a `byte[]`, which model binding cannot read from a query string: a GET is
-answered **HTTP 415 Unsupported Media Type** before the operation runs. Post it as a form field
-holding base64.
+**Post it.** The content goes in a form field holding base64. A GET takes it in the address as well,
+which holds very little.
 
 ```javascript
 const body = new URLSearchParams({
@@ -115,6 +114,5 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4010` | the ticket is expired or unknown, or there is no ticket at all |
 | `4041` | no document at that path - including a folder path, and one the caller may not see |
 | `4030` | the caller may not change this document |
-| `HTTP 415` | the call was a GET; `thumbnailContent` can only be posted |
 | `HTTP 400` | a required string parameter was empty; refused by model binding, so there is no error document |
 

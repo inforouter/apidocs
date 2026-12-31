@@ -97,8 +97,7 @@ Updated figures for Q1
 ## JavaScript
 
 ```javascript
-// Anything carrying bytes is POST-only: a byte[] cannot be bound from a query string, and a GET is
-// answered HTTP 415 before the operation runs.
+// Post anything that carries bytes: a GET takes them in the address, which holds very little.
 async function post(action, fields) {
   const response = await fetch(`/srv.asmx/${action}`, {
     method: 'POST',
@@ -165,6 +164,16 @@ uploads and checks back in, leaving the document free. It does not mean "leave i
 - [UploadDocument4](UploadDocument4.md) - Upload with extended XML parameters
 - [UploadDocumentWithHandler1](UploadDocumentWithHandler1.md) - Chunked upload with version comment
 
+## The 8.7 parameter form over GET and POST
+
+infoRouter 8.7 took a byte array over GET and POST as one value for each byte, a number from `0` to `255`, the name repeated:
+
+```
+FileContent=80&FileContent=75&FileContent=3&FileContent=4...
+```
+
+That is what a proxy generated from the WSDL sends (in the `SrvHttpGet` and `SrvHttpPost` ports a byte array is a string array), and it is still taken, beside the single base64 value described on this page. The two cannot be mistaken for one another: the 8.7 form is every value being one to three digits, and a base64 value is four characters or more. A value above `255` is refused with HTTP 400. Over POST the size of the request is the only limit on the number of values; over GET the address holds a few hundred bytes at most, as it did in 8.7. SOAP is not affected. Up to 9.0.338 only the base64 value was taken, and a GET was answered HTTP 415.
+
 ---
 
 ## Error Codes
@@ -177,7 +186,6 @@ The `errorCode` values this operation returns, checked against a running server:
 | `4092` | a document is already at that path and is not checked out. `4000` up to 9.0.329 |
 | `4041` | no folder at the parent of the path |
 | `4030` | the caller may not add documents there, or the folder rules forbid the file type |
-| `HTTP 415` | the call was a GET; the content can only be posted |
 | `HTTP 400` | a required parameter was empty; refused by model binding, so there is no error document |
 | `4080` | (REST) the request was still arriving when the `FileUploadTimeOut` time ran out; see GetGeneralAppSettings |
 
