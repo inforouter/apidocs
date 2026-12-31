@@ -136,6 +136,7 @@ The pages describe the API as version 9 answers it. On an 8.7 server the same AP
 - [DownloadDocument](DownloadDocument.md) - Download the latest version of a document as a raw byte array
 - [DownloadDocumentVersion](DownloadDocumentVersion.md) - Download a specific version of a document as a raw byte array
 - [DownloadFileChunk](DownloadFileChunk.md) - Download a single chunk of a staged file using a download handler
+- [DownloadFileChunk1](DownloadFileChunk1.md) - Download a chunk with a 64-bit offset over SOAP too (files beyond 2 GB)
 - [DownloadZip](DownloadZip.md) - Zip and download specified documents and folders as a raw byte array
 - [DownloadZipWithHandler](DownloadZipWithHandler.md) - Stage a zip archive server-side and return a handler GUID for chunked retrieval
 - [EditFilledForm](EditFilledForm.md) - Return the rendered HTML form for an existing HTML document pre-filled with its current values and check it out for editing

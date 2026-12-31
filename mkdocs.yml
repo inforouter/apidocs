@@ -255,6 +255,7 @@ nav:
     - DownloadDocument: DownloadDocument.md
     - DownloadDocumentVersion: DownloadDocumentVersion.md
     - DownloadFileChunk: DownloadFileChunk.md
+    - DownloadFileChunk1: DownloadFileChunk1.md
     - DownloadZip: DownloadZip.md
     - DownloadZipWithHandler: DownloadZipWithHandler.md
     - UploadZip: UploadZip.md

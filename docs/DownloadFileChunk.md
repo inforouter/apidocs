@@ -26,7 +26,7 @@ Downloads a single chunk of a staged file using an open download handler. Return
 |-----------|------|----------|-------------|
 | `authenticationTicket` | string | Yes | Authentication ticket obtained from `AuthenticateUser`. |
 | `DownloadHandler` | string (GUID) | Yes | The handler GUID returned by `GetDownloadHandler`, `GetDownloadHandlerByVersion`, or `DownloadZipWithHandler`. Must be a valid GUID string. |
-| `StartOffset` | long | Yes | Byte offset within the file at which to begin reading, `0` or more. Use `0` for the first chunk. For each subsequent chunk, increment by the previous chunk's `chunklength` value. Equal to the file length: an empty last chunk. It is a 64-bit number since 9.0, so files beyond 2 GB (a large `DownloadZipWithHandler` archive) can be read to the end. |
+| `StartOffset` | int over SOAP, long over GET and POST | Yes | Byte offset within the file at which to begin reading, `0` or more. Use `0` for the first chunk. For each subsequent chunk, increment by the previous chunk's `chunklength` value. Equal to the file length: an empty last chunk. Over SOAP it is the 32-bit `int` of the 8.7 WSDL, which reaches 2 GB; a SOAP client that reads a larger file (a large `DownloadZipWithHandler` archive) calls [DownloadFileChunk1](DownloadFileChunk1.md). Over GET and POST a 64-bit number is taken. |
 | `ChunkSize` | int | Yes | Maximum number of bytes to read for this chunk, `1` or more. Above 33554432 (32 MB) it is reduced to 32 MB. The bytes returned (`chunklength`) are fewer at the end of the file. |
 
 ## Response
@@ -233,6 +233,8 @@ never a GUID is also `4000`.
 
 - Use `chunklength` (not `ChunkSize`) when advancing `StartOffset` to correctly handle the shorter final chunk and a `ChunkSize` the server reduced.
 
+- From 9.0.318 to 9.0.338 the WSDL declared `StartOffset` a `long`. It is the `int` of 8.7 again, so a client generated from the 8.7 WSDL matches it; a client generated from the WSDL of one of those builds is to be generated again, or pointed at [DownloadFileChunk1](DownloadFileChunk1.md).
+
 - Before 9.0 a final chunk shorter than `ChunkSize` failed, so a file could only be read to the end with a chunk size that divided its length exactly.
 
 - Check `chunkCRC32` after decoding each chunk to verify it was not corrupted in transit.
@@ -248,6 +250,8 @@ never a GUID is also `4000`.
 ---
 
 ## Related APIs
+
+- [DownloadFileChunk1](DownloadFileChunk1.md) - The same read with a 64-bit `StartOffset` over SOAP too
 
 - [GetDownloadHandler](GetDownloadHandler.md) - Prepare a document for chunked download and obtain the handler GUID
 
