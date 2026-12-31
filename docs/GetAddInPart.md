@@ -14,7 +14,8 @@ Downloads the installation package (a ZIP archive) for the specified infoRouter 
 > zip. The SOAP form returns a proper `byte[]`.
 >
 > An add-in that is not installed is answered with an **empty body and HTTP 200**; the
-> `X-InfoRouter-ErrorCode` and `X-InfoRouter-Error` headers say why.
+> `X-InfoRouter-ErrorCode` and `X-InfoRouter-Error` headers say why. Over SOAP, and in the 8.7 answer
+> form over GET and POST, it is **a single zero byte**, as in 8.7.
 
 ## Endpoint
 
@@ -69,9 +70,11 @@ X-InfoRouter-Error: No add-in of that name is installed on this server.
 ""
 ```
 
-Until 9.0 every one of those was **a single byte with value `0x00`** - over REST the six character
-body `"AA=="` - so there was no way to tell "no such add-in" from "an add-in whose parts file is
-empty". Check for the empty body now, not for a length of 1.
+In 8.7 every one of those was **a single byte with value `0x00`**, and the callers written for 8.7
+are still answered that byte: over SOAP the result is `AA==`, and so is the `base64Binary` element of
+the [8.7 answer form](#the-87-answer-form-over-get-and-post). A client of that kind checks for a
+length of 1. The JSON string is the empty one, so a version 9 caller checks for the empty body and
+can tell "no such add-in" (the headers) from "an add-in whose parts file is empty".
 
 ---
 
@@ -169,14 +172,14 @@ Which form is answered goes by the request's `Accept` header:
 
 A browser always sends an `Accept` header (`*/*` from `fetch`), so the JSON string described on this page is what it gets. A proxy generated from the WSDL (the `SrvHttpGet` and `SrvHttpPost` ports) sends none, and gets the element the WSDL describes. A client of another kind that sends no `Accept` header and wants the JSON string sends `Accept: application/json`.
 
-A failure in the 8.7 form is what it was in 8.7: HTTP 200 and the empty element, `<base64Binary xmlns="http://tempuri.org/" />`, which a client reads as an empty array. The `X-InfoRouter-ErrorCode` / `X-InfoRouter-Error` headers still say why. The JSON form keeps the HTTP status described on this page. SOAP is not affected. Up to 9.0.338 every caller was answered the JSON string.
+A failure in the 8.7 form is what it was in 8.7 for this operation: HTTP 200 and a single zero byte, `<base64Binary xmlns="http://tempuri.org/">AA==</base64Binary>`. SOAP answers the same byte. The `X-InfoRouter-ErrorCode` / `X-InfoRouter-Error` headers still say why over GET and POST. The JSON form is the empty string described on this page. Up to 9.0.338 every caller over GET and POST was answered the JSON string, and a SOAP caller the empty array.
 
 ## Notes
 
 - **Binary response, not XML**: Unlike all other infoRouter APIs, `GetAddInPart` returns raw binary data. Do not attempt to parse the response as XML.
 - **Case-insensitive name**: `AddInName` is converted to uppercase before lookup. `wordaddin`, `WordAddin`, and `WORDADDIN` all resolve to the same directory.
 - **No authentication ticket**: this endpoint has no `AuthenticationTicket` parameter and is intended to be called before a user session is established. GetAddIns, which lists the same add-ins, does take one.
-- **Failures are an empty body with HTTP 200**: if the add-in directory or `parts.zip` does not exist, the body is empty and the `X-InfoRouter-ErrorCode` header is `4041`. Until 9.0 the answer was a single `0x00` byte, so callers had to check the decoded length.
+- **Failures are an empty body with HTTP 200**: if the add-in directory or `parts.zip` does not exist, the JSON string is empty and the `X-InfoRouter-ErrorCode` header is `4041`. Over SOAP and in the 8.7 answer form the answer is a single `0x00` byte, as in 8.7.
 - **Server-side file location**: The `parts.zip` file must be present inside a subdirectory named after the add-in (uppercase) within the server's configured add-in path. Use [GetAddInInfo](GetAddInInfo.md) first to verify the add-in is deployed before downloading its parts.
 - **Self-update workflow**: The typical client flow is: (1) call `GetAddInInfo` to read the current server version, (2) compare with the locally installed version, (3) if the server version is newer, call `GetAddInPart` to download and install the update.
 
@@ -192,7 +195,7 @@ A failure in the 8.7 form is what it was in 8.7: HTTP 200 and the empty element,
 
 The `errorCode` values this operation returns, checked against a running server:
 
-In the `X-InfoRouter-ErrorCode` header, with HTTP 200 and an empty body:
+In the `X-InfoRouter-ErrorCode` header, with HTTP 200 and an empty body (a single zero byte in the 8.7 answer form):
 
 | `errorCode` | When |
 |---:|---|
